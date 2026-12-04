@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {accounts} from '../server/accounts.mjs';
 import {clientAddress, makeServer} from '../server/app.mjs';
 import {parseShowcase,showcaseProvider} from '../server/enka.mjs';
-import {exampleInventory} from '../src/optimizer/example.mjs';
+import {exampleInventory} from './optimizer/fixture.mjs';
 
 const first='99990001', second='99990002', pass='my example passphrase';
 test('forwarded client addresses require an explicitly trusted loopback reverse proxy',()=>{

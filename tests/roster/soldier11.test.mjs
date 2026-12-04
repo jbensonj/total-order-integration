@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modelFor} from '../../src/optimizer/models.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 import {engineNames} from '../../src/roster/index.mjs';
 
 const soldier=(cinema=0,engine=14104,phase=1)=>modelFor({id:1041,owner:'Soldier 11',mindscape:'M'+cinema,

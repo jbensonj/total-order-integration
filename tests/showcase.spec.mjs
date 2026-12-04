@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {exampleInventory} from '../src/optimizer/example.mjs';
+import {exampleInventory} from './optimizer/fixture.mjs';
 
 test('keyboard navigation, theme, claim, private storage, publication, revocation and returning sign-in',async({page,browser})=>{
   await page.goto('/');

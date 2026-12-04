@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createJaneModel} from '../../src/roster/jane.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 const gear={id:1261,owner:'Jane',mindscape:'M0',refinement:'R1',w_engine_id:14126,w_engine:'Sharpened Stinger'};
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} differs from ${b}`);
 const v=[0,0,0,0,0];

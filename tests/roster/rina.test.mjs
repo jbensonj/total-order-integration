@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modelFor} from '../../src/optimizer/models.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 import {engineNames} from '../../src/roster/catalog.mjs';
 const build=(cinema,engine)=>modelFor({id:1211,owner:'Rina',mindscape:'M'+cinema,w_engine_id:engine,w_engine:engineNames[engine],refinement:'R1'});
 test('Rina recall applies Core F panel PEN and personal entry damage, with no other-member PEN aura',()=>{

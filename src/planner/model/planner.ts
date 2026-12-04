@@ -6,7 +6,7 @@ import { readSchedule, outcomeTarget } from './schedule';
 const storeName = 'planner';
 let connection: Promise<IDBDatabase> | undefined;
 
-function openDatabase(): Promise<IDBDatabase> {
+export function openPlannerDatabase(): Promise<IDBDatabase> {
   if (connection) return connection;
   connection = new Promise((resolve, reject) => {
     const request = indexedDB.open('total-order-pull-planner', 1);
@@ -23,7 +23,7 @@ function openDatabase(): Promise<IDBDatabase> {
 
 // Keep validation, resubmission checks and debits in a single read/write transaction across tabs.
 async function accountTransaction(key: string, change?: (data: Ledger) => void) {
-  const database = await openDatabase();
+  const database = await openPlannerDatabase();
   return new Promise<ReturnType<typeof currentAccount>>((resolve, reject) => {
     const tx = database.transaction(storeName, change ? 'readwrite' : 'readonly');
     const store = tx.objectStore(storeName);

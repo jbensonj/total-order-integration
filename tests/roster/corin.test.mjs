@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCorinModel} from '../../src/roster/corin.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 
 const gear={id:1061,owner:'Corin',mindscape:'M0',w_engine_id:13106,w_engine:'Housekeeper',refinement:'R1'};
 const zero=Array(8).fill(0);

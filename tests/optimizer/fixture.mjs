@@ -1,12 +1,10 @@
-import rules from './catalog.mjs';
-import {mainValue, normalizeInventory} from './inventory.mjs';
+import rules from '../../src/optimizer/catalog.mjs';
+import {mainValue, normalizeInventory} from '../../src/optimizer/inventory.mjs';
 const MONUMENT='Monument of the Star', THORNED='Thorned Rose';
 function piece(id, slot, set, main, rolls) {
   const substats = Object.entries(rolls).map(([stat, hits]) => ({
     stat, value: hits * rules.sub.S[stat], rolls: hits,
   }));
-
-
   return {id, slot, set, rarity:'S', level:15, main: {stat: main, value: mainValue(slot, main, 15)}, substats};
 }
 

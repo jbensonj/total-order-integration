@@ -145,15 +145,15 @@
 .disc-head {justify-content:space-between;padding:24px clamp(14px,2vw,28px) 10px}
 .disc-toolbar {padding:6px clamp(14px,2vw,28px) 16px;border-bottom:1px solid light-dark(#dcdee2,#3b424e)}
 .disc-toolbar label,.disc-head small {font-size:13px}
-.disc-toolbar button,.disc-toolbar select,.disc-head button,.disc-filter select,.disc-empty button {min-height:34px;border:1px solid light-dark(#c5cbd0,#525d6b);border-radius:5px;background:light-dark(white,#252c35);color:inherit;padding:5px 10px;font:inherit;cursor:pointer}
+.disc-toolbar button,.disc-toolbar select,.disc-head button,.disc-filter select {min-height:34px;border:1px solid light-dark(#c5cbd0,#525d6b);border-radius:5px;background:light-dark(white,#252c35);color:inherit;padding:5px 10px;font:inherit;cursor:pointer}
 .disc-toolbar select {margin-left:6px}
-.disc-toolbar .disc-primary,.disc-empty button {background:light-dark(#006c75,#84d9db);border-color:transparent;color:light-dark(white,#102324);font-weight:600}
+.disc-toolbar .disc-primary {background:light-dark(#006c75,#84d9db);border-color:transparent;color:light-dark(white,#102324);font-weight:600}
 .disc-page button:disabled {opacity:.6;cursor:default}
 .disc-filter {margin:0 clamp(14px,2vw,28px);padding:14px 0;border:0;border-bottom:1px solid light-dark(#dcdee2,#3b424e)}
 .disc-filter label {display:inline-flex;align-items:center;gap:6px;margin:3px 12px 3px 0}
 .disc-filter legend {font-weight:600}
 .disc-empty,.disc-message{padding:14px clamp(14px,2vw,28px)}
-.disc-empty h2 {margin:0 0 6px;font-size:22px}.disc-empty p {margin:0 0 12px}
+.disc-empty h2 {margin:0 0 6px;font-size:22px}.disc-empty p {margin:0}
 .disc-message {margin:0}.disc-page button,.disc-page input,.disc-page select {accent-color:light-dark(#006f81,#68d3d7)}
 #disc-build-comparison .changed {background:var(--tint)}
 .disc-same {color:var(--secondary-ink);font-size:13px}

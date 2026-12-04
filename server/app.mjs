@@ -4,6 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { isIP } from 'node:net';
 import { normalizeInventory } from '../src/optimizer/inventory.mjs';
 import { failure, validUid } from './enka.mjs';
+import { retrievePullHistory } from './pull-history.mjs';
 
 async function body(req, limit) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) throw failure(415,'Use a JSON request.');
@@ -25,13 +26,14 @@ export function clientAddress(peer,realIp,trustLoopbackProxy) {
   return typeof realIp==='string' && isIP(realIp) ? realIp : peer;
 }
 
-export function makeServer({accounts, showcase, origin, dist, now=Date.now,trustLoopbackProxy=false}) {
+export function makeServer({accounts, showcase, origin, dist, now=Date.now,trustLoopbackProxy=false, pullHistory=retrievePullHistory}) {
   const base = new URL(origin);
   const secure = base.protocol === 'https:';
   if (!secure && !(base.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(base.hostname))) throw Error('Use an HTTPS public origin or HTTP loopback address.');
   const cookieName = name => (secure ? '__Host-' : '') + 'toi_'+name;
   const cookie = (name, value, seconds) => `${cookieName(name)}=${value}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${seconds}${secure ? '; Secure' : ''}`;
   const windows = new Map();
+  const retrieving = new Set();
   function limit(key, count, period) {
     let record = windows.get(key);
     if (!record || record.end <= now()) {
@@ -73,6 +75,25 @@ export function makeServer({accounts, showcase, origin, dist, now=Date.now,trust
       const me = accounts.me(token);
       if (req.headers['x-toi-account'] !== undefined && req.headers['x-toi-account'] !== me?.uid) throw failure(409,'Your signed-in UID has changed. Refresh this page.');
       if (path === '/api/me' && method==='GET') return json(200,{account:me || null});
+      if (path === '/api/pull-history' && method === 'POST') {
+        limit('history/'+ip, 8, 15*60_000);
+        const input = await body(req, 16*1024);
+        if (typeof input?.url !== 'string') throw failure(400, 'Paste your Signal Search history link.');
+        if (retrieving.has(ip) || retrieving.size >= 12) throw failure(429, 'A history import is in progress. Try again shortly.');
+        retrieving.add(ip);
+        const stop = new AbortController();
+        const cancel = () => stop.abort();
+        res.once('close', cancel);
+        try {
+          const history = await pullHistory(input.url, { signal: stop.signal, expectedUid: me?.uid });
+          if (history.uid && me && history.uid !== me.uid) throw failure(409, 'This history belongs to a different game UID.');
+          if (!res.destroyed) return json(200, history);
+          return;
+        } finally {
+          res.off('close', cancel);
+          retrieving.delete(ip);
+        }
+      }
       if (path.startsWith('/api/showcase/') && method==='GET') {
         limit('public/'+ip,30,60_000);
         const uid = path.slice('/api/showcase/'.length);

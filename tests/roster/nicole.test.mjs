@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createNicoleModel} from '../../src/roster/nicole.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 const gear={id:1031,owner:'Nicole',mindscape:'M0',refinement:'R1',w_engine_id:13103,w_engine:'The Vault'};
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} differs from ${b}`);
 const zero=Array(8).fill(0);

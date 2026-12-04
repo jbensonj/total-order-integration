@@ -192,7 +192,7 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
         </section>
         <Forecast schedule={schedule} copies={copies} budget={budget} onBudget={setBudget} showHistory={showHistory} />
       </div>
-      {accountOpen && <AccountDialog planner={planner} guest={accountScope === 'guest'} account={account} onSaved={applyAccount} onClose={() => setAccountOpen(false)} />}
+      {accountOpen && <AccountDialog planner={planner} scope={accountScope} account={account} onSaved={applyAccount} onClose={() => setAccountOpen(false)} />}
       {outcomeOpen && account && <OutcomeDialog planner={planner} account={account} entries={schedule?.entries ?? []} copies={copies}
         onClose={() => setOutcomeOpen(false)} onSaved={(updated, result) => {
           applyAccount(updated);

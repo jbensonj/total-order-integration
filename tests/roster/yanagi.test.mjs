@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createYanagiModel} from '../../src/roster/yanagi.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 const gear={id:1221,owner:'Yanagi',mindscape:'M0',refinement:'R1',w_engine_id:14122,w_engine:'Timeweaver'};
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} differs from ${b}`);
 const zero=Array(5).fill(0);

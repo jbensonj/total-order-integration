@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {agentNames,engineNames} from '../../src/roster/catalog.mjs';
 import {modelFor} from '../../src/optimizer/models.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
 
 // Level 12/14/16 skill-table ratios and independently tabulated max-level panel

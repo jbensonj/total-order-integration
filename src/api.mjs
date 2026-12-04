@@ -1,6 +1,6 @@
-export async function api(path, method='GET', data, expectedUid) {
+export async function api(path, method='GET', data, expectedUid, signal) {
   const result = await fetch('/api/'+path,{
-    method, credentials:'same-origin', cache:'no-store',
+    method, credentials:'same-origin', cache:'no-store', signal,
     headers:{...(method==='GET' ? {} : {'Content-Type':'application/json','X-TOI-Request':'1'}), ...(expectedUid ? {'X-TOI-Account':expectedUid} : {})},
     body:data===undefined ? undefined : JSON.stringify(data),
   });

@@ -1,10 +1,11 @@
 import type { PlannerApi } from '../shared/history';
 import { useEffect, useRef, useState } from 'react';
 import type { AccountImport } from '../shared/account';
+import { PullHistoryImport } from './PullHistoryImport';
 
-export function AccountDialog({ planner, guest, account, onSaved, onClose }: {
+export function AccountDialog({ planner, scope, account, onSaved, onClose }: {
   planner: PlannerApi;
-  guest: boolean;
+  scope: string;
   account: AccountImport | null;
   onSaved: (account: AccountImport) => void;
   onClose: () => void;
@@ -18,7 +19,10 @@ export function AccountDialog({ planner, guest, account, onSaved, onClose }: {
   useEffect(() => { dialog.current!.showModal(); }, []);
   return <dialog ref={dialog} className="account-dialog" onCancel={onClose} aria-labelledby="account-title">
     <h2 id="account-title">Account import</h2>
-    <p>Choose a text file to preview before saving. {guest ? 'Guest planner data is visible to anyone using this browser profile.' : 'This browser stores this UID’s planner data locally.'}</p>
+    <p>{scope === 'guest' ? 'Guest planner data is visible to anyone using this browser profile.' : 'This browser stores this UID’s planner data locally.'}</p>
+    <PullHistoryImport scope={scope} />
+    <h3>Planner balances</h3>
+    <p>Import a balance checkpoint to set the starting point for your forecast.</p>
     <label>Account text file <input type="file" accept=".txt,text/plain" disabled={busy} onChange={async event => {
       const file = event.target.files?.[0];
       if (!file) return;

@@ -1,12 +1,29 @@
 import {test,expect} from '@playwright/test';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory,splitExampleInventory} from './fixture.mjs';
 const tab=page=>page.getByRole('tab',{name:'Drive Disc Optimizer'});
 const equip=page=>page.locator('#disc-build-comparison');
+
+function uploadInventory(page,inventory) {
+  return page.getByLabel('Scanner.Next inventory file').setInputFiles({
+    name:'discs.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(inventory))
+  });
+}
+
+async function loadShowcaseAndInventory(page) {
+  await page.getByRole('button',{name:'Showcase',exact:true}).click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByLabel('ZZZ UID').fill('99990200');
+  await dialog.getByRole('button',{name:'Load agents'}).click();
+  await expect(dialog.getByRole('status')).toContainText('1 visible showcase agent');
+  await dialog.getByRole('button',{name:'Close showcase'}).click();
+  await uploadInventory(page,exampleInventory);
+  await expect(page.getByRole('button',{name:'Find builds'})).toBeEnabled();
+}
 
 test('both result layouts, saved disc farming, objective switch and circular mobile dial',async({page})=>{
   await page.goto('/');
   await tab(page).click();
-  await page.getByRole('button',{name:'Try example'}).click();
+  await loadShowcaseAndInventory(page);
   await page.getByRole('button',{name:'Find builds'}).click();
   await expect(equip(page).getByRole('table',{name:'Six discs to equip'})).toBeVisible();
   await expect(equip(page).locator('tbody tr')).toHaveCount(6);
@@ -24,7 +41,8 @@ test('both result layouts, saved disc farming, objective switch and circular mob
   await expect(farm.getByText(/6 Hi-Fi Master Copies.*2 Resonating Cores/)).toBeVisible();
   await farm.getByRole('radio',{name:'Highest damage',exact:true}).check();
   await expect(farm.getByText('Recommended set',{exact:true})).toBeVisible();
-  await page.getByRole('combobox',{name:'Example',exact:true}).selectOption('split');
+  await uploadInventory(page,splitExampleInventory);
+  await expect(equip(page)).toHaveCount(0);
   await page.getByRole('button',{name:'Find builds'}).click();
   await expect(equip(page).getByRole('table',{name:'Two builds compared by slot'})).toBeVisible();
   await expect(equip(page).getByText('Same disc',{exact:true})).toHaveCount(4);
@@ -39,8 +57,10 @@ test('both result layouts, saved disc farming, objective switch and circular mob
 
 test('real upload requires showcased gear; failed input keeps last inventory',async({page})=>{
   await page.goto('/');await tab(page).click();
+  await expect(page.getByRole('button',{name:'Try example'})).toHaveCount(0);
+  await expect(page.getByRole('combobox',{name:'Example',exact:true})).toHaveCount(0);
   const picker=page.getByLabel('Scanner.Next inventory file');
-  await picker.setInputFiles({name:'warehouse.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exampleInventory))});
+  await uploadInventory(page,exampleInventory);
   await expect(page.getByRole('button',{name:'Find builds'})).toBeDisabled();
   await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
   await expect(page.getByText(/Connect a showcase to use/)).toBeVisible();
@@ -51,7 +71,7 @@ test('real upload requires showcased gear; failed input keeps last inventory',as
 
 test('four-piece selection accepts multiple alternatives and leaves all filters optional',async({page})=>{
   await page.goto('/');await tab(page).click();
-  await page.getByRole('button',{name:'Try example'}).click();
+  await loadShowcaseAndInventory(page);
   await page.getByRole('button',{name:'Set filter · All sets'}).click();
   await page.getByLabel('Required four-piece set').selectOption('Monument of the Star');
   await page.getByLabel('Thorned Rose',{exact:true}).check();
@@ -67,18 +87,16 @@ test('four-piece selection accepts multiple alternatives and leaves all filters 
 
 test('a partial scan displays rejected rows and waits for explicit import of checked pieces',async({page})=>{
   await page.goto('/');await tab(page).click();
-  const picker=page.getByLabel('Scanner.Next inventory file');
-  const send=data=>picker.setInputFiles({name:'warehouse.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
-  await send(exampleInventory);await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
+  await uploadInventory(page,exampleInventory);await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
   const partial=[...exampleInventory.discs.slice(0,2),{}];
-  await send(partial);
+  await uploadInventory(page,partial);
   const review=page.getByRole('region',{name:'Review incomplete import'});
   await expect(review).toContainText('1 of 3 rows need correction');
   await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
   await review.getByText('Review affected rows').click();await expect(review).toContainText('Disc 3');
   await review.getByRole('button',{name:'Keep current inventory'}).click();
   await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
-  await send(partial);
+  await uploadInventory(page,partial);
   await review.getByRole('button',{name:'Import 2 valid discs and skip 1'}).click();
   await expect(review).not.toBeVisible();await expect(page.getByText('2 discs',{exact:true})).toBeVisible();
 });

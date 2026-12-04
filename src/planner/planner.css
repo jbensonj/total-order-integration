@@ -21,6 +21,16 @@
 .planner-screen .account-dialog dd { margin-left: 0; }
 .planner-screen .account-dialog dl > div { display: flex; justify-content: space-between; gap: 16px; }
 .planner-screen .account-dialog dt { overflow-wrap: anywhere; }
+.planner-screen .pull-import { border-block: 1px solid var(--border); padding-bottom: 14px; }
+.planner-screen .pull-import a { color: var(--accent); }
+.planner-screen .pull-import input[type=file], .planner-screen .pull-import select { max-width: 100%; }
+.planner-screen .history-link-row { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.planner-screen .history-link-row label { display: grid; flex: 1 1 180px; }
+.planner-screen .history-link-row input, .planner-screen .pull-import select { min-width: 0; padding: 6px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; }
+.planner-screen .history-preview { border-left: 2px solid var(--accent); padding-left: 12px; margin-block: 16px; }
+.planner-screen .pull-import table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.planner-screen .pull-import th, .planner-screen .pull-import td { border-bottom: 1px solid var(--border); text-align: left; padding: 5px 4px; overflow-wrap: anywhere; }
+.planner-screen .pull-import details button { margin-top: 10px; }
 .planner-screen .account-confirm { display: block; margin: 16px 0; }
 .planner-screen .account-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
 .planner-screen .outcome-fields { display: grid; gap: 12px; }

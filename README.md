@@ -16,13 +16,18 @@ Open [the local app](http://127.0.0.1:8718). For front-end development, start th
 
 ## Pull Planner
 
-Select an agent or W-Engine banner, change its copy count and inspect the forecast. Expand previous banners or preview an upcoming release transition. Import the planner's account text file through **Import account**. Confirm current balances before applying them and record a pull result to update the checkpoint. Account imports and recorded pulls stay in this browser’s IndexedDB. A signed-in UID and a guest have separate local workspaces. Use separate browser profiles on a shared device for operating-system-level privacy.
+Select an agent or W-Engine banner, change its copy count and inspect the forecast. Expand previous banners or preview an upcoming release transition. Open **Import account** (or **Account** if a balance checkpoint is saved) to add signal history in either of two ways.
 
-The bundled schedule carries forward the original planner snapshot and labels its provisional entries. It does not refresh banners or retrieve signal history from a service. [Banner archive](https://zzz.163.moe/banners) · [Official banner notice](https://zenless.hoyoverse.com/m/en-us/news/165979).
+- Choose an **rng.moe backup** JSON file. The browser reads individual game-recorded pulls, including older pulls in the backup. Choose a profile if the backup contains several. Tracker profiles without a game UID can be saved locally. Matching game pull IDs, items and channels connect overlapping imports. A disjoint backup without a UID stays separate.
+- Paste the temporary global ZZZ **Signal history link** and choose **Retrieve pulls**. Follow rng.moe's platform instructions to obtain it from the game's Signal Search history. The app's server contacts HoYoverse, returns the available records and discards the link. The provider limits how far back the live history goes. Use a backup for older pulls. [rng.moe import guide](https://zzz.rng.moe/en/tracker/import).
+
+Review the count, choose **Save pull history**, then expand **Saved pull history** to browse individual results. A repeated import adds each game pull only once per profile. Pull history, balance checkpoints and manually recorded outcomes stay in this browser’s IndexedDB. Signed-in UIDs and guests have separate local workspaces. Use separate browser profiles on a shared device for operating-system-level privacy.
+
+Pull history contains previous draws. The forecast still takes its starting balance from the planner's account text file or the manual balance controls. The bundled banner schedule carries forward the original planner snapshot and labels provisional entries. [Banner archive](https://zzz.163.moe/banners) · [Official banner notice](https://zenless.hoyoverse.com/m/en-us/news/165979).
 
 ## Drive Disc Optimizer
 
-Choose **Try example → Find builds** for a fictional Sunbringer inventory. Change **Example** to **Different winners** and search again to see the slot-aligned comparison. With your own gear, open **Showcase**, enter your UID, load your visible agents and upload a Scanner.Next disc export. Maximum character, skill and engine levels are assumed. Actual disc levels, Mindscape, equipped W-Engine and refinement are inputs. Hidden agents and missing equipment can limit coverage. [Scanner.Next](https://github.com/ZztIsolation/ZZZ-Scanner.Next) · [Enka ZZZ schema](https://github.com/EnkaNetwork/API-docs/blob/master/docs/zzz/api.md).
+Open **Showcase**, enter your UID, load your visible agents and upload a Scanner.Next disc export. Choose an agent and select **Find builds** to compare your inventory. Maximum character, skill and engine levels are assumed. Actual disc levels, Mindscape, equipped W-Engine and refinement are inputs. Hidden agents and missing equipment can limit coverage. [Scanner.Next](https://github.com/ZztIsolation/ZZZ-Scanner.Next) · [Enka ZZZ schema](https://github.com/EnkaNetwork/API-docs/blob/master/docs/zzz/api.md).
 
 The default search accepts mixed sets. A four-piece filter requires exactly four pieces of that set plus two of one permitted alternative. Results preserve physical disc identity and the scanner's substat order. The ⓘ beside **Highest damage** describes the selected agent's solo benchmark. **Discs to keep** flags stronger substat rolls held back by a lost set bonus. **Farming options** compares five crafting methods, including routes that restore a bonus by farming a different slot.
 
@@ -53,4 +58,4 @@ To use an installed Chrome or Edge for tests, set `PLAYWRIGHT_CHANNEL` to `chrom
 
 ## Open work
 
-The [released-agent coverage table](COVERAGE.md) tracks scoring and solo damage independently. Team selection and planning for unowned or upcoming agents are future work. Upcoming agents will need documented stat assumptions before projections are meaningful. Additional banner and history providers, including rng.moe and Prydwen, await a data-integration decision.
+The [released-agent coverage table](COVERAGE.md) tracks scoring and solo damage independently. Team selection and planning for unowned or upcoming agents are future work. Upcoming agents will need documented stat assumptions before projections are meaningful. Banner-data integration with rng.moe and reference-data reuse from Prydwen await separate decisions.

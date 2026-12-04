@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {agentNames,engineNames} from '../../src/roster/catalog.mjs';
 import {modelFor} from '../../src/optimizer/models.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 
 const model=(id,m,w,r)=>modelFor({id,owner:agentNames[id],mindscape:'M'+m,w_engine_id:w,w_engine:engineNames[w],refinement:'R'+r});
 const defense=794/(794+952.8);

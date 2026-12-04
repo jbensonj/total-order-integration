@@ -1,7 +1,7 @@
 import {resolve} from 'node:path';
 import {accounts} from '../server/accounts.mjs';
 import {makeServer} from '../server/app.mjs';
-import {exampleGear} from '../src/optimizer/example.mjs';
+import {exampleGear} from './optimizer/fixture.mjs';
 // Browser fixtures are injected into this test-only server; production always uses Enka.
 const signatures=new Map();
 const fixture=async uid=>({uid,agents:[exampleGear],ttl:10,signature:signatures.get(uid) || ''});

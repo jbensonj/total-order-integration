@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createBenModel} from '../../src/roster/ben.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
 const gear={id:1121,owner:'Ben',mindscape:'M0',refinement:'R1',w_engine_id:13112,w_engine:'Big Cylinder'};
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} differs from ${b}`);

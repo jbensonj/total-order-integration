@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createCaesarModel} from '../../src/roster/caesar.mjs';
 import {agentStats,engineStats} from '../../src/roster/max-stats.mjs';
 import {findBuilds} from '../../src/optimizer/search.mjs';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 const gear={id:1071,owner:'Caesar',mindscape:'M0',refinement:'R1',w_engine_id:14107,w_engine:'Tusks of Fury'};
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} differs from ${b}`);
 const zero=Array(8).fill(0);

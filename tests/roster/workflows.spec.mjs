@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleInventory} from '../optimizer/fixture.mjs';
 
 test('a loaded showcase uses the selected agent’s own gear and handles limited objective coverage',async({page})=>{
   const gear=[

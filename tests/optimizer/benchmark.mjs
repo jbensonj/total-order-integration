@@ -1,5 +1,5 @@
 import {performance} from 'node:perf_hooks';
-import {exampleGear,exampleInventory} from '../../src/optimizer/example.mjs';
+import {exampleGear,exampleInventory} from './fixture.mjs';
 import {catalog,mainStats,mainValue,normalizeInventory,subStats} from '../../src/optimizer/inventory.mjs';
 import rules from '../../src/optimizer/catalog.mjs';
 import {sunbringerModel} from '../../src/optimizer/sunbringer.mjs';
