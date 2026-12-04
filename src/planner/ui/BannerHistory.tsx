@@ -43,9 +43,9 @@ export function BannerHistory({ entries, onExpandedChange, participatedPatches, 
     const last = patch?.phases.at(-1)?.entries.at(-1);
     return last && <div className="archive-preview" aria-hidden="true" inert>
       <div className="archive-preview-content">
-        <div className="phase-marker past"><i /></div>
         {renderPair(last)}
       </div>
+      <div className="phase-marker past"><i /></div>
     </div>;
   }
   function renderPatch(patch: typeof patches[number]) {
