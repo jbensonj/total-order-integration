@@ -1,10 +1,10 @@
 import './planner.css';
 import { usePlannerAccount } from './PlannerAccount';
 import type { ShowcaseGear } from './model/pulled-items';
-import { buildBannerEvidence, additionalTargets } from './model/banner-plan';
+import { additionalTargets, bannersFor, buildBannerEvidence } from './model/banner-plan';
 import { participatedPatches } from './model/patch-participation';
 import { exchangePulls } from './model/wallet';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Banner } from './shared/banner';
 import type { ScheduleData, ScheduleEntry, UndatedAgent } from './shared/history';
 import { BannerTile } from './ui/BannerTile';
@@ -47,16 +47,18 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     applicableShowcase ?? null, outcomes ?? [], undatedAgents), [schedule, activeProfile, applicableShowcase, outcomes, undatedAgents]);
   const patchHistory = useMemo(() => participatedPatches(schedule?.entries ?? [], activeProfile?.records ?? [], outcomes, evidence),
     [schedule, activeProfile, outcomes, evidence]);
-  const copies = useMemo(() => additionalTargets(schedule?.entries ?? [], evidence, targets), [schedule, evidence, targets]);
+  const copies = useMemo(() => additionalTargets(schedule?.entries ?? [], evidence, targets, undatedAgents),
+    [schedule, evidence, targets, undatedAgents]);
   const forecastBudget = { ...initialBudget };
   if (account?.currentBalancesConfirmed) {
     forecastBudget.saved = Number(account.fields.encrypted_tapes) +
       Math.floor(Number(account.fields.polychrome) / Number(account.fields.currency_per_pull)) + exchangePulls(account, exchanges);
     if (typeof account.fields.default_patch_income_pulls === 'number') forecastBudget.income = account.fields.default_patch_income_pulls;
   }
-  const undatedCopies = undatedAgents.reduce((total, agent) => total +
-    Math.max(0, (targets[agent.id] ?? 0) - evidence[agent.id].owned), 0);
-  const undatedReserve = undatedCopies * forecastBudget.characterCost;
+  const undatedReserve = undatedAgents.flatMap(bannersFor).reduce((total, banner) => {
+    const cost = banner.kind === 'character' ? forecastBudget.characterCost : forecastBudget.engineCost;
+    return total + (copies[banner.id] ?? 0) * cost;
+  }, 0);
 
   const previousProfile = useRef(history.activeKey);
   useEffect(() => {
@@ -111,12 +113,9 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     setTargets(previous => ({ ...previous, [id]: Math.max(evidence[id].owned, value) }));
   }
 
-  function renderPair(entry: ScheduleEntry) {
-    const archived = entry.status === 'past';
-    const banners: Banner[] = [{ id: entry.id, name: entry.characterName,
-      initial: entry.characterName.charAt(0), kind: 'character' }];
-    if (entry.engineName && entry.engineAppearanceId) banners.push({ id: entry.engineAppearanceId,
-      name: entry.engineName, initial: entry.engineName.charAt(0), kind: 'engine' });
+  function renderPair(entry: ScheduleEntry | UndatedAgent, details?: (banner: Banner) => ReactNode) {
+    const archived = 'status' in entry && entry.status === 'past';
+    const banners = bannersFor(entry);
     const openPair = banners.some(banner => banner.id === openId);
     return (
       <div className={`banner-pair ${openPair ? 'has-open-tile' : ''}`} key={entry.id}>
@@ -126,7 +125,11 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
           return <div className={`tile-slot ${banner.kind} ${openPair && openId !== banner.id ? 'with-stems' : ''}`} key={banner.id}>
             <BannerTile banner={banner} evidence={item} target={Math.max(owned, targets[banner.id] ?? 0)}
               archived={archived} expanded={openId === banner.id} onToggle={() => toggleTile(banner.id, owned, archived)}
-              onTarget={value => setTarget(banner.id, value)} />
+              onTarget={value => setTarget(banner.id, value)}>
+              {banner.kind === 'engine' && !entry.engineName
+                ? <div className="undated-source">Expected signature W-Engine · Name unconfirmed</div>
+                : details?.(banner)}
+            </BannerTile>
           </div>;
         })}
       </div>
@@ -138,12 +141,13 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     return { ...patch, entries, state: availability(entries) };
   });
   const archive = patches.filter(patch => patch.state === 'past').flatMap(patch => patch.entries);
+  const referenceYear = new Date(schedule?.now ?? Date.now()).getFullYear();
   function renderPatch(patch: typeof patches[number]) {
     const ended = patch.entries[0].patchEndUtc;
     const current = patch.state === 'current' && (!ended || Date.parse(ended) > Date.parse(schedule!.now));
     return <TimelinePatch key={patch.name} name={patch.name} current={current}>
       {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} phase={phase}
-        state={availability(phase.entries)} renderPair={renderPair} />)}
+        state={availability(phase.entries)} referenceYear={referenceYear} renderPair={renderPair} />)}
     </TimelinePatch>;
   }
   const announcedByPatch = new Map<string, UndatedAgent[]>();
@@ -152,7 +156,6 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     if (!announcedByPatch.has(patch)) announcedByPatch.set(patch, []);
     announcedByPatch.get(patch)!.push(agent);
   }
-  const undatedControls = { targets, evidence, openId, onToggle: toggleTile, onTarget: setTarget };
 
   return (
     <div className="planner-screen">
@@ -177,18 +180,18 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
             {schedule && (
               <>
                 <BannerHistory onExpandedChange={setShowHistory} entries={archive}
-                  participatedPatches={patchHistory} renderPair={renderPair} />
+                  participatedPatches={patchHistory} referenceYear={referenceYear} renderPair={renderPair} />
                 <div className="patches">{patches.filter(patch => patch.state === 'current').map(renderPatch)}</div>
                 <section aria-label="Confirmed upcoming characters">
                   <h2 className="timeline-section-title">Confirmed upcoming characters</h2>
                   <div className="patches">{patches.filter(patch => patch.state === 'upcoming').map(renderPatch)}</div>
                   {[...announcedByPatch].map(([patch, agents]) => patch
-                    ? <TimelinePatch key={patch} name={patch} note="Expected"><UndatedBanners agents={agents} layout="timeline" {...undatedControls} /></TimelinePatch>
-                    : <UndatedBanners key="undated" agents={agents} layout="timeline" {...undatedControls} />)}
+                    ? <TimelinePatch key={patch} name={patch} note="Expected"><UndatedBanners agents={agents} layout="timeline" renderPair={renderPair} /></TimelinePatch>
+                    : <UndatedBanners key="undated" agents={agents} layout="timeline" renderPair={renderPair} />)}
                 </section>
                 {schedule.speculative.length > 0 && <section aria-label="Speculative characters">
                   <h2 className="timeline-section-title">Speculative characters</h2>
-                  <UndatedBanners agents={schedule.speculative} {...undatedControls} />
+                  <UndatedBanners agents={schedule.speculative} renderPair={renderPair} />
                 </section>}
               </>
             )}

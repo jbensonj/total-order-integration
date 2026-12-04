@@ -1,4 +1,5 @@
 import type { ScheduleEntry } from '../shared/history';
+import { bannersFor } from '../model/banner-plan.ts';
 
 export interface BudgetAssumptions {
   saved: number;
@@ -26,14 +27,12 @@ export function forecast(entries: ScheduleEntry[], copies: Record<string, number
   const events = new Map<number, { cost: number; names: string[] }>();
   for (const entry of active) {
     const when = Math.max(start, day(entry.startDate ?? asOf));
-    const characterCopies = copies[entry.id] ?? 0;
-    const engineCopies = copies[entry.engineAppearanceId ?? ''] ?? 0;
-    const cost = characterCopies * budget.characterCost + engineCopies * budget.engineCost;
-    if (characterCopies + engineCopies > 0) {
+    for (const banner of bannersFor(entry)) {
+      const count = copies[banner.id] ?? 0;
+      if (count <= 0) continue;
       const event = events.get(when) ?? { cost: 0, names: [] };
-      event.cost += cost;
-      if (characterCopies) event.names.push(`${entry.characterName} × ${characterCopies}`);
-      if (engineCopies) event.names.push(`${entry.engineName} × ${engineCopies}`);
+      event.cost += count * (banner.kind === 'character' ? budget.characterCost : budget.engineCost);
+      event.names.push(`${banner.name} × ${count}`);
       events.set(when, event);
     }
   }

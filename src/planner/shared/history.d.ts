@@ -10,6 +10,7 @@ export interface HistoryEntry {
   phaseLabel?: string;
   channel?: string;
   displayOrder?: number;
+  isRerun?: boolean;
 }
 
 export interface ScheduleEntry extends HistoryEntry {
@@ -35,6 +36,7 @@ export interface ScheduleEntry extends HistoryEntry {
 export interface UndatedAgent {
   id: string;
   characterName: string;
+  engineName?: string;
   patchHint?: string;
   sources: string[];
 }

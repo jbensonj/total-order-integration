@@ -21,13 +21,15 @@ const idsByAgentName = new Map([...Object.entries(agentNames), ...Object.entries
   .map(([id, name]) => [nameKey(name), id]));
 const idsByEngineName = new Map(Object.entries(engineNames).map(([id, name]) => [nameKey(name), id]));
 
-export const agentIdByName = (name: string) => idsByAgentName.get(nameKey(name));
+export const itemIdByName = (kind: Banner['kind'], name: string) =>
+  (kind === 'character' ? idsByAgentName : idsByEngineName).get(nameKey(name));
 
-export function featuredItemId(entry: ScheduleEntry, kind: Banner['kind']): string | undefined {
+export function featuredItemId(entry: Pick<ScheduleEntry, 'characterId' | 'characterName' | 'engineId' | 'engineName'>,
+  kind: Banner['kind']): string | undefined {
   if (kind === 'character') {
-    return entry.characterId.match(/^(?:character:)?(\d+)$/)?.[1] ?? agentIdByName(entry.characterName);
+    return entry.characterId.match(/^(?:character:)?(\d+)$/)?.[1] ?? itemIdByName(kind, entry.characterName);
   }
-  return entry.engineId?.match(/^(?:engine:)?(\d+)$/)?.[1] ?? idsByEngineName.get(nameKey(entry.engineName ?? ''));
+  return entry.engineId?.match(/^(?:engine:)?(\d+)$/)?.[1] ?? itemIdByName(kind, entry.engineName ?? '');
 }
 
 export interface ShowcaseGear {

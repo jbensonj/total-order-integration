@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { additionalTargets, buildBannerEvidence } from '../../src/planner/model/banner-plan.ts';
+import { additionalTargets, bannersFor, buildBannerEvidence } from '../../src/planner/model/banner-plan.ts';
 import { readSchedule } from '../../src/planner/model/schedule.ts';
 import type { SignalPull } from '../../src/planner/model/pull-archive.ts';
 import type { RecordedOutcome } from '../../src/planner/shared/account.d.ts';
@@ -60,16 +60,26 @@ test('a later Stable Channel copy adds to a recorded featured copy exactly once'
   }
 });
 
-test('an undated agent target uses known ownership without claiming a historical acquisition', () => {
+test('undated agent and engine targets use independent ownership and stable appearance IDs', () => {
   const undated = [
-    {id:'returning', characterName:'Ellen Joe', sources:[]},
+    {id:'returning', characterName:'Ellen Joe', engineName:'Deep Sea Visitor', sources:[]},
     {id:'new-agent', characterName:'Example Future Agent', sources:[]},
   ];
-  const evidence = buildBannerEvidence(entries, [pull('1','2026-01-12')], [{id:1191,mindscape:'M1'}], [], undated);
+  const evidence = buildBannerEvidence(entries, [pull('1','2026-01-12')],
+    [{id:1191,mindscape:'M1',w_engine_id:14119,refinement:'R3'}], [], undated);
   assert.equal(evidence.returning.owned, 2);
   assert.equal(evidence.returning.onBanner, 0);
   assert.equal(evidence.old.onBanner, 1);
+  assert.equal(evidence['returning:engine'].owned, 3);
+  assert.equal(evidence['returning:engine'].onBanner, 0);
   assert.equal(evidence['new-agent'].owned, 0);
+  assert.equal(evidence['new-agent:engine'].owned, 0);
+  const placeholder = bannersFor(undated[1])[1];
+  assert.equal(placeholder.name, 'Example Future Agent W-Engine');
+  assert.equal(placeholder.id, bannersFor({...undated[1], engineName:'Announced Name'})[1].id);
+  const targets = {returning:3, 'returning:engine':4, 'current-engine':5, 'new-agent:engine':2};
+  assert.deepEqual(additionalTargets(entries, evidence, targets, undated),
+    {returning:1, 'returning:engine':1, 'current-engine':1, 'new-agent:engine':2});
 });
 
 test('future targets are chronological lifetime totals with only incremental costs across reruns', () => {

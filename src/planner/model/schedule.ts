@@ -1,10 +1,21 @@
 import catalog from './schedule.json' with { type: 'json' };
 import type { ScheduleData, ScheduleEntry, TransitionPreview } from '../shared/history';
+import { featuredItemId } from './pulled-items.ts';
 
 type CatalogEntry = Omit<ScheduleEntry, 'status'>;
 const entries = catalog.entries as CatalogEntry[];
 const releases = [...catalog.releases].sort((a, b) => a.opensAt.localeCompare(b.opensAt));
 const patchEnds = new Map(releases.map(release => [release.patch, release.endsAt]));
+
+// Use the full catalog so hiding a debut patch cannot turn a rerun into a debut.
+const agentKey = (entry: CatalogEntry) => featuredItemId(entry, 'character') ?? entry.characterId;
+const firstOpening = new Map<string, string>();
+for (const entry of entries) {
+  if (entry.certainty !== 'confirmed' || !entry.startDate) continue;
+  const agent = agentKey(entry);
+  const earliest = firstOpening.get(agent);
+  if (!earliest || entry.startDate < earliest) firstOpening.set(agent, entry.startDate);
+}
 
 export function outcomeTarget(id: string) {
   const entry = entries.find(row => row.id === id || row.engineAppearanceId === id);
@@ -35,7 +46,9 @@ export function readSchedule(preview?: TransitionPreview, clock = new Date()): S
         if (entry.patch === window.patch && instant < Date.parse(window.opensAt)) status = 'upcoming';
       }
     }
-    return { ...entry, patchEndUtc: patchEnds.get(entry.patch), status };
+    const first = firstOpening.get(agentKey(entry));
+    const isRerun = entry.channel === 'rescreening' || Boolean(first && entry.startDate && first < entry.startDate);
+    return { ...entry, isRerun, patchEndUtc: patchEnds.get(entry.patch), status };
   });
   return { now, asOf, preview, entries: schedule, announced: catalog.announced, speculative: catalog.speculative,
     coverage: catalog.coverage, characters: catalog.characters,

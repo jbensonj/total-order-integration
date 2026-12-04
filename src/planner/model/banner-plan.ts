@@ -2,7 +2,7 @@ import type { Banner } from '../shared/banner';
 import type { RecordedOutcome } from '../shared/account';
 import type { ScheduleEntry, UndatedAgent } from '../shared/history';
 import type { SignalPull } from './pull-archive';
-import { agentIdByName, countPulledAppearances, featuredItemId, ownershipEvidence, type ShowcaseGear } from './pulled-items.ts';
+import { countPulledAppearances, featuredItemId, itemIdByName, ownershipEvidence, type ShowcaseGear } from './pulled-items.ts';
 
 export interface BannerEvidence {
   owned: number;
@@ -16,27 +16,29 @@ export interface BannerEvidence {
 
 const nameKey = (kind: Banner['kind'], name: string) => `${kind}:${name.trim().toLowerCase()}`;
 
-function appearances(entries: readonly ScheduleEntry[]) {
-  return entries.flatMap(entry => {
-    const items = [{ id:entry.id, kind:'character' as Banner['kind'], name:entry.characterName }];
-    if (entry.engineName && entry.engineAppearanceId) {
-      items.push({id:entry.engineAppearanceId, kind:'engine', name:entry.engineName});
-    }
-    return items.map(item => ({ ...item,
-      itemKey: featuredItemId(entry, item.kind) ?? nameKey(item.kind, item.name),
-    }));
-  });
+type PlannerEntry = ScheduleEntry | UndatedAgent;
+
+export function bannersFor(entry: PlannerEntry): Banner[] {
+  const banners: Banner[] = [{id:entry.id, kind:'character', name:entry.characterName, initial:entry.characterName.charAt(0)}];
+  if ('status' in entry && entry.status === 'past' && (!entry.engineName || !entry.engineAppearanceId)) return banners;
+  const engineId = ('engineAppearanceId' in entry && entry.engineAppearanceId) || `${entry.id}:engine`;
+  const name = entry.engineName || `${entry.characterName} W-Engine`;
+  banners.push({id:engineId, kind:'engine', name, initial:entry.engineName?.charAt(0) || 'W'});
+  return banners;
+}
+
+function appearances(entries: readonly PlannerEntry[]) {
+  return entries.flatMap(entry => bannersFor(entry).map(item => {
+    const id = 'certainty' in entry ? featuredItemId(entry, item.kind) : itemIdByName(item.kind, item.name);
+    return {...item, itemKey:id ?? nameKey(item.kind, item.name)};
+  }));
 }
 
 export function buildBannerEvidence(
   entries: readonly ScheduleEntry[], records: readonly SignalPull[], showcase: readonly ShowcaseGear[] | null,
   outcomes: readonly RecordedOutcome[] = [], undated: readonly UndatedAgent[] = [],
 ): Record<string, BannerEvidence> {
-  const items = appearances(entries);
-  for (const agent of undated) {
-    items.push({id:agent.id, kind:'character', name:agent.characterName,
-      itemKey:agentIdByName(agent.characterName) ?? nameKey('character', agent.characterName)});
-  }
+  const items = appearances([...entries, ...undated]);
   const byAppearance = new Map(items.map(item => [item.id, item]));
   const byName = new Map(items.map(item => [nameKey(item.kind, item.name), item.itemKey]));
   const acquired = ownershipEvidence(records, showcase);
@@ -84,12 +86,13 @@ export function buildBannerEvidence(
 }
 
 export function additionalTargets(entries: readonly ScheduleEntry[], evidence: Readonly<Record<string, BannerEvidence>>,
-  targets: Readonly<Record<string, number>>): Record<string, number> {
+  targets: Readonly<Record<string, number>>, undated: readonly UndatedAgent[] = []): Record<string, number> {
   const future = entries.filter(entry => entry.status !== 'past' && entry.certainty === 'confirmed' && entry.startDate)
     .sort((a, b) => a.startDate!.localeCompare(b.startDate!) || (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
   const planned = new Map<string, number>();
   const additional: Record<string, number> = {};
-  for (const item of appearances(future)) {
+  // Undated targets are budgeted today, ahead of dated targets for the same item.
+  for (const item of appearances([...undated, ...future])) {
     const target = targets[item.id];
     if (!Number.isSafeInteger(target) || target <= 0) continue;
     const floor = Math.max(evidence[item.id]?.owned ?? 0, planned.get(item.itemKey) ?? 0);

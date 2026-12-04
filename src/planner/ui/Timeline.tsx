@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { HistoryEntry } from '../shared/history';
-import type { HistoryPhase } from './history-layout';
+import { dateLabel, rangeLabels, type HistoryPhase } from './history-layout';
 
 export function TimelinePatch({
   name, current = false, note, children,
@@ -13,8 +13,7 @@ export function TimelinePatch({
   return (
     <section className="patch" aria-label={`Patch ${name}`}>
       <h2 className="patch-heading">
-        {current ? 'Now · ' : ''}Patch {name}
-        {note && <span> · {note}</span>}
+        {current ? 'Now · ' : note ? note + ' · ' : ''}Patch {name}
       </h2>
       {children}
     </section>
@@ -22,14 +21,23 @@ export function TimelinePatch({
 }
 
 export function TimelinePhase<T extends HistoryEntry>({
-  patch, phase, state, renderPair,
+  patch, phase, state, referenceYear, renderPair,
 }: {
   patch: string;
   phase: HistoryPhase<T>;
   state: 'past' | 'current' | 'upcoming';
+  referenceYear: number;
   renderPair: (entry: T) => ReactNode;
 }) {
   const label = phase.label ?? (phase.number === null ? 'Phase unknown' : `Phase ${phase.number}`);
+  const range = phase.start && phase.start !== phase.end ? rangeLabels(phase.start, phase.end, referenceYear) : null;
+  const extensions = new Map<string, string[]>();
+  for (const entry of phase.entries) {
+    if (entry.endDate === phase.end) continue;
+    const names = extensions.get(entry.endDate) ?? [];
+    names.push(entry.engineName ? `${entry.characterName} + W-Engine` : entry.characterName);
+    extensions.set(entry.endDate, names);
+  }
 
   return (
     <section className="phase has-dates" aria-label={`Patch ${patch} ${label}`}>
@@ -38,14 +46,12 @@ export function TimelinePhase<T extends HistoryEntry>({
       </div>
       <p className="phase-dates">
         {phase.channel === 'rescreening' && <span>Rescreening · </span>}
-        {phase.start ? <>{phase.end === null && 'Starts '}<time dateTime={phase.start}>{phase.start}</time></> : 'Start not set'}
-        {phase.end !== null && <> – <time dateTime={phase.end}>{phase.end}</time></>}
+        {range && <><time dateTime={phase.start!}>{range.first}</time>–</>}
+        {!phase.start && 'Ends '}
+        <time dateTime={phase.end}>{range?.last ?? dateLabel(phase.end, referenceYear)}</time>
+        {[...extensions].map(([end, names]) => <span key={end}> · {names.join(', ')} through <time dateTime={end}>{dateLabel(end, referenceYear, phase.end)}</time></span>)}
       </p>
-      <div className="phase-pairs">{phase.entries.map(entry => phase.end === null
-        ? <div key={entry.id} className="phase-offer">{renderPair(entry)}
-            <p className="offer-end">Ends <time dateTime={entry.endDate}>{entry.endDate}</time></p>
-          </div>
-        : renderPair(entry))}</div>
+      <div className="phase-pairs">{phase.entries.map(entry => renderPair(entry))}</div>
     </section>
   );
 }

@@ -3,9 +3,10 @@ import type { ScheduleEntry } from '../shared/history';
 import { TimelinePatch, TimelinePhase } from './Timeline';
 import { groupHistory } from './history-layout';
 
-export function BannerHistory({ entries, onExpandedChange, participatedPatches, renderPair }: {
+export function BannerHistory({ entries, onExpandedChange, participatedPatches, referenceYear, renderPair }: {
   entries: ScheduleEntry[]; onExpandedChange: (expanded: boolean) => void;
   participatedPatches: ReadonlySet<string>;
+  referenceYear: number;
   renderPair: (entry: ScheduleEntry) => ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -49,7 +50,8 @@ export function BannerHistory({ entries, onExpandedChange, participatedPatches, 
   }
   function renderPatch(patch: typeof patches[number]) {
     return <TimelinePatch key={patch.name} name={patch.name}>
-      {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} phase={phase} state="past" renderPair={renderPair} />)}
+      {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} phase={phase} state="past"
+        referenceYear={referenceYear} renderPair={renderPair} />)}
     </TimelinePatch>;
   }
   return <>
