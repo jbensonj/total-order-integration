@@ -27,7 +27,17 @@ test.beforeEach(async ({ page }) => {
 
 test('banner selection, forecast, archive and maintenance preview work together', async ({ page }) => {
   const total = page.getByTestId('forecast-total');
-  await page.getByLabel('Pulls available now', { exact: true }).fill('240');
+  await expect(total).toBeHidden();
+  await expect(page.locator('.forecast input')).toHaveCount(0);
+  const assumptions = page.getByRole('button', { name: 'Forecast assumptions' });
+  await assumptions.focus();
+  await assumptions.press('Enter');
+  await expect(assumptions).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.forecast').getByRole('note')).toContainText('assumed until you enter savings');
+  await assumptions.press('Escape');
+  await expect(total).toBeHidden();
+  await page.getByRole('button', { name: 'Import account' }).click();
+  await enterSavings(page, 0, 240, 0, 0);
   await expect(total).toHaveText('240');
   const character = page.getByTestId('tile-' + target);
   await character.getByRole('button').first().click();
@@ -37,13 +47,17 @@ test('banner selection, forecast, archive and maintenance preview work together'
   const engine = page.getByTestId('tile-3.2-phase-1:engine:14161');
   await engine.getByRole('button').first().click();
   await expect(total).toHaveText('-40');
+  await assumptions.click();
+  await expect(total).toBeVisible();
+  await expect(page.locator('.forecast').getByRole('note')).toContainText('Largest planned shortfall');
+  await assumptions.click();
   await expect(character).toContainText('2 copies');
   await page.getByRole('button', { name: 'Show previous banners' }).click();
   await expect(page.getByRole('heading', { name: 'Patch 1.0', exact: true })).toBeAttached();
   await page.getByRole('button', { name: 'Hide previous banners' }).click();
   await page.getByLabel('Transition preview').selectOption('maintenance');
   await expect(page.getByText(/Maintenance · Patch 3.2/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Import account' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Account', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Exit preview' }).click();
   await expect(total).toHaveText('-40');
 });
@@ -164,7 +178,8 @@ test('planner retains desktop typography and panel proportions after tab and the
   expect(cells.forecast / cells.width).toBeCloseTo(0.41, 2);
   expect(cells.y).toBe(0);
 
-  await page.getByLabel('Pulls available now', { exact: true }).fill('73');
+  await page.getByRole('button', { name: 'Import account' }).click();
+  await enterSavings(page, 0, 73, 0, 0);
   await page.getByRole('tab', { name: 'Drive Disc Optimizer' }).click();
   await expect(heading).toBeHidden();
   await page.getByRole('tab', { name: 'Pull Planner' }).click();
@@ -174,7 +189,7 @@ test('planner retains desktop typography and panel proportions after tab and the
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(heading).toHaveCSS('font-size', '25px');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.getByRole('button', { name: 'Import account' }).click();
+  await page.getByRole('button', { name: 'Account', exact: true }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByLabel('Residual Signals', { exact: true })).toBeVisible();
   expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);

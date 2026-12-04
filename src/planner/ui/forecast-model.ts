@@ -22,7 +22,7 @@ export function forecast(entries: ScheduleEntry[], copies: Record<string, number
   }
   const events = new Map<number, { cost: number; names: string[] }>();
   for (const entry of active) {
-    const when = day(entry.startDate ?? asOf);
+    const when = Math.max(start, day(entry.startDate ?? asOf));
     const characterCopies = copies[entry.id] ?? 0;
     const engineCopies = copies[entry.engineAppearanceId ?? ''] ?? 0;
     const cost = characterCopies * budget.characterCost + engineCopies * budget.engineCost;
@@ -34,22 +34,19 @@ export function forecast(entries: ScheduleEntry[], copies: Record<string, number
       events.set(when, event);
     }
   }
-  const allocationStart = Math.min(start, ...events.keys());
-  const points = [{ day: allocationStart, balance: budget.saved, label: 'Current savings before planned allocations' }];
+  const points = [{ day: start, balance: budget.saved, label: 'Starting balance for this forecast' }];
   let balance = budget.saved;
-  let previous = allocationStart;
+  let previous = start;
   for (const [when, event] of [...events].sort(([a], [b]) => a - b)) {
-    if (previous < start && when > start) points.push({ day: start, balance, label: 'Now' });
-    balance += (Math.max(start, when) - Math.max(start, previous)) * budget.income / 42;
+    balance += (when - previous) * budget.income / 42;
     points.push({ day: when, balance, label: 'Before pulls' });
     balance -= event.cost;
     points.push({ day: when, balance, label: `${event.names.join(', ')}: ${event.cost} pulls` });
     previous = when;
   }
-  if (previous < start) points.push({ day: start, balance, label: 'Now' });
-  balance += (end - Math.max(start, previous)) * budget.income / 42;
+  balance += (end - previous) * budget.income / 42;
   points.push({ day: end, balance, label: 'End of forecast' });
-  return { start: Math.min(start, ...patches.values()), today: start, allocationStart, end, points, patches: [...patches].sort((a, b) => a[1] - b[1]),
+  return { start: Math.min(start, ...patches.values()), today: start, end, points, patches: [...patches].sort((a, b) => a[1] - b[1]),
     balance, minimum: Math.min(...points.map(point => point.balance)),
     withoutPulls: budget.saved + (end - start) * budget.income / 42 };
 }

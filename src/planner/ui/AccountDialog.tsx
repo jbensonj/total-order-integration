@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { AccountImport } from '../shared/account';
 import { PullHistoryImport } from './PullHistoryImport';
 import { WalletForm } from './WalletForm';
+import type { SavedPullHistory } from '../model/pull-storage';
 
 export function AccountDialog({ planner, scope, account, onSaved, onClose, onHistoryChange }: {
   planner: PlannerApi;
@@ -10,7 +11,7 @@ export function AccountDialog({ planner, scope, account, onSaved, onClose, onHis
   account: AccountImport | null;
   onSaved: (account: AccountImport) => void;
   onClose: () => void;
-  onHistoryChange: (summary: { profiles: number; pulls: number }) => void;
+  onHistoryChange: (history: SavedPullHistory) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [review, setReview] = useState<AccountImport | null>(account);

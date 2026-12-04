@@ -93,6 +93,7 @@
 .planner-screen .selected .avatar { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
 .planner-screen .selected:has(.tile-controls) .avatar { background: var(--accent); color: var(--bg); }
 .planner-screen .tile-name { font-size: 14px; line-height: 1.2; }
+.planner-screen .tile-pulled { display: block; margin-top: 3px; color: var(--accent); font-size: 12px; font-weight: 500; }
 .planner-screen .selected .tile-name { font-weight: 600; }
 .planner-screen .tile-status { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .planner-screen .selected .tile-status { color: var(--accent); }
@@ -108,16 +109,20 @@
 .planner-screen .past-tile .tile-header { color: var(--muted); }
 .planner-screen .past-tile .tile-header:hover { background: transparent; }
 .planner-screen .forecast { border-left: 1px solid var(--border); padding: 24px 28px 16px; min-width: 0; overflow-y: auto; }
-.planner-screen .forecast h2 { font-size: 25px; font-weight: 650; letter-spacing: -.4px; margin: 0 0 10px; }
+.planner-screen .forecast-heading-row { display: flex; align-items: center; gap: 6px; position: relative; margin-bottom: 10px; }
+.planner-screen .forecast h2 { font-size: 25px; font-weight: 650; letter-spacing: -.4px; margin: 0; }
+.planner-screen .forecast-info-button { display: inline-grid; place-items: center; padding: 0; width: 30px; height: 30px; border: 0; background: transparent; color: var(--muted); border-radius: 50%; }
+.planner-screen .forecast-info-button span { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid currentColor; border-radius: 50%; font: 600 12px/1 Georgia, serif; }
+.planner-screen .forecast-info-button:hover, .planner-screen .forecast-info-button[aria-expanded=true] { color: var(--accent); }
+.planner-screen .forecast-info-panel { position: absolute; top: calc(100% + 5px); left: 0; z-index: 2; width: min(100%, 340px); padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-size: 13px; box-shadow: 0 6px 18px #0002; }
+.planner-screen .forecast-info-panel dl { margin: 0; }
+.planner-screen .forecast-info-panel dl > div { display: flex; justify-content: space-between; gap: 12px; padding-block: 3px; }
+.planner-screen .forecast-info-panel dd { margin: 0; text-align: right; }
+.planner-screen .forecast-info-panel p { margin: 8px 0 0; color: var(--muted); line-height: 1.45; }
 .planner-screen .forecast-subtitle { color: var(--muted); margin: 0; font-size: 14px; }
 .planner-screen .budget-chart { display: block; width: 100%; height: min(43vh, 440px); margin-top: 16px; overflow: visible; }
 .planner-screen .saving-line { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
 .planner-screen .chart-scroll { overflow-x: auto; }
-.planner-screen .budget-total { font-size: 14px; margin: 8px 0 16px; }
-.planner-screen .budget-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.planner-screen .budget-inputs label { color: var(--muted); font-size: 12px; }
-.planner-screen .budget-inputs input { display: block; width: 100%; margin-top: 5px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; color: var(--text); background: var(--bg); }
-.planner-screen .budget-help { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .planner-screen .budget-chart text { fill: var(--text); font-family: inherit; font-size: 14px; }
 .planner-screen .budget-chart .axis-title { font-weight: 600; }
 .planner-screen .gridline { stroke: var(--grid); stroke-dasharray: 4 4; }

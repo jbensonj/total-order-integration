@@ -4,16 +4,19 @@ import { TimelinePatch, TimelinePhase } from './Timeline';
 import { groupHistory } from './history-layout';
 import { BannerTile } from './BannerTile';
 
-export function HistoryPair({ entry }: { entry: ScheduleEntry }) {
+type AppearanceCounts = Readonly<Record<string, number>>;
+
+export function HistoryPair({ entry, pulledByAppearance }: { entry: ScheduleEntry; pulledByAppearance?: AppearanceCounts }) {
   return (
     <div className="banner-pair">
       <div className="tile-slot">
-        <BannerTile readOnly banner={{ id: entry.id, name: entry.characterName,
+        <BannerTile readOnly pulledCopies={pulledByAppearance?.[entry.id]} banner={{ id: entry.id, name: entry.characterName,
           initial: entry.characterName.charAt(0), kind: 'character' }} />
       </div>
       {entry.engineName && (
         <div className="tile-slot">
-          <BannerTile readOnly banner={{ id: entry.engineAppearanceId ?? `${entry.id}-engine`, name: entry.engineName,
+          <BannerTile readOnly pulledCopies={entry.engineAppearanceId ? pulledByAppearance?.[entry.engineAppearanceId] : undefined}
+            banner={{ id: entry.engineAppearanceId ?? `${entry.id}-engine`, name: entry.engineName,
             initial: entry.engineName.charAt(0), kind: 'engine' }} />
         </div>
       )}
@@ -21,7 +24,9 @@ export function HistoryPair({ entry }: { entry: ScheduleEntry }) {
   );
 }
 
-export function BannerHistory({ entries, onExpandedChange }: { entries: ScheduleEntry[]; onExpandedChange: (expanded: boolean) => void }) {
+export function BannerHistory({ entries, onExpandedChange, pulledByAppearance }: {
+  entries: ScheduleEntry[]; onExpandedChange: (expanded: boolean) => void; pulledByAppearance?: AppearanceCounts;
+}) {
   const [expanded, setExpanded] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const previousTop = useRef<number | null>(null);
@@ -59,7 +64,7 @@ export function BannerHistory({ entries, onExpandedChange }: { entries: Schedule
                   {patch.phases.map(phase => (
                     <TimelinePhase key={phase.key} patch={patch.name} number={phase.number} phaseLabel={phase.label} channel={phase.channel}
                       state="past" dates={{ start: phase.start, end: phase.end }}>
-                      {phase.entries.map(entry => <HistoryPair key={entry.id} entry={entry} />)}
+                      {phase.entries.map(entry => <HistoryPair key={entry.id} entry={entry} pulledByAppearance={pulledByAppearance} />)}
                     </TimelinePhase>
                   ))}
                 </TimelinePatch>
@@ -67,7 +72,7 @@ export function BannerHistory({ entries, onExpandedChange }: { entries: Schedule
             </div>
           </>
         ) : (
-          <HistoryPair entry={patches.at(-1)!.phases.at(-1)!.entries.at(-1)!} />
+          <HistoryPair entry={patches.at(-1)!.phases.at(-1)!.entries.at(-1)!} pulledByAppearance={pulledByAppearance} />
         )}
       </div>
       <button

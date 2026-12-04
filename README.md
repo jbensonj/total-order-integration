@@ -27,6 +27,10 @@ Under **Current savings**, enter Polychrome, Encrypted Master Tapes, Monochrome 
 
 The bundled banner schedule carries forward the original planner snapshot and labels provisional entries. [Banner archive](https://zzz.163.moe/banners) · [Official banner notice](https://zenless.hoyoverse.com/m/en-us/news/165979).
 
+Choose **Show previous banners** to see **Pulled ×N** on matched agent and W-Engine cards. Each count covers copies of that featured item recorded on that specific run. Matching uses game item ID, channel and a confirmed banner window. The calendar gives dates without cutover times, so pulls on an uncertain opening or closing day stay unattributed. All records remain available in **Account → Saved pull history**. For multiple saved profiles, the **Saved profile** selector controls which history appears on the timeline and remembers the choice in this browser.
+
+The **ⓘ** beside **Pulls remaining** shows the starting funds, assumed income, planned costs per copy, and projected end balance. The projection starts today. Earlier pull records establish what the player received. Their wallet before its first saved balance has a lower bound of zero and no known exact value. Adding recorded pulls to the timeline never charges their cost to today's wallet.
+
 ## Drive Disc Optimizer
 
 Open **Showcase**, enter your UID, load your visible agents and upload a Scanner.Next disc export. Choose an agent and select **Find builds** to compare your inventory. Maximum character, skill and engine levels are assumed. Actual disc levels, Mindscape, equipped W-Engine and refinement are inputs. Hidden agents and missing equipment can limit coverage. [Scanner.Next](https://github.com/ZztIsolation/ZZZ-Scanner.Next) · [Enka ZZZ schema](https://github.com/EnkaNetwork/API-docs/blob/master/docs/zzz/api.md).

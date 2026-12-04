@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../../api.mjs';
 import { MAX_BACKUP_BYTES, parseRngBackup } from '../model/rng-backup.mjs';
-import { assertHistoryScope, summarizePullHistory, type PullArchive, type PullBatch, type SignalPull } from '../model/pull-archive';
-import { pullHistoryTransaction } from '../model/pull-storage';
+import { assertHistoryScope, type PullBatch, type SignalPull } from '../model/pull-archive';
+import { pullHistoryTransaction, type SavedPullHistory } from '../model/pull-storage';
 
 const channels: Record<string, string> = {
   '1': 'Stable', '2': 'Exclusive', '3': 'W-Engine', '5': 'Bangboo', '102': 'Rescreening', '103': 'Reverberation',
@@ -23,12 +23,11 @@ function pullDate(row: SignalPull) {
 
 export function PullHistoryImport({ scope, onHistoryChange }: {
   scope: string;
-  onHistoryChange?: (summary: ReturnType<typeof summarizePullHistory>) => void;
+  onHistoryChange: (history: SavedPullHistory) => void;
 }) {
-  const [archives, setArchives] = useState<PullArchive[]>([]);
+  const [{ archives, activeKey }, setHistory] = useState<SavedPullHistory>({ archives: [], activeKey: '' });
   const [batches, setBatches] = useState<PullBatch[]>([]);
   const [index, setIndex] = useState(0);
-  const [selectedKey, setSelectedKey] = useState('');
   const [visible, setVisible] = useState(25);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
@@ -37,7 +36,7 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
   const link = useRef<HTMLInputElement>(null);
   const abort = useRef<AbortController | null>(null);
   const saved = useRef<HTMLDetailsElement>(null);
-  const active = archives.find(item => item.key === selectedKey) ?? archives[0];
+  const active = archives.find(item => item.key === activeKey);
   const batch = batches[index];
   const compatible = !batch?.uid || scope === 'guest' || scope === batch.uid;
 
@@ -45,8 +44,8 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
     let current = true;
     void pullHistoryTransaction(scope).then(result => {
       if (current) {
-        setArchives(result.archives);
-        onHistoryChange?.(summarizePullHistory(result.archives));
+        setHistory(result);
+        onHistoryChange(result);
       }
     })
       .catch(cause => { if (current) setError(message(cause)); });
@@ -66,10 +65,10 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
   }
 
   async function persist(item: PullBatch) {
-    const result = await pullHistoryTransaction(scope, item);
+    const result = await pullHistoryTransaction(scope, { batch: item });
     const archive = result.archives[0];
-    setArchives(result.archives); setSelectedKey(archive.key); setVisible(25);
-    onHistoryChange?.(summarizePullHistory(result.archives));
+    setHistory(result); setVisible(25);
+    onHistoryChange(result);
     if (saved.current) saved.current.open = false;
     const skipped = item.manualCount ? ` Skipped ${pulls(item.manualCount, 'manually entered ')}.` : '';
     const change = result.added ? `${pulls(result.added, 'new ')} added` : 'Already up to date';
@@ -81,6 +80,15 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
     try {
       await persist(batch);
       setBatches(batches.filter((_, i) => i !== index)); setIndex(0);
+    } catch (cause) { setError(message(cause)); }
+    finally { setBusy(''); }
+  }
+
+  async function selectProfile(selectKey: string) {
+    setBusy('Selecting profile…'); setError(''); setStatus('');
+    try {
+      const result = await pullHistoryTransaction(scope, { selectKey });
+      setHistory(result); setVisible(25); onHistoryChange(result);
     } catch (cause) { setError(message(cause)); }
     finally { setBusy(''); }
   }
@@ -106,7 +114,7 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
     <details ref={saved} hidden={!active}>
       <summary>Saved pull history{active && ` (${count(active.records.length)})`}</summary>
       {active && <>
-        {archives.length > 1 ? <label>Saved profile <select value={active.key} onChange={event => { setSelectedKey(event.target.value); setVisible(25); }}>
+        {archives.length > 1 ? <label>Saved profile <select disabled={!!busy} value={active.key} onChange={event => void selectProfile(event.target.value)}>
           {archives.map(archive => <option value={archive.key} key={archive.key}>{profileLabel(archive)} · {pulls(archive.records.length)} · {pullDate(archive.records[0]).slice(0, 10)}</option>)}
         </select></label> : <p>{profileLabel(active)}</p>}
         <table><thead><tr><th>Date</th><th>Pull</th><th>Rank</th><th>Channel</th></tr></thead>

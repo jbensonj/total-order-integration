@@ -32,10 +32,13 @@ test('forecast uses active dates, planned copies and only future income', () => 
   const current = schedule.entries.find(row => row.status === 'current' && row.engineAppearanceId)!;
   const budget = { saved: 200, income: 42, characterCost: 100, engineCost: 80 };
   const empty = forecast(schedule.entries, {}, schedule.asOf, budget);
-  const planned = forecast(schedule.entries, { [current.id]: 1, [current.engineAppearanceId!]: 2 }, schedule.asOf, budget);
+  const planned = forecast(schedule.entries, { [current.id]: 1, [current.engineAppearanceId!]: 2 }, schedule.asOf, budget, true);
   assert.equal(planned.balance, empty.balance - 260);
   assert.equal(planned.minimum, -60);
-  assert.ok(planned.points.some(point => point.balance === -60 && point.day < planned.today));
+  assert.ok(planned.start < planned.today);
+  assert.ok(planned.points.every(point => point.day >= planned.today));
+  assert.ok(planned.points.some(point => point.balance === -60 && point.day === planned.today));
+  assert.equal(planned.points[0].balance, budget.saved);
 });
 
 test('outcome debits are repeat-safe, snapshot-specific, date-validated and clear stale pity', () => {

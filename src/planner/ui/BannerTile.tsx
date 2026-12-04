@@ -1,17 +1,21 @@
 import type { Banner } from '../shared/banner';
 import { NumberInput } from './NumberInput';
 
-type Props = { banner: Banner } & ({ readOnly: true } | {
+type Props = { banner: Banner; pulledCopies?: number } & ({ readOnly: true } | {
   readOnly?: false;
   copies: number; expanded: boolean;
   onToggle: () => void; onCopies: (copies: number) => void;
 });
 
 export function BannerTile(props: Props) {
-  const { banner } = props;
+  const { banner, pulledCopies = 0 } = props;
   const identity = <>
     <span className="avatar" aria-hidden="true">{banner.initial}</span>
-    <span className="tile-name">{banner.name}</span>
+    <span className="tile-name">{banner.name}
+      {pulledCopies > 0 && <span className="tile-pulled" title="Recorded in this channel during this appearance">
+        Pulled ×{pulledCopies.toLocaleString()}
+      </span>}
+    </span>
   </>;
 
   if (props.readOnly) {
@@ -24,7 +28,8 @@ export function BannerTile(props: Props) {
   return <article className={`banner-tile ${copies > 0 ? 'selected' : ''}`}
     data-testid={`tile-${banner.id}`} data-selected={copies > 0}>
     <button className="tile-header" onClick={onToggle} aria-expanded={expanded}
-      aria-controls={`controls-${banner.id}`} aria-label={`${banner.name}, ${copies} copies`}>
+      aria-controls={`controls-${banner.id}`}
+      aria-label={`${banner.name}, ${copies} planned ${copies === 1 ? 'copy' : 'copies'}${pulledCopies > 0 ? `, pulled ×${pulledCopies}` : ''}`}>
       {identity}
       <span className="tile-status">{copies > 0 ? `${copies} ${copies === 1 ? 'copy' : 'copies'}` : expanded ? '0 copies' : '+ Add'}</span>
       {copies > 0 || expanded ? <span className={`chevron ${expanded ? 'up' : ''}`} aria-hidden="true" /> : null}

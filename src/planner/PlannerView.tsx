@@ -1,7 +1,7 @@
 import './planner.css';
 import { createPlanner } from './model/planner';
-import { pullHistoryTransaction } from './model/pull-storage';
-import { summarizePullHistory } from './model/pull-archive';
+import { pullHistoryTransaction, type SavedPullHistory } from './model/pull-storage';
+import { countPulledAppearances } from './model/pulled-items';
 import { useEffect, useMemo, useState } from 'react';
 import type { Banner } from './shared/banner';
 import type { ScheduleData, ScheduleEntry, TransitionPreview } from './shared/history';
@@ -32,7 +32,11 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
   const [account, setAccount] = useState<AccountImport | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountReady, setAccountReady] = useState(false);
-  const [history, setHistory] = useState({ profiles: 0, pulls: 0 });
+  const [history, setHistory] = useState<SavedPullHistory>({ archives: [], activeKey: '' });
+  const activeProfile = history.archives.find(archive => archive.key === history.activeKey);
+  const pulledByAppearance = useMemo(() => activeProfile && schedule && !preview
+    ? countPulledAppearances(activeProfile.records, schedule.entries) : {},
+  [activeProfile, schedule, preview]);
   const [outcomeOpen, setOutcomeOpen] = useState(false);
 
   function applyAccount(value: AccountImport) {
@@ -57,8 +61,8 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    if (accountScope !== 'shared') void pullHistoryTransaction(accountScope).then(({ archives }) => {
-      if (!cancelled) setHistory(summarizePullHistory(archives));
+    if (accountScope !== 'shared') void pullHistoryTransaction(accountScope).then(result => {
+      if (!cancelled) setHistory(result);
     }).catch(() => { if (!cancelled) setError('Unable to read the saved pull history.'); });
     void planner.getAccount().then(value => {
       if (!cancelled && value) applyAccount(value);
@@ -109,7 +113,7 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
   }
 
   function renderPair(entry: ScheduleEntry) {
-    if (entry.status === 'past') return <HistoryPair key={entry.id} entry={entry} />;
+    if (entry.status === 'past') return <HistoryPair key={entry.id} entry={entry} pulledByAppearance={pulledByAppearance} />;
     const banners: Banner[] = [{ id: entry.id, name: entry.characterName,
       initial: entry.characterName.charAt(0), kind: 'character' }];
     if (entry.engineName && entry.engineAppearanceId) banners.push({ id: entry.engineAppearanceId,
@@ -120,6 +124,7 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
         {banners.map(banner => (
           <div className={`tile-slot ${openPair && openId !== banner.id ? 'with-stems' : ''}`} key={banner.id}>
             <BannerTile banner={banner} copies={copies[banner.id] ?? 0} expanded={openId === banner.id}
+              pulledCopies={pulledByAppearance[banner.id]}
               onToggle={() => toggleTile(banner.id)}
               onCopies={value => setCopies(previous => ({ ...previous,
                 [banner.id]: Math.max(0, banner.kind === 'character' ? Math.min(7, value) : value),
@@ -146,12 +151,12 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
           <span className="saved-pulls">{account?.currentBalancesConfirmed || budget.saved > 0
             ? `${budget.saved.toLocaleString()} ${budget.saved === 1 ? 'pull' : 'pulls'} available`
             : 'Savings not entered'}</span>
-          {history.pulls > 0 && <span className="past-pull-count">{history.profiles > 1
-            ? `Pull history · ${history.profiles} profiles`
-            : `${history.pulls.toLocaleString()} past ${history.pulls === 1 ? 'pull' : 'pulls'}`}</span>}
+          {activeProfile && <span className="past-pull-count">{activeProfile.records.length.toLocaleString()} past {activeProfile.records.length === 1 ? 'pull' : 'pulls'}
+            {history.archives.length > 1 && <span title="Change the selected profile in Account → Saved pull history"> · {activeProfile.uid ? `UID ${activeProfile.uid}` : `Backup profile ${activeProfile.profileId}`}</span>}
+          </span>}
         </div>
         {accountScope !== 'shared' && <button className="account-button" disabled={!accountReady || Boolean(preview)} onClick={openAccount}>
-          {account || history.profiles ? 'Account' : 'Import account'}
+          {account || activeProfile ? 'Account' : 'Import account'}
         </button>}
         {account && <button className="account-button" disabled={Boolean(preview)} onClick={() => setOutcomeOpen(true)}>Record result</button>}
       </header>
@@ -183,7 +188,7 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
             {!schedule && !error && <p className="history-message" role="status">Loading banner schedule…</p>}
             {schedule && (
               <>
-                <BannerHistory onExpandedChange={setShowHistory} entries={archived.flatMap(patch => patch.phases.flatMap(phase => phase.entries))} />
+                <BannerHistory onExpandedChange={setShowHistory} entries={archived.flatMap(patch => patch.phases.flatMap(phase => phase.entries))} pulledByAppearance={pulledByAppearance} />
                 <div className="patches">
                   {visible.map(patch => (
                     <TimelinePatch key={patch.name} name={patch.name}
@@ -215,7 +220,7 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
             )}
           </div>
         </section>
-        <Forecast schedule={schedule} copies={copies} budget={budget} onBudget={setBudget} showHistory={showHistory} />
+        <Forecast schedule={schedule} copies={copies} budget={budget} hasSavings={Boolean(account?.currentBalancesConfirmed)} showHistory={showHistory} />
       </div>
       {accountOpen && <AccountDialog planner={planner} scope={accountScope} account={account} onSaved={applyAccount}
         onHistoryChange={setHistory} onClose={() => setAccountOpen(false)} />}
