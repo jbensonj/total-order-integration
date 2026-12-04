@@ -1,0 +1,168 @@
+
+  #disc-farming-routes {
+
+    --cw-bg: light-dark(#fff, #171b21);
+    --cw-ink: light-dark(#171b25, #e9edf3);
+    --cw-muted: light-dark(#586174, #b4bdca);
+    --cw-rule: light-dark(#dcdfe5, #3b424e);
+    --cw-teal: light-dark(#006f81, #68d3d7);
+    --cw-tint: light-dark(#edf7f8, #1d3037);
+    --cw-groove: light-dark(#e5ebee, #38454e);
+    --cw-puck: light-dark(#f6f8f9, #252e37);
+    font: 14px/1.45 "Segoe UI", sans-serif;
+    color: var(--cw-ink);
+    background: var(--cw-bg);
+    container-type: inline-size;
+    position: relative;
+  }
+  #disc-farming-routes *, #disc-farming-routes *::before, #disc-farming-routes *::after {box-sizing: border-box;}
+  #disc-farming-routes .columns {display: grid; grid-template-columns: minmax(0,59fr) minmax(0,41fr); align-items: start;}
+  #disc-farming-routes .farm {min-width: 0; padding: 22px clamp(14px, 2vw, 28px) 18px; border-left: 1px solid var(--cw-rule);}
+  #disc-farming-routes .farm h2 {margin: 0 0 12px; font: 650 25px/1.25 "Segoe UI",sans-serif; color: var(--cw-ink); letter-spacing: -.4px;}
+  #disc-farming-routes .objectives {display: inline-flex; margin: 0; padding: 0; border: 1px solid var(--cw-rule); border-radius: 5px;}
+  #disc-farming-routes .objective-tools {display: flex; align-items: center;}
+  #disc-farming-routes .damage-info {display: inline-grid; place-items: center; vertical-align: middle; width: 24px; height: 24px; margin-left: 2px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--cw-muted); cursor: pointer;}
+  #disc-farming-routes .damage-info span {display: grid; place-items: center; width: 15px; height: 15px; border: 1px solid currentColor; border-radius: 50%; font: 600 11px/1 "Segoe UI", sans-serif;}
+  #disc-farming-routes .damage-info:is(:hover,:focus-visible,[aria-expanded="true"]) {color: var(--cw-teal);}
+  #disc-farming-routes .damage-info:focus-visible {outline: 2px solid var(--cw-teal);}
+  #damage-info-content {position: absolute; z-index: 2; width: max-content; max-width: min(265px, calc(100% - 16px)); padding: 8px 11px; border: 1px solid var(--cw-rule); border-radius: 5px; box-shadow: 0 3px 10px #0002; background: var(--cw-bg); color: var(--cw-ink); font: 13px/1.45 "Segoe UI", sans-serif;}
+  #disc-farming-routes .choice {position: relative; display: inline-flex; color: var(--cw-muted); cursor: pointer;}
+  #disc-farming-routes .choice input {width: 1px; height: 1px; opacity: 0; position: absolute;}
+  #disc-farming-routes .choice span {display: inline-flex; align-items: center; padding: 5px 12px; min-height: 31px; font: 500 13px/1.3 "Segoe UI",sans-serif;}
+  #disc-farming-routes .choice input:checked + span {background: var(--cw-tint); color: var(--cw-teal); box-shadow: inset 0 -2px 0 var(--cw-teal); font-weight: 600;}
+  #disc-farming-routes .choice input:focus-visible + span, #disc-farming-routes .method:focus-within {outline: 2px solid var(--cw-teal); outline-offset: 1px;}
+  #disc-farming-routes .method-grid {--pct-w: 65px; margin-top: 15px;}
+  #disc-farming-routes .method-head, #disc-farming-routes .method {display: grid; grid-template-columns: minmax(0,1fr) var(--pct-w) var(--pct-w); gap: 3px; align-items: center; padding-inline: 5px;}
+  #disc-farming-routes .method-head {padding-block: 1px 5px; color: var(--cw-muted); font-size: 12px; border-bottom: 1px solid var(--cw-rule);}
+  #disc-farming-routes .method-head span + span, #disc-farming-routes .pct {text-align: right; font-variant-numeric: tabular-nums;}
+  #disc-farming-routes .method {min-height: 33px; padding-block: 5px; border-bottom: 1px solid var(--cw-rule); cursor: pointer; font-size: 13px;}
+  #disc-farming-routes .method:has(input:checked) {color: var(--cw-teal); background: var(--cw-tint);}
+  #disc-farming-routes .method:has(input:checked) .method-name, #disc-farming-routes .method:has(input:checked) .pct {font-weight: 600;}
+  #disc-farming-routes .method-name {display: flex; align-items: center; gap: 7px; min-width: 0;}
+  #disc-farming-routes .method input {width: 14px; height: 14px; margin: 0; flex: none; accent-color: var(--cw-teal);}
+  #disc-farming-routes .target {margin: 18px 0 0; padding: 0;}
+  #disc-farming-routes .target-head {display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;}
+  #disc-farming-routes .target-head span {font-size: 12px; color: var(--cw-muted);}
+  #disc-farming-routes .target-head b {font-size: 17px; font-weight: 600; color: var(--cw-ink);}
+  #disc-farming-routes .dial {position: relative; width: min(100%, 252px); aspect-ratio: 1; margin: 4px auto 0; color: var(--cw-ink);}
+  #disc-farming-routes .dial::before {position:absolute; content:""; inset: 10%; border: 1px solid var(--cw-rule); border-radius: 50%; box-shadow: inset 0 0 0 4px var(--cw-bg), inset 0 0 0 5px var(--cw-groove);}
+  #disc-farming-routes .disc-node {position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--cw-rule); color: var(--cw-muted); background: var(--cw-puck); font: 600 15px/1 "Segoe UI",sans-serif;}
+  #disc-farming-routes .disc-node[data-slot="1"], #disc-farming-routes .disc-node[data-slot="3"] {left: 30%;}
+  #disc-farming-routes .disc-node[data-slot="4"], #disc-farming-routes .disc-node[data-slot="6"] {left: 70%;}
+  #disc-farming-routes .disc-node[data-slot="1"], #disc-farming-routes .disc-node[data-slot="6"] {top: 15.36%;}
+  #disc-farming-routes .disc-node[data-slot="3"], #disc-farming-routes .disc-node[data-slot="4"] {top: 84.64%;}
+  #disc-farming-routes .disc-node[data-slot="2"] {left: 10%; top: 50%;}
+  #disc-farming-routes .disc-node[data-slot="5"] {left: 90%; top: 50%;}
+  #disc-farming-routes .disc-node.selected {border: 2px solid var(--cw-teal); background: var(--cw-tint); color: var(--cw-teal); outline: 2px solid var(--cw-teal); outline-offset: 3px;}
+  #disc-farming-routes .hub {position: absolute; inset: 26% 18%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;}
+  #disc-farming-routes .hub strong {font: 650 23px/1.2 "Segoe UI",sans-serif; letter-spacing: -.5px; color: var(--cw-teal);}
+  #disc-farming-routes .hub .main-lock {font-size: 13px; color: var(--cw-ink);}
+  #disc-farming-routes .sub-lock {font-size: 12px; color: var(--cw-muted);}
+  #disc-farming-routes .target .route {margin: 0 0 7px; font-size: 13px; color: var(--cw-ink);}
+  #disc-farming-routes .farm details {border-top: 1px solid var(--cw-rule);}
+  #disc-farming-routes .farm details {margin: 5px 0 0;}
+  #disc-farming-routes .farm summary {width: fit-content; font-size: 13px; color: var(--cw-teal); padding: 7px 0; cursor: pointer;}
+  #disc-farming-routes .farm details p {margin: 3px 0 8px; color: var(--cw-muted); font-size: 12px; line-height: 1.5;}
+  #disc-farming-routes .keep {border-top: 1px solid var(--cw-rule); margin-top: 5px; padding: 16px 0 0;}
+  #disc-farming-routes .keep h3 {color: var(--cw-ink); font: 650 20px/1.25 "Segoe UI",sans-serif; margin: 0 0 12px;}
+  #disc-farming-routes .keep-item {display: flex; gap: 12px; align-items: baseline;}
+  #disc-farming-routes .keep p {color: var(--cw-muted); font-size: 13px; margin: 6px 0 0 38px;}
+  #disc-farming-routes .keep p b {font-weight: 600; color: var(--cw-ink);}
+  #disc-farming-routes .keep details {margin: 1px 0 0 38px;}
+  #disc-farming-routes .keep details p {margin-left: 0;}
+  #disc-farming-routes .keep summary {font-size: 13px; padding: 4px 0;}
+  @container (max-width: 930px) {
+    #disc-farming-routes .columns {grid-template-columns: minmax(0,1fr);}
+    #disc-farming-routes .farm {padding: 18px clamp(12px, 3%, 26px); border-left: 0; border-top: 1px solid var(--cw-rule);}
+  }
+  @container (max-width: 450px) {
+    #disc-farming-routes .method-grid {--pct-w: 58px;}
+    #disc-farming-routes .method {min-height: 40px;}
+  }
+  @media (pointer: coarse) {
+    #disc-farming-routes .choice span, #disc-farming-routes .method, #disc-farming-routes summary {min-height: 44px;}
+    #disc-farming-routes .damage-info {width: 44px; height: 44px;}
+  }
+
+
+    #disc-build-comparison {
+
+      --paper: light-dark(#fff, #171b21);
+      --ink: light-dark(#171b25, #e9edf3);
+      --secondary-ink: light-dark(#555e70, #b4bdca);
+      --rule: light-dark(#dcdfe5, #3b424e);
+      --teal: light-dark(#006f81, #62ced2);
+      --tint: light-dark(#f1f8f9, #1a2b31);
+      --number: light-dark(#eeeeef, #343b45);
+      box-sizing: border-box;
+      container-type: inline-size;
+      font: 14px/1.45 "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    #disc-build-comparison * { box-sizing: border-box; }
+    #disc-build-comparison .result { padding: 22px clamp(12px, 3%, 26px) 12px; }
+    #disc-build-comparison .title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 12px; }
+    #disc-build-comparison h2 { margin: 0; color: var(--ink); font: 650 25px/1.25 "Segoe UI", sans-serif; letter-spacing: -.4px; }
+    #disc-build-comparison .context { color: var(--secondary-ink); font-size: 13px; }
+    #disc-build-comparison .build-goals { display: flex; align-items: center; flex-wrap: wrap; gap: 0 5px; margin: -4px 0 16px; color: var(--secondary-ink); }
+    #disc-build-comparison .build-goals strong { color: var(--teal); font-weight: 600; }
+    #disc-build-comparison table { width: 100%; border-collapse: collapse; color: inherit; font: inherit; table-layout: fixed; }
+    #disc-build-comparison .slot-col { width: 56px; }
+    #disc-build-comparison th, #disc-build-comparison td { border: 0; border-bottom: 1px solid var(--rule); padding: 9px 10px; background: transparent; text-align: left; }
+    #disc-build-comparison thead th { font-size: 14px; font-weight: 600; padding-top: 0; }
+    #disc-build-comparison thead th:first-child { color: var(--secondary-ink); font-size: 12px; font-weight: 400; }
+    #disc-build-comparison tbody th { vertical-align: middle; }
+    #disc-build-comparison .slot { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--number); color: var(--ink); font-size: 13px; font-weight: 500; }
+    #disc-build-comparison .item { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+    #disc-build-comparison .item b { color: var(--ink); font-weight: 600; }
+    #disc-build-comparison .main-stat { white-space: nowrap; }
+    #disc-build-comparison .rolls { display: block; margin-top: 2px; color: var(--secondary-ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+    #disc-build-comparison details { margin: 6px 0 0; }
+    #disc-build-comparison summary { width: fit-content; padding: 9px 0; color: var(--teal); font: inherit; }
+    #disc-build-comparison .detail-body { max-width: 740px; color: var(--secondary-ink); font-size: 13px; }
+    #disc-build-comparison .detail-body p { margin: 4px 0 9px; }
+    @container (max-width: 650px) {
+      #disc-build-comparison .slot-col { width: 42px; }
+      #disc-build-comparison th, #disc-build-comparison td { padding-inline: 6px; }
+      #disc-build-comparison .rolls { line-height: 1.6; }
+    }
+    @container (max-width: 525px) {
+      #disc-build-comparison .result { padding-inline: 12px; }
+      #disc-build-comparison .context { flex-basis: 100%; }
+      #disc-build-comparison table, #disc-build-comparison tbody { display: block; }
+      #disc-build-comparison thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+      #disc-build-comparison tr { display: grid; grid-template-columns: 38px minmax(0, 1fr); border-top: 1px solid var(--rule); padding-block: 4px; }
+      #disc-build-comparison tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+      #disc-build-comparison th, #disc-build-comparison td { border: none; padding: 3px 6px; }
+      #disc-build-comparison tbody th { grid-row: 1 / span 2; }
+      #disc-build-comparison td { grid-column: 2; }
+      #disc-build-comparison summary { padding-block: 12px; }
+    }
+  .disc-page {max-width:1600px;margin:auto;color:inherit;font:14px/1.45 "Segoe UI",sans-serif;}
+.disc-page h1 {margin:0;font-size:clamp(28px,3vw,40px);line-height:1.2;letter-spacing:-1.25px}
+.disc-head,.disc-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px}
+.disc-head {justify-content:space-between;padding:24px clamp(14px,2vw,28px) 10px}
+.disc-toolbar {padding:6px clamp(14px,2vw,28px) 16px;border-bottom:1px solid light-dark(#dcdee2,#3b424e)}
+.disc-toolbar label,.disc-head small {font-size:13px}
+.disc-toolbar button,.disc-toolbar select,.disc-head button,.disc-filter select,.disc-empty button {min-height:34px;border:1px solid light-dark(#c5cbd0,#525d6b);border-radius:5px;background:light-dark(white,#252c35);color:inherit;padding:5px 10px;font:inherit;cursor:pointer}
+.disc-toolbar select {margin-left:6px}
+.disc-toolbar .disc-primary,.disc-empty button {background:light-dark(#006c75,#84d9db);border-color:transparent;color:light-dark(white,#102324);font-weight:600}
+.disc-page button:disabled {opacity:.6;cursor:default}
+.disc-filter {margin:0 clamp(14px,2vw,28px);padding:14px 0;border:0;border-bottom:1px solid light-dark(#dcdee2,#3b424e)}
+.disc-filter label {display:inline-flex;align-items:center;gap:6px;margin:3px 12px 3px 0}
+.disc-filter legend {font-weight:600}
+.disc-empty,.disc-message{padding:14px clamp(14px,2vw,28px)}
+.disc-empty h2 {margin:0 0 6px;font-size:22px}.disc-empty p {margin:0 0 12px}
+.disc-message {margin:0}.disc-page button,.disc-page input,.disc-page select {accent-color:light-dark(#006f81,#68d3d7)}
+#disc-build-comparison .changed {background:var(--tint)}
+.disc-same {color:var(--secondary-ink);font-size:13px}
+#disc-farming-routes .disc-tip {position:relative;display:inline-flex;align-items:center;font-weight:400}
+#disc-farming-routes .disc-tooltip {position:absolute;top:100%;right:0;z-index:3;width:min(250px,65vw);border:1px solid var(--cw-rule);background:var(--cw-bg);color:var(--cw-ink);padding:8px 10px;border-radius:5px;box-shadow:0 2px 12px #0002;font-size:13px;text-align:left}
+#disc-farming-routes .opt-subtle {color:var(--cw-muted);font-size:13px}
+.disc-filter fieldset {border:0;padding:8px 0 0}.disc-filter fieldset legend{font-size:13px}
+#disc-farming-routes .farm .farm-first {font-size:12px}
+#disc-farming-routes .farm .farm-first select {background:var(--cw-bg);color:var(--cw-ink);font:inherit;margin-left:6px;}
+.disc-mobile-goal {display:none}
+@container (max-width:525px) {.disc-mobile-goal {display:block;font-size:12px;font-weight:600;color:var(--teal)}}
+@media(max-width:530px){.disc-toolbar{gap:8px}.disc-head{padding-top:16px}.disc-toolbar select{max-width:52vw}}

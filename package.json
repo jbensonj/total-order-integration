@@ -1,0 +1,27 @@
+{
+  "name": "total-order-integration",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A browser-based Zenless Zone Zero pull planner and inventory build optimizer.",
+  "engines": { "node": ">=24.13" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node server/main.mjs",
+    "test": "node scripts/unit.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.5.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "typescript": "7.0.2",
+    "vite": "8.2.2"
+  }
+}

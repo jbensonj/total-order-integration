@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.local/
+test-results/
+playwright-report/
+coverage/
+.env
+.env.*
+*.sqlite*
+*.db
+*.log
+PersonalAccountData.txt
+Drive Disc Optimizer.html
+inventory/
+__pycache__/

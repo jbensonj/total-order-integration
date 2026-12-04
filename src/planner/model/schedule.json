@@ -1,0 +1,1987 @@
+{
+  "entries": [
+    {
+      "id": "1.0-ellen",
+      "patch": "1.0",
+      "phase": 1,
+      "startDate": "2024-07-04",
+      "endDate": "2024-07-24",
+      "characterName": "Ellen Joe",
+      "engineName": "Deep Sea Visitor",
+      "periodId": "1.0-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 0,
+      "characterId": "ellen",
+      "engineId": "deep-sea-visitor",
+      "engineAppearanceId": "1.0-deep-sea-visitor",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Drill Rig - Red Axis"
+      ]
+    },
+    {
+      "id": "1.0-zhu-yuan",
+      "patch": "1.0",
+      "phase": 2,
+      "startDate": "2024-07-24",
+      "endDate": "2024-08-13",
+      "characterName": "Zhu Yuan",
+      "engineName": "Riot Suppressor Mark VI",
+      "periodId": "1.0-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 2,
+      "characterId": "zhu-yuan",
+      "engineId": "riot-suppressor-mark-vi",
+      "engineAppearanceId": "1.0-riot-suppressor",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "1.1-phase-1:character:SL_3",
+      "patch": "1.1",
+      "phase": 1,
+      "startDate": "2024-08-14",
+      "endDate": "2024-09-04",
+      "characterName": "Qingyi",
+      "engineName": "Ice-Jade Teapot",
+      "periodId": "1.1-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 4,
+      "characterId": "character:SL_3",
+      "engineId": "engine:14125",
+      "engineAppearanceId": "1.1-phase-1:engine:14125",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Housekeeper",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "1.1-phase-2:character:SL_4",
+      "patch": "1.1",
+      "phase": 2,
+      "startDate": "2024-09-04",
+      "endDate": "2024-09-24",
+      "characterName": "Jane Doe",
+      "engineName": "Sharpened Stinger",
+      "periodId": "1.1-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 6,
+      "characterId": "character:SL_4",
+      "engineId": "engine:14126",
+      "engineAppearanceId": "1.1-phase-2:engine:14126",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Demara Battery Mark II",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "1.2-phase-1:character:SL_5",
+      "patch": "1.2",
+      "phase": 1,
+      "startDate": "2024-09-25",
+      "endDate": "2024-10-16",
+      "characterName": "Caesar King",
+      "engineName": "Tusks of Fury",
+      "periodId": "1.2-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 8,
+      "characterId": "character:SL_5",
+      "engineId": "engine:14107",
+      "engineAppearanceId": "1.2-phase-1:engine:14107",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "1.2-phase-2:character:SL_6",
+      "patch": "1.2",
+      "phase": 2,
+      "startDate": "2024-10-16",
+      "endDate": "2024-11-05",
+      "characterName": "Burnice White",
+      "engineName": "Flamemaker Shaker",
+      "periodId": "1.2-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 10,
+      "characterId": "character:SL_6",
+      "engineId": "engine:14117",
+      "engineAppearanceId": "1.2-phase-2:engine:14117",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Lucy",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Kaboom the Cannon",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "1.3-phase-1:character:SL_7",
+      "patch": "1.3",
+      "phase": 1,
+      "startDate": "2024-11-06",
+      "endDate": "2024-11-27",
+      "characterName": "Tsukishiro Yanagi",
+      "engineName": "Timeweaver",
+      "periodId": "1.3-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 12,
+      "characterId": "character:SL_7",
+      "engineId": "engine:14122",
+      "engineAppearanceId": "1.3-phase-1:engine:14122",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Billy Kid"
+      ],
+      "featuredEngines": [
+        "Demara Battery Mark II",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "1.3-phase-2:character:SL_8",
+      "patch": "1.3",
+      "phase": 2,
+      "startDate": "2024-11-27",
+      "endDate": "2024-12-17",
+      "characterName": "Lighter",
+      "engineName": "Blazing Laurel",
+      "periodId": "1.3-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 14,
+      "characterId": "character:SL_8",
+      "engineId": "engine:14116",
+      "engineAppearanceId": "1.3-phase-2:engine:14116",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "1.4-phase-full:character:SL_9",
+      "patch": "1.4",
+      "phase": null,
+      "startDate": "2024-12-18",
+      "endDate": "2025-01-21",
+      "characterName": "Asaba Harumasa",
+      "engineName": "Zanshin Herb Case",
+      "periodId": "1.4-phase-full",
+      "phaseLabel": "Full patch",
+      "channel": "limited",
+      "displayOrder": 16,
+      "characterId": "character:SL_9",
+      "engineId": "engine:14120",
+      "engineAppearanceId": "1.4-phase-full:engine:14120",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Lucy",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Kaboom the Cannon",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "1.4-phase-full:character:SL_10",
+      "patch": "1.4",
+      "phase": null,
+      "startDate": "2024-12-18",
+      "endDate": "2025-01-21",
+      "characterName": "Hoshimi Miyabi",
+      "engineName": "Hailstorm Shrine",
+      "periodId": "1.4-phase-full",
+      "phaseLabel": "Full patch",
+      "channel": "limited",
+      "displayOrder": 18,
+      "characterId": "character:SL_10",
+      "engineId": "engine:14109",
+      "engineAppearanceId": "1.4-phase-full:engine:14109",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Piper Wheel",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "1.5-phase-1:character:SL_11",
+      "patch": "1.5",
+      "phase": 1,
+      "startDate": "2025-01-22",
+      "endDate": "2025-02-12",
+      "characterName": "Astra Yao",
+      "engineName": "Elegant Vanity",
+      "periodId": "1.5-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 20,
+      "characterId": "character:SL_11",
+      "engineId": "engine:14131",
+      "engineAppearanceId": "1.5-phase-1:engine:14131",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Demara Battery Mark II",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "1.5-phase-1:ellen",
+      "patch": "1.5",
+      "phase": 1,
+      "startDate": "2025-01-22",
+      "endDate": "2025-02-12",
+      "characterName": "Ellen Joe",
+      "engineName": "Deep Sea Visitor",
+      "periodId": "1.5-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 22,
+      "characterId": "ellen",
+      "engineId": "deep-sea-visitor",
+      "engineAppearanceId": "1.5-phase-1:deep-sea-visitor",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Demara Battery Mark II",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "1.5-phase-2:character:SL_12",
+      "patch": "1.5",
+      "phase": 2,
+      "startDate": "2025-02-12",
+      "endDate": "2025-03-11",
+      "characterName": "Evelyn Chevalier",
+      "engineName": "Heartstring Nocturne",
+      "periodId": "1.5-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 24,
+      "characterId": "character:SL_12",
+      "engineId": "engine:14132",
+      "engineAppearanceId": "1.5-phase-2:engine:14132",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "1.5-phase-2:character:SL_3",
+      "patch": "1.5",
+      "phase": 2,
+      "startDate": "2025-02-12",
+      "endDate": "2025-03-11",
+      "characterName": "Qingyi",
+      "engineName": "Ice-Jade Teapot",
+      "periodId": "1.5-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 26,
+      "characterId": "character:SL_3",
+      "engineId": "engine:14125",
+      "engineAppearanceId": "1.5-phase-2:engine:14125",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "1.6-phase-1:character:SL_13",
+      "patch": "1.6",
+      "phase": 1,
+      "startDate": "2025-03-12",
+      "endDate": "2025-04-02",
+      "characterName": "Soldier 0 Anby",
+      "engineName": "Severed Innocence",
+      "periodId": "1.6-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 28,
+      "characterId": "character:SL_13",
+      "engineId": "engine:14138",
+      "engineAppearanceId": "1.6-phase-1:engine:14138",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Box Cutter"
+      ]
+    },
+    {
+      "id": "1.6-phase-1:character:SL_6",
+      "patch": "1.6",
+      "phase": 1,
+      "startDate": "2025-03-12",
+      "endDate": "2025-04-02",
+      "characterName": "Burnice White",
+      "engineName": "Flamemaker Shaker",
+      "periodId": "1.6-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 30,
+      "characterId": "character:SL_6",
+      "engineId": "engine:14117",
+      "engineAppearanceId": "1.6-phase-1:engine:14117",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Box Cutter"
+      ]
+    },
+    {
+      "id": "1.6-phase-2:character:SL_14",
+      "patch": "1.6",
+      "phase": 2,
+      "startDate": "2025-04-02",
+      "endDate": "2025-04-22",
+      "characterName": "Trigger",
+      "engineName": "Spectral Gaze",
+      "periodId": "1.6-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 32,
+      "characterId": "character:SL_14",
+      "engineId": "engine:14136",
+      "engineAppearanceId": "1.6-phase-2:engine:14136",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Lucy"
+      ],
+      "featuredEngines": [
+        "Kaboom the Cannon",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "1.6-phase-2:zhu-yuan",
+      "patch": "1.6",
+      "phase": 2,
+      "startDate": "2025-04-02",
+      "endDate": "2025-04-22",
+      "characterName": "Zhu Yuan",
+      "engineName": "Riot Suppressor Mark VI",
+      "periodId": "1.6-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 34,
+      "characterId": "zhu-yuan",
+      "engineId": "riot-suppressor-mark-vi",
+      "engineAppearanceId": "1.6-phase-2:riot-suppressor-mark-vi",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Lucy"
+      ],
+      "featuredEngines": [
+        "Kaboom the Cannon",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "1.7-phase-1:character:SL_15",
+      "patch": "1.7",
+      "phase": 1,
+      "startDate": "2025-04-23",
+      "endDate": "2025-05-14",
+      "characterName": "Vivian Banshee",
+      "engineName": "Flight of Fancy",
+      "periodId": "1.7-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 36,
+      "characterId": "character:SL_15",
+      "engineId": "engine:14133",
+      "engineAppearanceId": "1.7-phase-1:engine:14133",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Piper Wheel",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Peacekeeper - Specialized",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "1.7-phase-1:character:SL_4",
+      "patch": "1.7",
+      "phase": 1,
+      "startDate": "2025-04-23",
+      "endDate": "2025-05-14",
+      "characterName": "Jane Doe",
+      "engineName": "Sharpened Stinger",
+      "periodId": "1.7-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 38,
+      "characterId": "character:SL_4",
+      "engineId": "engine:14126",
+      "engineAppearanceId": "1.7-phase-1:engine:14126",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Piper Wheel",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Peacekeeper - Specialized",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "1.7-phase-2:character:SL_16",
+      "patch": "1.7",
+      "phase": 2,
+      "startDate": "2025-05-14",
+      "endDate": "2025-06-05",
+      "characterName": "Hugo Vlad",
+      "engineName": "Myriad Eclipse",
+      "periodId": "1.7-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 40,
+      "characterId": "character:SL_16",
+      "engineId": "engine:14129",
+      "engineAppearanceId": "1.7-phase-2:engine:14129",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Drill Rig - Red Axis"
+      ]
+    },
+    {
+      "id": "1.7-phase-2:character:SL_8",
+      "patch": "1.7",
+      "phase": 2,
+      "startDate": "2025-05-14",
+      "endDate": "2025-06-05",
+      "characterName": "Lighter",
+      "engineName": "Blazing Laurel",
+      "periodId": "1.7-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 42,
+      "characterId": "character:SL_8",
+      "engineId": "engine:14116",
+      "engineAppearanceId": "1.7-phase-2:engine:14116",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Drill Rig - Red Axis"
+      ]
+    },
+    {
+      "id": "2.0-phase-1:character:SL_17",
+      "patch": "2.0",
+      "phase": 1,
+      "startDate": "2025-06-06",
+      "endDate": "2025-06-25",
+      "characterName": "Yixuan",
+      "engineName": "Qingming Birdcage",
+      "periodId": "2.0-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 44,
+      "characterId": "character:SL_17",
+      "engineId": "engine:14137",
+      "engineAppearanceId": "2.0-phase-1:engine:14137",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Pan Yinhu",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Box Cutter",
+        "Tremor Trigram Vessel"
+      ]
+    },
+    {
+      "id": "2.0-phase-1:character:SL_11",
+      "patch": "2.0",
+      "phase": 1,
+      "startDate": "2025-06-06",
+      "endDate": "2025-06-25",
+      "characterName": "Astra Yao",
+      "engineName": "Elegant Vanity",
+      "periodId": "2.0-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 46,
+      "characterId": "character:SL_11",
+      "engineId": "engine:14131",
+      "engineAppearanceId": "2.0-phase-1:engine:14131",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Pan Yinhu",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Box Cutter",
+        "Tremor Trigram Vessel"
+      ]
+    },
+    {
+      "id": "2.0-phase-2:character:SL_18",
+      "patch": "2.0",
+      "phase": 2,
+      "startDate": "2025-06-25",
+      "endDate": "2025-07-15",
+      "characterName": "Ju Fufu",
+      "engineName": "Roaring Fur-nace",
+      "periodId": "2.0-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 48,
+      "characterId": "character:SL_18",
+      "engineId": "engine:14139",
+      "engineAppearanceId": "2.0-phase-2:engine:14139",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "2.0-phase-2:character:SL_5",
+      "patch": "2.0",
+      "phase": 2,
+      "startDate": "2025-06-25",
+      "endDate": "2025-07-15",
+      "characterName": "Caesar King",
+      "engineName": "Tusks of Fury",
+      "periodId": "2.0-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 50,
+      "characterId": "character:SL_5",
+      "engineId": "engine:14107",
+      "engineAppearanceId": "2.0-phase-2:engine:14107",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "2.1-phase-1:character:SL_19",
+      "patch": "2.1",
+      "phase": 1,
+      "startDate": "2025-07-16",
+      "endDate": "2025-08-06",
+      "characterName": "Ukinami Yuzuha",
+      "engineName": "Metanukimorphosis",
+      "periodId": "2.1-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 52,
+      "characterId": "character:SL_19",
+      "engineId": "engine:14141",
+      "engineAppearanceId": "2.1-phase-1:engine:14141",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Roaring Ride",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "2.1-phase-1:character:SL_10",
+      "patch": "2.1",
+      "phase": 1,
+      "startDate": "2025-07-16",
+      "endDate": "2025-08-06",
+      "characterName": "Hoshimi Miyabi",
+      "engineName": "Hailstorm Shrine",
+      "periodId": "2.1-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 54,
+      "characterId": "character:SL_10",
+      "engineId": "engine:14109",
+      "engineAppearanceId": "2.1-phase-1:engine:14109",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Roaring Ride",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "2.1-phase-2:character:SL_20",
+      "patch": "2.1",
+      "phase": 2,
+      "startDate": "2025-08-06",
+      "endDate": "2025-09-03",
+      "characterName": "Alice Thymefield",
+      "engineName": "Practiced Perfection",
+      "periodId": "2.1-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 56,
+      "characterId": "character:SL_20",
+      "engineId": "engine:14140",
+      "engineAppearanceId": "2.1-phase-2:engine:14140",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Seth Lowell",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "2.1-phase-2:character:SL_7",
+      "patch": "2.1",
+      "phase": 2,
+      "startDate": "2025-08-06",
+      "endDate": "2025-09-03",
+      "characterName": "Tsukishiro Yanagi",
+      "engineName": "Timeweaver",
+      "periodId": "2.1-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 58,
+      "characterId": "character:SL_7",
+      "engineId": "engine:14122",
+      "engineAppearanceId": "2.1-phase-2:engine:14122",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Seth Lowell",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "2.2-phase-1:character:SL_21",
+      "patch": "2.2",
+      "phase": 1,
+      "startDate": "2025-09-04",
+      "endDate": "2025-09-24",
+      "characterName": "Seed",
+      "engineName": "Cordis Germina",
+      "periodId": "2.2-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 60,
+      "characterId": "character:SL_21",
+      "engineId": "engine:14146",
+      "engineAppearanceId": "2.2-phase-1:engine:14146",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Demara Battery Mark II",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "2.2-phase-1:character:SL_14",
+      "patch": "2.2",
+      "phase": 1,
+      "startDate": "2025-09-04",
+      "endDate": "2025-09-24",
+      "characterName": "Trigger",
+      "engineName": "Spectral Gaze",
+      "periodId": "2.2-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 62,
+      "characterId": "character:SL_14",
+      "engineId": "engine:14136",
+      "engineAppearanceId": "2.2-phase-1:engine:14136",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Demara Battery Mark II",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "2.2-phase-2:character:SL_22",
+      "patch": "2.2",
+      "phase": 2,
+      "startDate": "2025-09-24",
+      "endDate": "2025-10-14",
+      "characterName": "Orphie Magnusson & Magus",
+      "engineName": "Bellicose Blaze",
+      "periodId": "2.2-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 64,
+      "characterId": "character:SL_22",
+      "engineId": "engine:14130",
+      "engineAppearanceId": "2.2-phase-2:engine:14130",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Lucy"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "Kaboom the Cannon"
+      ]
+    },
+    {
+      "id": "2.2-phase-2:character:SL_12",
+      "patch": "2.2",
+      "phase": 2,
+      "startDate": "2025-09-24",
+      "endDate": "2025-10-14",
+      "characterName": "Evelyn Chevalier",
+      "engineName": "Heartstring Nocturne",
+      "periodId": "2.2-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 66,
+      "characterId": "character:SL_12",
+      "engineId": "engine:14132",
+      "engineAppearanceId": "2.2-phase-2:engine:14132",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Lucy"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "Kaboom the Cannon"
+      ]
+    },
+    {
+      "id": "2.3-phase-1:character:SL_23",
+      "patch": "2.3",
+      "phase": 1,
+      "startDate": "2025-10-15",
+      "endDate": "2025-11-05",
+      "characterName": "Lucia",
+      "engineName": "Dreamlit Hearth",
+      "periodId": "2.3-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 68,
+      "characterId": "character:SL_23",
+      "engineId": "engine:14145",
+      "engineAppearanceId": "2.3-phase-1:engine:14145",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Komano Manato",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Grill O'Wisp",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "2.3-phase-1:character:SL_15",
+      "patch": "2.3",
+      "phase": 1,
+      "startDate": "2025-10-15",
+      "endDate": "2025-11-05",
+      "characterName": "Vivian Banshee",
+      "engineName": "Flight of Fancy",
+      "periodId": "2.3-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 70,
+      "characterId": "character:SL_15",
+      "engineId": "engine:14133",
+      "engineAppearanceId": "2.3-phase-1:engine:14133",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Komano Manato",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Grill O'Wisp",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "2.3-phase-2:character:SL_24",
+      "patch": "2.3",
+      "phase": 2,
+      "startDate": "2025-11-05",
+      "endDate": "2025-11-25",
+      "characterName": "Yidhari",
+      "engineName": "Kraken's Cradle",
+      "periodId": "2.3-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 72,
+      "characterId": "character:SL_24",
+      "engineId": "engine:14105",
+      "engineAppearanceId": "2.3-phase-2:engine:14105",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Pan Yinhu",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Box Cutter",
+        "Tremor Trigram Vessel"
+      ]
+    },
+    {
+      "id": "2.3-phase-2:character:SL_18",
+      "patch": "2.3",
+      "phase": 2,
+      "startDate": "2025-11-05",
+      "endDate": "2025-11-25",
+      "characterName": "Ju Fufu",
+      "engineName": "Roaring Fur-nace",
+      "periodId": "2.3-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 74,
+      "characterId": "character:SL_18",
+      "engineId": "engine:14139",
+      "engineAppearanceId": "2.3-phase-2:engine:14139",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Pan Yinhu",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Box Cutter",
+        "Tremor Trigram Vessel"
+      ]
+    },
+    {
+      "id": "2.4-phase-1:character:SL_25",
+      "patch": "2.4",
+      "phase": 1,
+      "startDate": "2025-11-26",
+      "endDate": "2025-12-17",
+      "characterName": "Dialyn",
+      "engineName": "Yesterday Calls",
+      "periodId": "2.4-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 76,
+      "characterId": "character:SL_25",
+      "engineId": "engine:14148",
+      "engineAppearanceId": "2.4-phase-1:engine:14148",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Housekeeper",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "2.4-phase-1:character:SL_16",
+      "patch": "2.4",
+      "phase": 1,
+      "startDate": "2025-11-26",
+      "endDate": "2025-12-17",
+      "characterName": "Hugo Vlad",
+      "engineName": "Myriad Eclipse",
+      "periodId": "2.4-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 78,
+      "characterId": "character:SL_16",
+      "engineId": "engine:14129",
+      "engineAppearanceId": "2.4-phase-1:engine:14129",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Housekeeper",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "2.4-phase-2:character:SL_26",
+      "patch": "2.4",
+      "phase": 2,
+      "startDate": "2025-12-17",
+      "endDate": "2025-12-29",
+      "characterName": "Banyue",
+      "engineName": "Wrathful Vajra",
+      "periodId": "2.4-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 80,
+      "characterId": "character:SL_26",
+      "engineId": "engine:14147",
+      "engineAppearanceId": "2.4-phase-2:engine:14147",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Seth Lowell",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "2.4-phase-2:ellen",
+      "patch": "2.4",
+      "phase": 2,
+      "startDate": "2025-12-17",
+      "endDate": "2025-12-29",
+      "characterName": "Ellen Joe",
+      "engineName": "Deep Sea Visitor",
+      "periodId": "2.4-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 82,
+      "characterId": "ellen",
+      "engineId": "deep-sea-visitor",
+      "engineAppearanceId": "2.4-phase-2:deep-sea-visitor",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Seth Lowell",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "2.5-phase-full:character:SL_27",
+      "patch": "2.5",
+      "phase": null,
+      "startDate": "2025-12-30",
+      "endDate": "2026-02-05",
+      "characterName": "Zhao",
+      "engineName": "Half-Sugar Bunny",
+      "periodId": "2.5-phase-full",
+      "phaseLabel": "Full patch",
+      "channel": "limited",
+      "displayOrder": 84,
+      "characterId": "character:SL_27",
+      "engineId": "engine:14134",
+      "engineAppearanceId": "2.5-phase-full:engine:14134",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anby Demara",
+        "Ben Bigger"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Demara Battery Mark II"
+      ]
+    },
+    {
+      "id": "2.5-phase-full:character:SL_28",
+      "patch": "2.5",
+      "phase": null,
+      "startDate": "2025-12-30",
+      "endDate": "2026-02-05",
+      "characterName": "Ye Shunguang",
+      "engineName": "Cloudcleave Radiance",
+      "periodId": "2.5-phase-full",
+      "phaseLabel": "Full patch",
+      "channel": "limited",
+      "displayOrder": 86,
+      "characterId": "character:SL_28",
+      "engineId": "engine:14143",
+      "engineAppearanceId": "2.5-phase-full:engine:14143",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Lucy",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Kaboom the Cannon",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "2.5-phase-2-rescreening:character:SL_20",
+      "patch": "2.5",
+      "phase": 2,
+      "startDate": "2026-01-21",
+      "endDate": "2026-02-05",
+      "characterName": "Alice Thymefield",
+      "engineName": "Practiced Perfection",
+      "periodId": "2.5-phase-2-rescreening",
+      "phaseLabel": "Phase 2",
+      "channel": "rescreening",
+      "displayOrder": 88,
+      "characterId": "character:SL_20",
+      "engineId": "engine:14140",
+      "engineAppearanceId": "2.5-phase-2-rescreening:engine:14140",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "2.5-phase-2-rescreening:character:SL_13",
+      "patch": "2.5",
+      "phase": 2,
+      "startDate": "2026-01-21",
+      "endDate": "2026-02-05",
+      "characterName": "Soldier 0 Anby",
+      "engineName": "Severed Innocence",
+      "periodId": "2.5-phase-2-rescreening",
+      "phaseLabel": "Phase 2",
+      "channel": "rescreening",
+      "displayOrder": 90,
+      "characterId": "character:SL_13",
+      "engineId": "engine:14138",
+      "engineAppearanceId": "2.5-phase-2-rescreening:engine:14138",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "2.5-phase-2-rescreening:character:SL_11",
+      "patch": "2.5",
+      "phase": 2,
+      "startDate": "2026-01-21",
+      "endDate": "2026-02-05",
+      "characterName": "Astra Yao",
+      "engineName": "Elegant Vanity",
+      "periodId": "2.5-phase-2-rescreening",
+      "phaseLabel": "Phase 2",
+      "channel": "rescreening",
+      "displayOrder": 92,
+      "characterId": "character:SL_11",
+      "engineId": "engine:14131",
+      "engineAppearanceId": "2.5-phase-2-rescreening:engine:14131",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "2.6-phase-1:character:SL_29",
+      "patch": "2.6",
+      "phase": 1,
+      "startDate": "2026-02-06",
+      "endDate": "2026-03-04",
+      "characterName": "Sunna",
+      "engineName": "Thoughtbop",
+      "periodId": "2.6-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 94,
+      "characterId": "character:SL_29",
+      "engineId": "engine:14149",
+      "engineAppearanceId": "2.6-phase-1:engine:14149",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Housekeeper",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "2.6-phase-1:character:SL_17",
+      "patch": "2.6",
+      "phase": 1,
+      "startDate": "2026-02-06",
+      "endDate": "2026-03-04",
+      "characterName": "Yixuan",
+      "engineName": "Qingming Birdcage",
+      "periodId": "2.6-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 96,
+      "characterId": "character:SL_17",
+      "engineId": "engine:14137",
+      "engineAppearanceId": "2.6-phase-1:engine:14137",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Billy Kid",
+        "Corin Wickes"
+      ],
+      "featuredEngines": [
+        "Housekeeper",
+        "Starlight Engine Replica"
+      ]
+    },
+    {
+      "id": "2.6-phase-2:character:SL_30",
+      "patch": "2.6",
+      "phase": 2,
+      "startDate": "2026-03-04",
+      "endDate": "2026-03-23",
+      "characterName": "Aria",
+      "engineName": "Angel in the Shell",
+      "periodId": "2.6-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 98,
+      "characterId": "character:SL_30",
+      "engineId": "engine:14150",
+      "engineAppearanceId": "2.6-phase-2:engine:14150",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "2.6-phase-2:character:SL_19",
+      "patch": "2.6",
+      "phase": 2,
+      "startDate": "2026-03-04",
+      "endDate": "2026-03-23",
+      "characterName": "Ukinami Yuzuha",
+      "engineName": "Metanukimorphosis",
+      "periodId": "2.6-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 100,
+      "characterId": "character:SL_19",
+      "engineId": "engine:14141",
+      "engineAppearanceId": "2.6-phase-2:engine:14141",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "Peacekeeper - Specialized"
+      ]
+    },
+    {
+      "id": "2.7-phase-1:character:SL_31",
+      "patch": "2.7",
+      "phase": 1,
+      "startDate": "2026-03-24",
+      "endDate": "2026-04-15",
+      "characterName": "Nangong Yu",
+      "engineName": "Neon Fantasies",
+      "periodId": "2.7-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 102,
+      "characterId": "character:SL_31",
+      "engineId": "engine:14151",
+      "engineAppearanceId": "2.7-phase-1:engine:14151",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Nicole Demara",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Roaring Ride",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "2.7-phase-1:character:SL_24",
+      "patch": "2.7",
+      "phase": 1,
+      "startDate": "2026-03-24",
+      "endDate": "2026-04-15",
+      "characterName": "Yidhari",
+      "engineName": "Kraken's Cradle",
+      "periodId": "2.7-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 104,
+      "characterId": "character:SL_24",
+      "engineId": "engine:14105",
+      "engineAppearanceId": "2.7-phase-1:engine:14105",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Nicole Demara",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Roaring Ride",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "2.7-phase-2:character:SL_32",
+      "patch": "2.7",
+      "phase": 2,
+      "startDate": "2026-04-15",
+      "endDate": "2026-05-05",
+      "characterName": "Cissia",
+      "engineName": "Serpentine Seeker",
+      "periodId": "2.7-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 106,
+      "characterId": "character:SL_32",
+      "engineId": "engine:14152",
+      "engineAppearanceId": "2.7-phase-2:engine:14152",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Box Cutter"
+      ]
+    },
+    {
+      "id": "2.7-phase-2:character:SL_21",
+      "patch": "2.7",
+      "phase": 2,
+      "startDate": "2026-04-15",
+      "endDate": "2026-05-05",
+      "characterName": "Seed",
+      "engineName": "Cordis Germina",
+      "periodId": "2.7-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 108,
+      "characterId": "character:SL_21",
+      "engineId": "engine:14146",
+      "engineAppearanceId": "2.7-phase-2:engine:14146",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Ben Bigger",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Big Cylinder",
+        "Box Cutter"
+      ]
+    },
+    {
+      "id": "2.8-phase-1:character:SL_33",
+      "patch": "2.8",
+      "phase": 1,
+      "startDate": "2026-05-06",
+      "endDate": "2026-05-27",
+      "characterName": "Promeia",
+      "engineName": "Frostfall Sickle",
+      "periodId": "2.8-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 110,
+      "characterId": "character:SL_33",
+      "engineId": "engine:14154",
+      "engineAppearanceId": "2.8-phase-1:engine:14154",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Lucy",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Kaboom the Cannon"
+      ]
+    },
+    {
+      "id": "2.8-phase-1:character:SL_23",
+      "patch": "2.8",
+      "phase": 1,
+      "startDate": "2026-05-06",
+      "endDate": "2026-05-27",
+      "characterName": "Lucia",
+      "engineName": "Dreamlit Hearth",
+      "periodId": "2.8-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 112,
+      "characterId": "character:SL_23",
+      "engineId": "engine:14145",
+      "engineAppearanceId": "2.8-phase-1:engine:14145",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Lucy",
+        "Soukaku"
+      ],
+      "featuredEngines": [
+        "Bashful Demon",
+        "Kaboom the Cannon"
+      ]
+    },
+    {
+      "id": "2.8-phase-2:character:SL_34",
+      "patch": "2.8",
+      "phase": 2,
+      "startDate": "2026-05-27",
+      "endDate": "2026-06-16",
+      "characterName": "Starlight - Billy",
+      "engineName": "Starlight Rider Faceplate",
+      "periodId": "2.8-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 114,
+      "characterId": "character:SL_34",
+      "engineId": "engine:14153",
+      "engineAppearanceId": "2.8-phase-2:engine:14153",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Komano Manato",
+        "Pan Yinhu"
+      ],
+      "featuredEngines": [
+        "Grill O'Wisp",
+        "Tremor Trigram Vessel"
+      ]
+    },
+    {
+      "id": "2.8-phase-2:character:SL_22",
+      "patch": "2.8",
+      "phase": 2,
+      "startDate": "2026-05-27",
+      "endDate": "2026-06-16",
+      "characterName": "Orphie Magnusson & Magus",
+      "engineName": "Bellicose Blaze",
+      "periodId": "2.8-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 116,
+      "characterId": "character:SL_22",
+      "engineId": "engine:14130",
+      "engineAppearanceId": "2.8-phase-2:engine:14130",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Komano Manato",
+        "Pan Yinhu"
+      ],
+      "featuredEngines": [
+        "Grill O'Wisp",
+        "Tremor Trigram Vessel"
+      ]
+    },
+    {
+      "id": "3.0-phase-1:character:SL_35",
+      "patch": "3.0",
+      "phase": 1,
+      "startDate": "2026-06-17",
+      "endDate": "2026-07-08",
+      "characterName": "Velina Airgid",
+      "engineName": "Joyau Dore",
+      "periodId": "3.0-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 118,
+      "characterId": "character:SL_35",
+      "engineId": "engine:14156",
+      "engineAppearanceId": "3.0-phase-1:engine:14156",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Nicole Demara",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Roaring Ride",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "3.0-phase-1:character:SL_28",
+      "patch": "3.0",
+      "phase": 1,
+      "startDate": "2026-06-17",
+      "endDate": "2026-07-08",
+      "characterName": "Ye Shunguang",
+      "engineName": "Cloudcleave Radiance",
+      "periodId": "3.0-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 120,
+      "characterId": "character:SL_28",
+      "engineId": "engine:14143",
+      "engineAppearanceId": "3.0-phase-1:engine:14143",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Nicole Demara",
+        "Piper Wheel"
+      ],
+      "featuredEngines": [
+        "Roaring Ride",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "3.0-phase-2:character:SL_36",
+      "patch": "3.0",
+      "phase": 2,
+      "startDate": "2026-07-08",
+      "endDate": "2026-07-28",
+      "characterName": "Norma Hollowell",
+      "engineName": "Chief Sidekick",
+      "periodId": "3.0-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 122,
+      "characterId": "character:SL_36",
+      "engineId": "engine:14157",
+      "engineAppearanceId": "3.0-phase-2:engine:14157",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Corin Wickes",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Box Cutter",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "3.0-phase-2:character:SL_29",
+      "patch": "3.0",
+      "phase": 2,
+      "startDate": "2026-07-08",
+      "endDate": "2026-07-28",
+      "characterName": "Sunna",
+      "engineName": "Thoughtbop",
+      "periodId": "3.0-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 124,
+      "characterId": "character:SL_29",
+      "engineId": "engine:14149",
+      "engineAppearanceId": "3.0-phase-2:engine:14149",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Corin Wickes",
+        "Pulchra Fellini"
+      ],
+      "featuredEngines": [
+        "Box Cutter",
+        "Housekeeper"
+      ]
+    },
+    {
+      "id": "3.1-phase-1:character:SL_30",
+      "patch": "3.1",
+      "phase": 1,
+      "startDate": "2026-07-29",
+      "endDate": "2026-08-19",
+      "characterName": "Aria",
+      "engineName": "Angel in the Shell",
+      "periodId": "3.1-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 128,
+      "characterId": "character:SL_30",
+      "engineId": "engine:14150",
+      "engineAppearanceId": "3.1-phase-1:engine:14150",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Piper Wheel",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Peacekeeper - Specialized",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "3.1-phase-full:character:SL_37",
+      "patch": "3.1",
+      "phase": null,
+      "startDate": "2026-07-29",
+      "endDate": "2026-09-08",
+      "characterName": "Remielle Dan",
+      "engineName": "Ode of Resurrected Wings",
+      "periodId": "3.1-phase-full",
+      "phaseLabel": "Full patch",
+      "channel": "limited",
+      "displayOrder": 126,
+      "characterId": "character:SL_37",
+      "engineId": "engine:14158",
+      "engineAppearanceId": "3.1-phase-full:engine:14158",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Piper Wheel",
+        "Seth Lowell"
+      ],
+      "featuredEngines": [
+        "Peacekeeper - Specialized",
+        "Roaring Ride"
+      ]
+    },
+    {
+      "id": "3.1-phase-2:character:SL_38",
+      "patch": "3.1",
+      "phase": 2,
+      "startDate": "2026-08-19",
+      "endDate": "2026-09-08",
+      "characterName": "Sigrid de L'Azur",
+      "engineName": "Knight's Extolment",
+      "periodId": "3.1-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 130,
+      "characterId": "character:SL_38",
+      "engineId": "engine:14159",
+      "engineAppearanceId": "3.1-phase-2:engine:14159",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.1-phase-2-rescreening:character:SL_25",
+      "patch": "3.1",
+      "phase": 2,
+      "startDate": "2026-08-19",
+      "endDate": "2026-09-08",
+      "characterName": "Dialyn",
+      "engineName": "Yesterday Calls",
+      "periodId": "3.1-phase-2-rescreening",
+      "phaseLabel": "Phase 2",
+      "channel": "rescreening",
+      "displayOrder": 132,
+      "characterId": "character:SL_25",
+      "engineId": "engine:14148",
+      "engineAppearanceId": "3.1-phase-2-rescreening:engine:14148",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.1-phase-2-rescreening:character:SL_19",
+      "patch": "3.1",
+      "phase": 2,
+      "startDate": "2026-08-19",
+      "endDate": "2026-09-08",
+      "characterName": "Ukinami Yuzuha",
+      "engineName": "Metanukimorphosis",
+      "periodId": "3.1-phase-2-rescreening",
+      "phaseLabel": "Phase 2",
+      "channel": "rescreening",
+      "displayOrder": 134,
+      "characterId": "character:SL_19",
+      "engineId": "engine:14141",
+      "engineAppearanceId": "3.1-phase-2-rescreening:engine:14141",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.1-phase-2-rescreening:character:SL_9",
+      "patch": "3.1",
+      "phase": 2,
+      "startDate": "2026-08-19",
+      "endDate": "2026-09-08",
+      "characterName": "Asaba Harumasa",
+      "engineName": "Zanshin Herb Case",
+      "periodId": "3.1-phase-2-rescreening",
+      "phaseLabel": "Phase 2",
+      "channel": "rescreening",
+      "displayOrder": 136,
+      "characterId": "character:SL_9",
+      "engineId": "engine:14120",
+      "engineAppearanceId": "3.1-phase-2-rescreening:engine:14120",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.2-phase-1:character:SL_39",
+      "patch": "3.2",
+      "phase": 1,
+      "startDate": "2026-09-09",
+      "endDate": "2026-09-30",
+      "characterName": "Claret Flint",
+      "engineName": "Crimson Thirst",
+      "periodId": "3.2-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 138,
+      "characterId": "character:SL_39",
+      "engineId": "engine:14161",
+      "engineAppearanceId": "3.2-phase-1:engine:14161",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "3.2-phase-1:character:SL_31",
+      "patch": "3.2",
+      "phase": 1,
+      "startDate": "2026-09-09",
+      "endDate": "2026-09-30",
+      "characterName": "Nangong Yu",
+      "engineName": "Neon Fantasies",
+      "periodId": "3.2-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 140,
+      "characterId": "character:SL_31",
+      "engineId": "engine:14151",
+      "engineAppearanceId": "3.2-phase-1:engine:14151",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [
+        "Anton Ivanov",
+        "Nicole Demara"
+      ],
+      "featuredEngines": [
+        "Drill Rig - Red Axis",
+        "The Vault"
+      ]
+    },
+    {
+      "id": "3.2-phase-2:character:SL_40",
+      "patch": "3.2",
+      "phase": 2,
+      "startDate": "2026-09-30",
+      "endDate": "2026-10-20",
+      "characterName": "Roxy Ifrita Pryce",
+      "engineName": "Crimson Moon Casket",
+      "periodId": "3.2-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 142,
+      "characterId": "character:SL_40",
+      "engineId": "engine:14162",
+      "engineAppearanceId": "3.2-phase-2:engine:14162",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.2-phase-2:character:SL_33",
+      "patch": "3.2",
+      "phase": 2,
+      "startDate": "2026-09-30",
+      "endDate": "2026-10-20",
+      "characterName": "Promeia",
+      "engineName": "Frostfall Sickle",
+      "periodId": "3.2-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 144,
+      "characterId": "character:SL_33",
+      "engineId": "engine:14154",
+      "engineAppearanceId": "3.2-phase-2:engine:14154",
+      "certainty": "confirmed",
+      "sources": [],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "spec:phoenix-debut",
+      "patch": "3.3",
+      "phase": 1,
+      "startDate": "2026-10-21",
+      "endDate": "2026-11-10",
+      "characterName": "Phoenix",
+      "engineName": "Phoenix W-Engine (TBD)",
+      "periodId": "spec:3.3:1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 0,
+      "characterId": "spec:phoenix-debut",
+      "engineId": "spec:phoenix-debut-engine",
+      "engineAppearanceId": "spec:phoenix-debut-engine",
+      "certainty": "speculative",
+      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Recurring 3.3 prediction alongside Severian, supported by community discussion of the Special Program model reveal. Phase 1 is a provisional placement; engine identity is unknown.",
+      "reviewedOn": "2026-09-07",
+      "sources": [
+        "https://www.icy-veins.com/zenless-zone-zero/news/zenless-zone-zero-players-are-already-predicting-whos-coming-in-3-3/",
+        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "spec:severian-debut",
+      "patch": "3.3",
+      "phase": 2,
+      "startDate": "2026-11-11",
+      "endDate": "2026-12-01",
+      "characterName": "Severian",
+      "engineName": "Severian W-Engine (TBD)",
+      "periodId": "spec:3.3:2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 1,
+      "characterId": "spec:severian-debut",
+      "engineId": "spec:severian-debut-engine",
+      "engineAppearanceId": "spec:severian-debut-engine",
+      "certainty": "speculative",
+      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Recurring 3.3 prediction alongside Phoenix; community reports point to an Agent portrait and an attributed Nanoka leak. Phase 2 is a provisional placement; engine identity is unknown.",
+      "reviewedOn": "2026-09-07",
+      "sources": [
+        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/",
+        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "spec:storyteller-debut",
+      "patch": "3.4",
+      "phase": 1,
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-22",
+      "characterName": "Storyteller",
+      "engineName": "Storyteller W-Engine (TBD)",
+      "periodId": "spec:3.4:1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 2,
+      "characterId": "spec:storyteller-debut",
+      "engineId": "spec:storyteller-debut-engine",
+      "engineAppearanceId": "spec:storyteller-debut-engine",
+      "certainty": "speculative",
+      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Low-confidence planning placement. Community predictions differ between 3.4 and 3.5 and disagree about the collaboration's timing. Playability, phase, and engine identity are unconfirmed.",
+      "reviewedOn": "2026-09-07",
+      "sources": [
+        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/",
+        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "spec:sunbringer-debut",
+      "patch": "3.5",
+      "phase": 1,
+      "startDate": "2027-01-13",
+      "endDate": "2027-02-02",
+      "characterName": "Sunbringer",
+      "engineName": "Sunbringer W-Engine (TBD)",
+      "periodId": "spec:3.5:1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 3,
+      "characterId": "spec:sunbringer-debut",
+      "engineId": "spec:sunbringer-debut-engine",
+      "engineAppearanceId": "spec:sunbringer-debut-engine",
+      "certainty": "speculative",
+      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Low-confidence planning placement. Community predictions range across 3.4 and 3.5. This is one placeholder, not a claim about which Sunbringer identity or combination becomes playable. Phase and engine identity are unconfirmed.",
+      "reviewedOn": "2026-09-07",
+      "sources": [
+        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/",
+        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w2ef7w/my_predictions_on_upcoming_banners/"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    }
+  ],
+  "coverage": {
+    "from": "1.0",
+    "through": "3.2",
+    "datePrecision": "calendar-day",
+    "note": "Featured character and paired W-Engine banners, including full-patch and rescreening channels. No speculative release dates invented."
+  },
+  "characters": 59,
+  "engines": 100,
+  "issues": [
+    {
+      "periodId": "2.5-phase-2-rescreening",
+      "field": "A-rank rate-ups",
+      "reason": "Not listed in source; not assumed empty in game."
+    },
+    {
+      "periodId": "3.1-phase-2",
+      "field": "A-rank rate-ups",
+      "reason": "Not listed in source; not assumed empty in game."
+    },
+    {
+      "periodId": "3.1-phase-2-rescreening",
+      "field": "A-rank rate-ups",
+      "reason": "Not listed in source; not assumed empty in game."
+    },
+    {
+      "periodId": "3.2-phase-2",
+      "field": "A-rank rate-ups",
+      "reason": "Not listed in source; not assumed empty in game."
+    }
+  ],
+  "releases": [
+    {
+      "patch": "3.2",
+      "previousPatch": "3.1",
+      "maintenanceAt": "2026-09-08T22:00:00Z",
+      "opensAt": "2026-09-09T03:00:00Z",
+      "sourceUrl": "https://www.reddit.com/r/ZZZ_Official/comments/1w9hj33/version_32_their_secret_histories_predownload/"
+    }
+  ]
+}
