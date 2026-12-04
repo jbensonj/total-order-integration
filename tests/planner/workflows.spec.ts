@@ -137,13 +137,13 @@ test('direct savings retain exact currency balances and can return to a previous
   await expect(dialog.locator('summary').filter({hasText:'Current savings'})).toBeVisible();
   await expect(dialog.getByLabel('Account text file')).toBeHidden();
   await enterSavings(page, 161, 4, 159, 39);
-  await expect(total).toHaveText('5');
-  await expect(page.locator('.planner-screen .app-header')).toContainText('5 pulls available');
+  await expect(total).toHaveText('7');
+  await expect(page.locator('.planner-screen .app-header')).toContainText('7 pulls available');
   await page.reload();
-  await expect(total).toHaveText('5');
+  await expect(total).toHaveText('7');
 
   await addLegacyResult(page, 0, 160);
-  await expect(total).toHaveText('4');
+  await expect(total).toHaveText('6');
 
   await page.getByRole('button', { name: 'Account', exact: true }).click();
   await openSavings(page);
@@ -157,9 +157,9 @@ test('direct savings retain exact currency balances and can return to a previous
   await dialog.getByRole('button', { name: 'Save balance' }).click();
   await expect(dialog.getByText('Balance saved.',{exact:true})).toBeVisible();
   await closeAccount(page);
-  await expect(total).toHaveText('5');
+  await expect(total).toHaveText('7');
   await page.reload();
-  await expect(total).toHaveText('5');
+  await expect(total).toHaveText('7');
   await expect(page.getByTestId('tile-' + target).locator('.tile-status')).toHaveText('1 copy');
 });
 
@@ -174,7 +174,7 @@ test('local accounts stay isolated across signed-in, guest and public workspaces
   await page.reload();
   await page.getByRole('button', { name:'Account', exact:true }).click();
   await enterSavings(page, 3200, 10, 800, 40);
-  await expect(page.getByTestId('forecast-total')).toHaveText('30');
+  await expect(page.getByTestId('forecast-total')).toHaveText('37');
 
   for (uid of ['900000002', null]) {
     await page.reload();
@@ -189,7 +189,7 @@ test('local accounts stay isolated across signed-in, guest and public workspaces
 
   uid = '900000001';
   await page.goto('/');
-  await expect(page.getByTestId('forecast-total')).toHaveText('30');
+  await expect(page.getByTestId('forecast-total')).toHaveText('37');
 });
 
 test('planner retains desktop typography and panel proportions after tab and theme switches', async ({ page }) => {

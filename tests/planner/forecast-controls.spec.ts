@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test('exchange choices recalculate forecasts and leave the saved currencies intact', async ({page}) => {
+test('both exchanges start checked and can be toggled independently without spending saved currencies', async ({page}) => {
   await page.goto('/');
   const mono = page.getByRole('checkbox', {name:'Use Monochrome', exact:true});
   const signals = page.getByRole('checkbox', {name:'Use Residual Signals', exact:true});
   await expect(mono).toBeDisabled();
   await expect(signals).toBeDisabled();
+  await expect(mono).toBeChecked();
+  await expect(signals).toBeChecked();
   await page.getByRole('button', {name:'Account',exact:true}).click();
   const dialog = page.getByRole('dialog', {name:'Account',exact:true});
   await dialog.locator('summary').filter({hasText:'Current savings'}).click();
@@ -13,17 +15,18 @@ test('exchange choices recalculate forecasts and leave the saved currencies inta
     await dialog.getByLabel(label, {exact:true}).fill(amount);
   }
   await dialog.getByRole('button', {name:'Save balance',exact:true}).click();
-  await expect(page.getByTestId('forecast-total')).toHaveText('4');
+  await expect(page.getByTestId('forecast-total')).toHaveText('7');
   await dialog.getByRole('button', {name:'Close',exact:true}).click();
   const header = page.locator('.planner-screen .app-header');
   const total = page.getByTestId('forecast-total');
-  await expect(mono).not.toBeChecked(); await expect(signals).not.toBeChecked();
-  await expect(total).toHaveText('4');
-  await mono.check(); await expect(total).toHaveText('5');
-  await signals.check(); await expect(total).toHaveText('7');
   await expect(header).toContainText('7 pulls available');
   await mono.uncheck(); await expect(total).toHaveText('6');
   await signals.uncheck(); await expect(total).toHaveText('4');
+  await mono.check(); await expect(total).toHaveText('5');
+  await page.reload();
+  await expect(mono).toBeChecked();
+  await expect(signals).toBeChecked();
+  await expect(total).toHaveText('7');
   await header.getByRole('button', {name:'Account',exact:true}).click();
   await dialog.locator('summary').filter({hasText:'Current savings'}).click();
   await expect(dialog.getByLabel('Monochrome', {exact:true})).toHaveValue('1');

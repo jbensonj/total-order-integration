@@ -19,7 +19,7 @@
 .planner-screen .timeline-spine { position: absolute; width: 1px; background: var(--thumb); pointer-events: none; }
 .planner-screen .timeline-content { --past-line: #468bb5; }
 .planner-screen .timeline-spine-past { width: 100%; background: var(--past-line); }
-.planner-screen .archive-preview { position: relative; background: var(--bg); pointer-events: none; }
+.planner-screen .archive-preview { position: relative; pointer-events: none; }
 .planner-screen .archive-preview-content { position: relative; padding-left: var(--gutter); max-height: 46px; overflow: hidden; opacity: .36; mask-image: linear-gradient(transparent, black 70%); }
 .planner-screen .history-message { margin-left: var(--gutter); color: var(--muted); font-size: 14px; }
 .planner-screen .history .banner-pair + .banner-pair { margin-top: 8px; }
@@ -37,9 +37,6 @@
 .planner-screen .phase-marker.past i::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .planner-screen .archive-preview .phase-marker { top: 0; height: 100%; justify-content: flex-end; }
 .planner-screen .archive-preview .phase-marker i { height: 100%; grid-template: 1fr / 1fr; }
-.planner-screen .archive-preview .phase-marker i::before,
-.planner-screen .archive-preview .phase-marker i::after { grid-area: 1 / 1; }
-.planner-screen .archive-preview .phase-marker i::before { content: ''; width: 1px; height: 100%; background: var(--past-line); }
 .planner-screen .phase-dates { grid-area: 1 / 2; color: var(--muted); font-size: 12px; line-height: 16px; margin: 0 0 6px; }
 .planner-screen .phase > .phase-marker { grid-area: 1 / 1; position: static; align-self: center; }
 .planner-screen .phase.has-dates > .phase-marker { grid-row: 2; }

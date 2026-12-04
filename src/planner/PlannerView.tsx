@@ -31,7 +31,7 @@ function availability(entries: ScheduleEntry[]): ScheduleEntry['status'] {
 export default function PlannerView({ onAccount, showcase, showcaseUid }: PlannerProps) {
   const { scope: accountScope, planner, wallet: account, history, error: accountError } = usePlannerAccount();
   const [targets, setTargets] = useState<Record<string, number>>({});
-  const [exchanges, setExchanges] = useState({ monochrome: false, residualSignals: false });
+  const [exchanges, setExchanges] = useState({ monochrome: true, residualSignals: true });
   const [openId, setOpenId] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
 
