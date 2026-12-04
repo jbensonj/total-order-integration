@@ -3,55 +3,75 @@ import type { ScheduleEntry } from '../shared/history';
 import { TimelinePatch, TimelinePhase } from './Timeline';
 import { groupHistory } from './history-layout';
 
-export function BannerHistory({ entries, onExpandedChange, hasOwned, renderPair }: {
+export function BannerHistory({ entries, onExpandedChange, participatedPatches, renderPair }: {
   entries: ScheduleEntry[]; onExpandedChange: (expanded: boolean) => void;
-  hasOwned: (entry: ScheduleEntry, kind: 'character' | 'engine') => boolean;
-  renderPair: (entry: ScheduleEntry, hideUnknown?: boolean) => ReactNode;
+  participatedPatches: ReadonlySet<string>;
+  renderPair: (entry: ScheduleEntry) => ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [showOther, setShowOther] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const previousTop = useRef<number | null>(null);
+  const anchor = useRef<{ button: HTMLButtonElement; top: number } | null>(null);
+  function anchorAt(button: HTMLButtonElement) {
+    anchor.current = { button, top: button.getBoundingClientRect().top };
+  }
   useLayoutEffect(() => {
-    const button = toggleRef.current;
-    const scroller = button?.closest('.timeline-scroll');
-    if (!button || !scroller || previousTop.current === null) return;
-    const content = button.closest<HTMLElement>('.timeline-content')!;
+    if (!anchor.current) return;
+    const { button, top } = anchor.current;
+    anchor.current = null;
+    const scroller = button.closest('.timeline-scroll');
+    const content = button.closest<HTMLElement>('.timeline-content');
+    if (!scroller || !content) return;
     content.style.removeProperty('--history-scroll-space');
-    const target = scroller.scrollTop + button.getBoundingClientRect().top - previousTop.current;
+    const target = scroller.scrollTop + button.getBoundingClientRect().top - top;
     if (expanded) {
       const extra = Math.max(0, target + scroller.clientHeight - scroller.scrollHeight);
       content.style.setProperty('--history-scroll-space', `${extra}px`);
     }
     scroller.scrollTop = target;
-    previousTop.current = null;
-  }, [expanded]);
+  }, [expanded, showOther]);
   if (!entries.length) return null;
-  const owned = entries.filter(e => hasOwned(e, 'character') || hasOwned(e, 'engine'));
-  const hasOther = entries.some(e => !hasOwned(e, 'character') || (e.engineAppearanceId && !hasOwned(e, 'engine')));
-  const patches = groupHistory(expanded && showOther ? entries : owned);
-  const last = patches.at(-1)?.phases.at(-1)?.entries.at(-1);
+  const patches = groupHistory(entries);
+  const recorded = (patch: typeof patches[number]) => participatedPatches.has(patch.name);
+  const played = patches.filter(recorded);
+  const lastOther = patches.reduce((last, patch, index) => recorded(patch) ? last : index, -1);
+  // The extra disclosure sits just after the newest hidden patch. Opening it
+  // reveals patches above the button and preserves the timeline's date order.
+  const earlier = patches.slice(0, lastOther + 1);
+  const later = patches.slice(lastOther + 1);
+  function preview(patch: typeof patches[number] | undefined) {
+    const last = patch?.phases.at(-1)?.entries.at(-1);
+    return last && <div className="archive-preview" aria-hidden="true" inert>
+      <div className="archive-preview-content">
+        <div className="phase-marker past"><i /></div>
+        {renderPair(last)}
+      </div>
+    </div>;
+  }
+  function renderPatch(patch: typeof patches[number]) {
+    return <TimelinePatch key={patch.name} name={patch.name}>
+      {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} phase={phase} state="past" renderPair={renderPair} />)}
+    </TimelinePatch>;
+  }
   return <>
-    <div className={`history${expanded ? ' expanded' : ''}`} id="previous-banners">
+    <div className="history" id="previous-banners">
       {expanded ? <>
-        {hasOther && <button type="button" className="other-banners" aria-expanded={showOther}
-          aria-controls="archive-patches" onClick={() => setShowOther(value => !value)}>
-          {showOther ? 'Hide' : 'Show'} other past banners
-        </button>}
-        {!patches.length && <p className="archive-empty">No ownership recorded for previous banners.</p>}
-        <div className="patches past-patches" id="archive-patches">
-          {patches.map(patch => <TimelinePatch key={patch.name} name={patch.name}>
-            {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} number={phase.number}
-              phaseLabel={phase.label} channel={phase.channel} state="past" dates={{ start: phase.start, end: phase.end }}>
-              {phase.entries.map(entry => renderPair(entry, !showOther))}
-            </TimelinePhase>)}
-          </TimelinePatch>)}
-        </div>
-      </> : last && renderPair(last, true)}
+        {lastOther >= 0 && <>
+          <div className="patches past-patches" id="archive-patches">
+            {(showOther ? earlier : earlier.filter(recorded)).map(renderPatch)}
+            {!showOther && preview(patches[lastOther])}
+          </div>
+          <button type="button" className="history-toggle" aria-expanded={showOther} aria-controls="archive-patches"
+            onClick={event => { anchorAt(event.currentTarget); setShowOther(open => !open); }}>
+            {showOther ? 'Hide' : 'Show'} other past banners
+          </button>
+        </>}
+        {!played.length && !showOther && <p className="archive-empty">No pull history recorded for previous patches.</p>}
+        <div className="patches past-patches">{later.map(renderPatch)}</div>
+      </> : preview(played.at(-1))}
     </div>
-    <button type="button" ref={toggleRef} className="history-toggle" aria-expanded={expanded} aria-controls="previous-banners"
-      onClick={() => {
-        previousTop.current = toggleRef.current!.getBoundingClientRect().top;
+    <button type="button" className="history-toggle" aria-expanded={expanded} aria-controls="previous-banners"
+      onClick={event => {
+        anchorAt(event.currentTarget);
         setExpanded(!expanded); onExpandedChange(!expanded);
         if (expanded) setShowOther(false);
       }}>{expanded ? 'Hide' : 'Show'} previous banners</button>

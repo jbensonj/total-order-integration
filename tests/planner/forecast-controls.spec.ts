@@ -52,39 +52,75 @@ test('expanding the chart keeps the current patch in view while earlier patches 
   await expect.poll(() => window.evaluate(el => el.scrollLeft)).toBe(0);
 });
 
-test('announced and speculative reserves lower the plan immediately and restore it when released', async ({page}) => {
-  await page.clock.setFixedTime(new Date('2026-12-03T12:00:00Z'));
+test('announced and speculative copy targets reserve the budget per copy at Now', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-04T12:00:00Z'));
   await page.goto('/');
   await page.getByRole('button', {name:'Account',exact:true}).click();
   const wallet = page.getByRole('dialog', {name:'Account',exact:true});
   await wallet.locator('summary').filter({hasText:'Current savings'}).click();
-  await wallet.getByLabel('Encrypted Master Tapes', {exact:true}).fill('200');
+  await wallet.getByLabel('Encrypted Master Tapes', {exact:true}).fill('400');
   await wallet.getByRole('button', {name:'Save balance',exact:true}).click();
   const total = page.getByTestId('forecast-total');
-  await expect(total).toHaveText('200');
+  await expect(total).toHaveText('400');
   await wallet.getByRole('button', {name:'Close',exact:true}).click();
   const savings = page.locator('.saving-line');
   const baseline = await savings.getAttribute('d');
   const chart = page.getByRole('img', {name:/Projected pull balance by banner date/});
-  const cecilia = page.getByRole('button', {name:/Cecilia Lorei.*reserve/i});
-  const storyteller = page.getByRole('button', {name:/Storyteller.*reserve/i});
-  await cecilia.click();
-  await page.getByRole('spinbutton', {name:'Pulls to reserve for Cecilia Lorei'}).fill('70');
-  await expect(total).toHaveText('130');
-  await storyteller.click();
-  await page.getByRole('spinbutton', {name:'Pulls to reserve for Storyteller'}).fill('30');
-  await expect(total).toHaveText('100');
-  await expect(chart).toHaveAccessibleName(/sets aside 100 pulls today/);
-  await expect(chart.locator('circle title').filter({hasText:'Reserved for undated targets'}))
-    .toHaveText('2026-12-03 · Reserved for undated targets · 100 pulls · 100 remaining');
-  await expect(savings).toHaveAttribute('d', baseline!);
-  await expect(page.locator('.saved-pulls')).toHaveText('200 pulls available');
-  await page.getByRole('button', {name:'Forecast assumptions'}).click();
-  await expect(page.getByRole('note')).toContainText('100 pulls set aside today');
-  await page.getByRole('spinbutton', {name:'Pulls to reserve for Storyteller'}).fill('0');
-  await cecilia.click();
-  await page.getByRole('spinbutton', {name:'Pulls to reserve for Cecilia Lorei'}).fill('0');
+  await page.getByRole('button', {name:'Cecilia Lorei, + Add', exact:true}).click();
+  await expect(page.getByRole('spinbutton', {name:'Cecilia Lorei copy count'})).toHaveValue('1');
+  await expect(total).toHaveText('300');
+  await page.getByRole('button', {name:'Storyteller, + Add', exact:true}).click();
   await expect(total).toHaveText('200');
+  await page.getByRole('button', {name:'Increase Storyteller copies'}).click();
+  await expect(page.getByRole('spinbutton', {name:'Storyteller copy count'})).toHaveValue('2');
+  await expect(total).toHaveText('100');
+  await expect(chart).toHaveAccessibleName(/sets aside 300 pulls today/);
+  const reservePoint = chart.locator('circle title').filter({hasText:'Reserved for undated targets'});
+  await expect(reservePoint).toHaveText('2026-12-04 · Reserved for undated targets · 300 pulls · 100 remaining');
   await expect(savings).toHaveAttribute('d', baseline!);
-  await expect(chart.locator('circle title').filter({hasText:'Reserved for undated targets'})).toHaveCount(0);
+  await expect(page.locator('.saved-pulls')).toHaveText('400 pulls available');
+  await page.getByRole('button', {name:'Forecast assumptions'}).click();
+  await expect(page.getByRole('note')).toContainText('300 pulls set aside today');
+  await page.getByRole('button', {name:'Decrease Storyteller copies'}).click();
+  await expect(total).toHaveText('200');
+  await page.getByRole('button', {name:'Clear Storyteller copies'}).click();
+  await expect(total).toHaveText('300');
+  await page.getByRole('button', {name:'Cecilia Lorei, 1 copy', exact:true}).click();
+  await page.getByRole('button', {name:'Clear Cecilia Lorei copies'}).click();
+  await expect(total).toHaveText('400');
+  await expect(savings).toHaveAttribute('d', baseline!);
+  await expect(reservePoint).toHaveCount(0);
+});
+
+test('shared phase markers keep independent banner closing dates and undated agents in the right groups', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-12-04T12:00:00Z'));
+  await page.goto('/');
+  const phase1 = page.getByRole('region', {name:'Patch 3.4 Phase 1', exact:true});
+  const phase2 = page.getByRole('region', {name:'Patch 3.4 Phase 2', exact:true});
+  await expect(phase1).toHaveCount(1);
+  await expect(phase1.locator('.phase-marker')).toHaveCount(1);
+  await expect(phase1.getByRole('button', {name:/^Sunbringer,/})).toBeVisible();
+  await expect(phase1.getByRole('button', {name:/^Robin,/})).toBeVisible();
+  await expect(phase2).toHaveCount(1);
+  await expect(phase2.locator('.phase-marker')).toHaveCount(1);
+  await expect(phase2.locator('.phase-dates time')).toHaveText('2027-01-01');
+  for (const [agent, engine, end] of [
+    ['Alice Thymefield', 'Practiced Perfection', '2027-01-12'],
+    ['Kafka', 'Requiem Araneae', '2027-01-21'],
+  ]) {
+    const offer = phase2.locator('.phase-offer').filter({has: page.getByRole('button', {name:agent + ', + Add', exact:true})});
+    await expect(offer.getByRole('button', {name:engine + ', + Add', exact:true})).toBeVisible();
+    await expect(offer.locator('.offer-end time')).toHaveAttribute('datetime', end);
+    await expect(offer.locator('.offer-end')).toHaveText('Ends ' + end);
+  }
+
+  const expectedPatch = page.getByRole('region', {name:'Patch 3.5', exact:true});
+  await expect(expectedPatch.getByRole('button', {name:/^Cecilia Lorei,/})).toBeVisible();
+  await expect(expectedPatch.getByRole('button', {name:/^Hugie Hermond,/})).toBeVisible();
+  await expect(expectedPatch.locator('time')).toHaveCount(0);
+  await expect(expectedPatch).not.toContainText(/20\d\d-\d\d-\d\d/);
+  const speculative = page.getByRole('region', {name:'Speculative characters', exact:true});
+  await expect(speculative.getByRole('button', {name:/^Storyteller,/})).toBeVisible();
+  await expect(speculative.locator('.patch, .phase-marker')).toHaveCount(0);
+  await expect(expectedPatch.getByRole('button', {name:/^Storyteller,/})).toHaveCount(0);
 });

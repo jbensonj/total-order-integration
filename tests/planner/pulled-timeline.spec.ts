@@ -43,13 +43,18 @@ test('saved history marks the matching agent and W-Engine appearances without sp
     await expect(archive.getByTestId('tile-1.1-phase-1:engine:14125').locator('.tile-status')).toHaveText('1 copy');
     await original.getByRole('button').click();
     await expect(original).toContainText('2 copies recorded on this banner');
-    await expect(rerun.locator('.tile-status')).toHaveText('2 owned');
-    await rerun.getByRole('button').click();
-    await expect(rerun).toContainText('2 copies in pull history');
-    await expect(rerun).not.toContainText('recorded on this banner');
+    await expect(archive.getByTestId('tile-1.1-phase-2:character:SL_4')).toBeVisible();
+    await expect(archive.getByTestId('tile-1.1-phase-2:engine:14126')).toBeVisible();
+    await expect(rerun).toHaveCount(0);
     const unowned = archive.getByTestId('tile-1.0-ellen');
     await expect(unowned).toHaveCount(0);
     await archive.getByRole('button', { name:'Show other past banners' }).click();
+    await expect(rerun.locator('.tile-status')).toBeEmpty();
+    await expect(rerun).toHaveAttribute('data-selected', 'false');
+    await rerun.getByRole('button').click();
+    await expect(rerun).toContainText('No copy recorded on this banner');
+    await expect(rerun.getByRole('spinbutton')).toHaveCount(0);
+    await expect(rerun).not.toContainText('copies in pull history');
     await expect(unowned).toBeVisible();
     await archive.getByRole('button', { name:'Hide other past banners' }).click();
     await expect(unowned).toHaveCount(0);
@@ -61,15 +66,60 @@ test('saved history marks the matching agent and W-Engine appearances without sp
   await expectMatchedTiles();
 });
 
-test('switching saved profiles limits timeline counts to that archive and remembers the choice', async ({ page }) => {
-  function profile(id: number, item: number, channel: number) {
+test('a rerun gain appears only on that run, while a later Stable pull reveals its own patch', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-04T12:00:00Z'));
+  await page.goto('/');
+  await page.getByRole('button', {name:'Account', exact:true}).click();
+  const dialog = page.getByRole('dialog');
+  const record = {uid:'9100000000000000047', id:1241, gachaType:1001, gacha:1, rarity:4, timestamp:Date.UTC(2026,10,4,12)};
+  const featured = {...record, uid:'9100000000000000048', gachaType:2001, timestamp:Date.UTC(2025,3,9,12)};
+  await dialog.getByLabel('Import rng.moe backup (.json)').setInputFiles({
+    name:'stable.json', mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({game:'zzz',version:1,data:{profiles:{
+      1:{id:1,stores:{0:{items:{1001:[record],2001:[featured]}}}},
+    }}})),
+  });
+  await expect(dialog.getByText(/2 new pulls added/)).toBeVisible();
+  await dialog.getByRole('button', {name:'Close', exact:true}).click();
+  const outer = page.getByRole('button', {name:'Show previous banners', exact:true});
+  await outer.click();
+  const archive = page.locator('#previous-banners');
+  const headings = archive.getByRole('heading', {level:2});
+  await expect(headings).toHaveText(['Patch 1.6','Patch 3.3']);
+  await expect(archive.getByRole('region', {name:'Patch 3.3',exact:true}).getByRole('article')).toHaveCount(8);
+  const rerun = archive.getByTestId('tile-1.6-phase-2:zhu-yuan');
+  await expect(rerun.locator('.tile-status')).toHaveText('1 copy');
+  await rerun.getByRole('button').click();
+  await expect(rerun).toContainText('1 copy recorded on this banner');
+  await expect(rerun.getByRole('spinbutton')).toHaveCount(0);
+  const debut = archive.getByTestId('tile-1.0-zhu-yuan');
+  await expect(debut).toHaveCount(0);
+
+  const other = archive.getByRole('button', {name:'Show other past banners', exact:true});
+  await other.focus();
+  await other.press('Enter');
+  await expect(debut.locator('.tile-status')).toBeEmpty();
+  await expect(debut).toHaveAttribute('data-selected', 'false');
+  await debut.getByRole('button').click();
+  await expect(debut).toContainText('No copy recorded on this banner');
+  await expect(debut.getByRole('spinbutton')).toHaveCount(0);
+  await expect(debut).not.toContainText('Stable Channel');
+  await expect(archive.getByRole('button', {name:'Timeweaver',exact:true})).toHaveCount(2);
+  await archive.getByRole('button', {name:'Hide other past banners',exact:true}).click();
+  await expect(headings).toHaveText(['Patch 1.6','Patch 3.3']);
+  await expect(debut).toHaveCount(0);
+  await expect(rerun.locator('.tile-status')).toHaveText('1 copy');
+});
+
+test('switching saved profiles switches whole patches and remembers the choice', async ({ page }) => {
+  function profile(id: number, item: number, channel: number, timestamp: number) {
     return { id, bindUid: null, stores: { 0: { items: { [channel]: [{
-      uid: String(9_000_100_000_000_000_000n + BigInt(id)), id: item, timestamp: Date.UTC(2024, 7, 22, 12),
+      uid: String(9_000_100_000_000_000_000n + BigInt(id)), id: item, timestamp,
       gachaType: channel, gacha: 1, rarity: 4, manual: false,
     }] } } } };
   }
   const fixture = { version: 1, game: 'zzz', data: { profiles: {
-    1: profile(1, 1251, 2001), 2: profile(2, 14125, 3001),
+    1: profile(1, 1251, 2001, Date.UTC(2024, 7, 22, 12)), 2: profile(2, 14125, 3001, Date.UTC(2025, 1, 17, 12)),
   } } };
   await page.goto('/');
   await page.getByRole('button', { name: 'Account', exact: true }).click();
@@ -85,7 +135,7 @@ test('switching saved profiles limits timeline counts to that archive and rememb
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('button', { name: 'Show previous banners' }).click();
   const agent = page.getByTestId('tile-1.1-phase-1:character:SL_3');
-  const engine = page.getByTestId('tile-1.1-phase-1:engine:14125');
+  const engine = page.getByTestId('tile-1.5-phase-2:engine:14125');
   await expect(engine.locator('.tile-status')).toHaveText('1 copy');
   await expect(agent).toHaveCount(0);
 

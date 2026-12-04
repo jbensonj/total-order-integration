@@ -1,20 +1,21 @@
+import type { ReactNode } from 'react';
 import type { Banner } from '../shared/banner';
 import type { BannerEvidence } from '../model/banner-plan';
 import { NumberInput } from './NumberInput';
 
 const copyText = (n: number) => n.toLocaleString() + (n === 1 ? ' copy' : ' copies');
 
-export function BannerTile({ banner, evidence, target, archived, expanded, onToggle, onTarget }: {
+export function BannerTile({ banner, evidence, target, archived, expanded, onToggle, onTarget, children }: {
   banner: Banner; evidence: BannerEvidence; target: number; archived: boolean;
-  expanded: boolean; onToggle: () => void; onTarget: (value: number) => void;
+  expanded: boolean; onToggle: () => void; onTarget: (value: number) => void; children?: ReactNode;
 }) {
   const { owned, onBanner } = evidence;
   const maxTarget = banner.kind === 'character' ? 7 : Math.max(1_000_000, owned);
-  const count = archived ? (onBanner || owned) : target;
-  const status = archived && !onBanner && owned ? `${owned.toLocaleString()} owned`
-    : count > 0 || (expanded && !archived) ? copyText(count) : archived ? '' : '+ Add';
+  const count = archived ? onBanner : target;
+  const status = count > 0 || (expanded && !archived) ? copyText(count) : archived ? '' : '+ Add';
   const evidenceText = [
-    evidence.fromHistory && `${copyText(evidence.fromHistory)} in pull history`,
+    evidence.fromHistory && `${copyText(evidence.fromHistory)} in pull history` +
+      (evidence.fromStable ? ` (${evidence.fromStable} from Stable Channel)` : ''),
     evidence.fromShowcase && (banner.kind === 'character'
       ? `Showcase M${evidence.fromShowcase - 1}`
       : `Showcase: ${copyText(evidence.fromShowcase)}${evidence.refinement ? `, highest R${evidence.refinement}` : ''}`),
@@ -30,8 +31,11 @@ export function BannerTile({ banner, evidence, target, archived, expanded, onTog
       {(count > 0 || expanded) && <span className={`chevron ${expanded ? 'up' : ''}`} aria-hidden="true" />}
     </button>
     {expanded && <div id={`controls-${banner.id}`}>
-      {(owned > 0 || archived) && <div className="tile-evidence">
+      {archived ? <div className="tile-evidence">
+        {onBanner ? `${copyText(onBanner)} recorded on this banner` : 'No copy recorded on this banner'}
+      </div> : owned > 0 && <div className="tile-evidence">
         {onBanner > 0 && <div>{copyText(onBanner)} recorded on this banner</div>}
+        {onBanner > 0 && owned > onBanner && <div>{copyText(owned)} owned in total</div>}
         {evidenceText || 'No ownership recorded'}
       </div>}
       {!archived && <div className="tile-controls">
@@ -43,6 +47,7 @@ export function BannerTile({ banner, evidence, target, archived, expanded, onTog
           <button aria-label={`Increase ${banner.name} copies`} disabled={target >= maxTarget} onClick={() => onTarget(target + 1)}>+</button>
         </div>
       </div>}
+      {children}
     </div>}
   </article>;
 }

@@ -2,13 +2,14 @@ import './planner.css';
 import { usePlannerAccount } from './PlannerAccount';
 import type { ShowcaseGear } from './model/pulled-items';
 import { buildBannerEvidence, additionalTargets } from './model/banner-plan';
+import { participatedPatches } from './model/patch-participation';
 import { exchangePulls } from './model/wallet';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Banner } from './shared/banner';
-import type { ScheduleData, ScheduleEntry } from './shared/history';
+import type { ScheduleData, ScheduleEntry, UndatedAgent } from './shared/history';
 import { BannerTile } from './ui/BannerTile';
 import { BannerHistory } from './ui/BannerHistory';
-import { UndatedReserves } from './ui/UndatedReserves';
+import { UndatedBanners } from './ui/UndatedBanners';
 import { Forecast } from './ui/Forecast';
 import { initialBudget } from './ui/forecast-model';
 import { TimelinePatch, TimelinePhase } from './ui/Timeline';
@@ -21,10 +22,15 @@ interface PlannerProps {
   showcaseUid?: string | null;
 }
 
+function availability(entries: ScheduleEntry[]): ScheduleEntry['status'] {
+  if (entries.every(entry => entry.status === 'past')) return 'past';
+  if (entries.every(entry => entry.status === 'upcoming')) return 'upcoming';
+  return 'current';
+}
+
 export default function PlannerView({ onAccount, showcase, showcaseUid }: PlannerProps) {
   const { scope: accountScope, planner, wallet: account, history, error: accountError } = usePlannerAccount();
   const [targets, setTargets] = useState<Record<string, number>>({});
-  const [reserves, setReserves] = useState<Record<string, number>>({});
   const [exchanges, setExchanges] = useState({ monochrome: false, residualSignals: false });
   const [openId, setOpenId] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
@@ -36,8 +42,11 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     ? !activeProfile || activeProfile.uid === showcaseUid : accountScope === showcaseUid);
   const applicableShowcase = sameShowcase ? showcase : null;
   const outcomes = accountScope === 'guest' && history.archives.length > 1 ? undefined : account?.outcomes;
+  const undatedAgents = useMemo(() => [...(schedule?.announced ?? []), ...(schedule?.speculative ?? [])], [schedule]);
   const evidence = useMemo(() => buildBannerEvidence(schedule?.entries ?? [], activeProfile?.records ?? [],
-    applicableShowcase ?? null, outcomes ?? []), [schedule, activeProfile, applicableShowcase, outcomes]);
+    applicableShowcase ?? null, outcomes ?? [], undatedAgents), [schedule, activeProfile, applicableShowcase, outcomes, undatedAgents]);
+  const patchHistory = useMemo(() => participatedPatches(schedule?.entries ?? [], activeProfile?.records ?? [], outcomes, evidence),
+    [schedule, activeProfile, outcomes, evidence]);
   const copies = useMemo(() => additionalTargets(schedule?.entries ?? [], evidence, targets), [schedule, evidence, targets]);
   const forecastBudget = { ...initialBudget };
   if (account?.currentBalancesConfirmed) {
@@ -45,13 +54,14 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
       Math.floor(Number(account.fields.polychrome) / Number(account.fields.currency_per_pull)) + exchangePulls(account, exchanges);
     if (typeof account.fields.default_patch_income_pulls === 'number') forecastBudget.income = account.fields.default_patch_income_pulls;
   }
-  const undatedAgents = [...(schedule?.announced ?? []), ...(schedule?.speculative ?? [])];
-  const undatedReserve = undatedAgents.reduce((total, agent) => total + (reserves[agent.id] ?? 0), 0);
+  const undatedCopies = undatedAgents.reduce((total, agent) => total +
+    Math.max(0, (targets[agent.id] ?? 0) - evidence[agent.id].owned), 0);
+  const undatedReserve = undatedCopies * forecastBudget.characterCost;
 
   const previousProfile = useRef(history.activeKey);
   useEffect(() => {
     if (previousProfile.current && previousProfile.current !== history.activeKey) {
-      setTargets({}); setReserves({}); setOpenId(null);
+      setTargets({}); setOpenId(null);
     }
     previousProfile.current = history.activeKey;
   }, [history.activeKey]);
@@ -97,12 +107,11 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     if (!owned && !archived) setTargets(previous => ({ ...previous, [id]: Math.max(1, previous[id] ?? 0) }));
   }
 
-  function hasOwned(entry: ScheduleEntry, kind: Banner['kind']) {
-    const id = kind === 'character' ? entry.id : entry.engineAppearanceId;
-    return !!id && evidence[id]?.owned > 0;
+  function setTarget(id: string, value: number) {
+    setTargets(previous => ({ ...previous, [id]: Math.max(evidence[id].owned, value) }));
   }
 
-  function renderPair(entry: ScheduleEntry, hideUnknown = false) {
+  function renderPair(entry: ScheduleEntry) {
     const archived = entry.status === 'past';
     const banners: Banner[] = [{ id: entry.id, name: entry.characterName,
       initial: entry.characterName.charAt(0), kind: 'character' }];
@@ -111,34 +120,39 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
     const openPair = banners.some(banner => banner.id === openId);
     return (
       <div className={`banner-pair ${openPair ? 'has-open-tile' : ''}`} key={entry.id}>
-        {banners.filter(b => !hideUnknown || hasOwned(entry, b.kind)).map(banner => {
+        {banners.map(banner => {
           const item = evidence[banner.id];
           const owned = item.owned;
           return <div className={`tile-slot ${banner.kind} ${openPair && openId !== banner.id ? 'with-stems' : ''}`} key={banner.id}>
             <BannerTile banner={banner} evidence={item} target={Math.max(owned, targets[banner.id] ?? 0)}
               archived={archived} expanded={openId === banner.id} onToggle={() => toggleTile(banner.id, owned, archived)}
-              onTarget={value => setTargets(previous => ({ ...previous,
-                [banner.id]: Math.max(owned, banner.kind === 'character' ? Math.min(7, value) : value),
-              }))} />
+              onTarget={value => setTarget(banner.id, value)} />
           </div>;
         })}
       </div>
     );
   }
 
-  const dated = schedule?.entries.filter(entry => entry.certainty === 'confirmed') ?? [];
-  function datedPatches(status: 'current' | 'upcoming') {
-    return groupHistory(dated.filter(entry => entry.status === status)).map(patch => (
-      <TimelinePatch key={patch.name} name={patch.name} current={status === 'current'}>
-        {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} number={phase.number}
-          phaseLabel={phase.label} channel={phase.channel} dates={{ start: phase.start, end: phase.end }} state={status}>
-          {phase.entries.map(entry => renderPair(entry))}
-        </TimelinePhase>)}
-      </TimelinePatch>
-    ));
+  const patches = groupHistory(schedule?.entries.filter(entry => entry.certainty === 'confirmed') ?? []).map(patch => {
+    const entries = patch.phases.flatMap(phase => phase.entries);
+    return { ...patch, entries, state: availability(entries) };
+  });
+  const archive = patches.filter(patch => patch.state === 'past').flatMap(patch => patch.entries);
+  function renderPatch(patch: typeof patches[number]) {
+    const ended = patch.entries[0].patchEndUtc;
+    const current = patch.state === 'current' && (!ended || Date.parse(ended) > Date.parse(schedule!.now));
+    return <TimelinePatch key={patch.name} name={patch.name} current={current}>
+      {patch.phases.map(phase => <TimelinePhase key={phase.key} patch={patch.name} phase={phase}
+        state={availability(phase.entries)} renderPair={renderPair} />)}
+    </TimelinePatch>;
   }
-  const reserveControls = { reserves, openId, onOpen: setOpenId, onReserve: (id: string, amount: number) =>
-    setReserves(previous => ({ ...previous, [id]: amount })) };
+  const announcedByPatch = new Map<string, UndatedAgent[]>();
+  for (const agent of schedule?.announced ?? []) {
+    const patch = agent.patchHint ?? '';
+    if (!announcedByPatch.has(patch)) announcedByPatch.set(patch, []);
+    announcedByPatch.get(patch)!.push(agent);
+  }
+  const undatedControls = { targets, evidence, openId, onToggle: toggleTile, onTarget: setTarget };
 
   return (
     <div className="planner-screen">
@@ -162,17 +176,19 @@ export default function PlannerView({ onAccount, showcase, showcaseUid }: Planne
             {!schedule && !error && <p className="history-message" role="status">Loading banner schedule…</p>}
             {schedule && (
               <>
-                <BannerHistory onExpandedChange={setShowHistory} entries={dated.filter(e => e.status === 'past')}
-                  hasOwned={hasOwned} renderPair={renderPair} />
-                <div className="patches">{datedPatches('current')}</div>
+                <BannerHistory onExpandedChange={setShowHistory} entries={archive}
+                  participatedPatches={patchHistory} renderPair={renderPair} />
+                <div className="patches">{patches.filter(patch => patch.state === 'current').map(renderPatch)}</div>
                 <section aria-label="Confirmed upcoming characters">
                   <h2 className="timeline-section-title">Confirmed upcoming characters</h2>
-                  <div className="patches">{datedPatches('upcoming')}</div>
-                  <UndatedReserves agents={schedule.announced} {...reserveControls} />
+                  <div className="patches">{patches.filter(patch => patch.state === 'upcoming').map(renderPatch)}</div>
+                  {[...announcedByPatch].map(([patch, agents]) => patch
+                    ? <TimelinePatch key={patch} name={patch} note="Expected"><UndatedBanners agents={agents} layout="timeline" {...undatedControls} /></TimelinePatch>
+                    : <UndatedBanners key="undated" agents={agents} layout="timeline" {...undatedControls} />)}
                 </section>
                 {schedule.speculative.length > 0 && <section aria-label="Speculative characters">
                   <h2 className="timeline-section-title">Speculative characters</h2>
-                  <UndatedReserves agents={schedule.speculative} {...reserveControls} />
+                  <UndatedBanners agents={schedule.speculative} {...undatedControls} />
                 </section>}
               </>
             )}

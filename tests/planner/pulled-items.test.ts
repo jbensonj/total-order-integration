@@ -31,8 +31,8 @@ test('current copies use the stronger source for each item, regardless of rerun 
     {id:1251, mindscape:0, w_engine_id:14119, refinement:1},
   ];
   const evidence = ownershipEvidence([agent, agent, engine], [...showcase, showcase[0]]);
-  assert.deepEqual(evidence['1191'], {pulled:1, showcased:3, copies:3, refinement:0});
-  assert.deepEqual(evidence['14119'], {pulled:1, showcased:3, copies:3, refinement:2});
+  assert.deepEqual(evidence['1191'], {pulled:1, stable:0, showcased:3, copies:3, refinement:0});
+  assert.deepEqual(evidence['14119'], {pulled:1, stable:0, showcased:3, copies:3, refinement:2});
   assert.equal(evidence['1251'].copies, 1);
   assert.equal(featuredItemId(first, 'character'), '1191');
   assert.equal(featuredItemId(first, 'engine'), '14119');
@@ -50,8 +50,8 @@ test('caps agent progression at M6 and reports physical engines separately from 
     {id:1191, mindscape:'M6', w_engine_id:14119, refinement:'R5'},
     {id:1251, mindscape:'M9', w_engine_id:14119, refinement:'R0'},
   ]);
-  assert.deepEqual(evidence['1191'], {pulled:9, showcased:7, copies:7, refinement:0});
-  assert.deepEqual(evidence['14119'], {pulled:0, showcased:6, copies:6, refinement:5});
+  assert.deepEqual(evidence['1191'], {pulled:9, stable:0, showcased:7, copies:7, refinement:0});
+  assert.deepEqual(evidence['14119'], {pulled:0, stable:0, showcased:6, copies:6, refinement:5});
   assert.equal(evidence['1251'].copies, 1);
   assert.deepEqual(ownershipEvidence([], null), {});
 });

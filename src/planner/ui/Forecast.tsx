@@ -85,7 +85,7 @@ export function Forecast({ schedule, copies, budget, hasSavings, showHistory, ex
           <div><dt>Projected end balance</dt><dd><output data-testid="forecast-total">{format(data.balance)}</output> pulls</dd></div>
           {data.minimum < 0 && <div><dt>Largest planned shortfall</dt><dd>{format(Math.ceil(-data.minimum))} pulls</dd></div>}
         </dl>
-        <p>Income accrues from today. Planned copies count today for active banners and on opening day for future banners.</p>
+        <p>Income accrues from today. The chart budgets each additional copy today for active or undated banners, and on opening day for dated future banners.</p>
         <p>Earlier wallet balances are unknown. The chart leaves them blank. Zero is the lower bound before your first balance entry.</p>
       </div>
     </div>

@@ -2,6 +2,7 @@ import { agentNames, engineNames } from '../../roster/catalog.mjs';
 import type { ScheduleEntry } from '../shared/history';
 import type { SignalPull } from './pull-archive';
 import type { Banner } from '../shared/banner';
+import { day, possiblePullTimes, wallClock } from './pull-time.ts';
 
 const nameKey = (name: string) => name.toLowerCase().normalize('NFKD')
   .replace(/\p{M}/gu, '').replace(/[^a-z0-9]/g, '');
@@ -20,9 +21,11 @@ const idsByAgentName = new Map([...Object.entries(agentNames), ...Object.entries
   .map(([id, name]) => [nameKey(name), id]));
 const idsByEngineName = new Map(Object.entries(engineNames).map(([id, name]) => [nameKey(name), id]));
 
+export const agentIdByName = (name: string) => idsByAgentName.get(nameKey(name));
+
 export function featuredItemId(entry: ScheduleEntry, kind: Banner['kind']): string | undefined {
   if (kind === 'character') {
-    return entry.characterId.match(/^(?:character:)?(\d+)$/)?.[1] ?? idsByAgentName.get(nameKey(entry.characterName));
+    return entry.characterId.match(/^(?:character:)?(\d+)$/)?.[1] ?? agentIdByName(entry.characterName);
   }
   return entry.engineId?.match(/^(?:engine:)?(\d+)$/)?.[1] ?? idsByEngineName.get(nameKey(entry.engineName ?? ''));
 }
@@ -36,6 +39,7 @@ export interface ShowcaseGear {
 
 export interface ItemOwnership {
   pulled: number;
+  stable: number;
   showcased: number;
   copies: number;
   refinement: number;
@@ -54,12 +58,14 @@ function observedTier(value: ShowcaseGear['mindscape'], prefix: 'M' | 'R', min: 
 export function ownershipEvidence(records: readonly SignalPull[], showcase: readonly ShowcaseGear[] | null = null) {
   const result: Record<string, ItemOwnership> = {};
   const agentIds = new Set(Object.keys(agentNames));
-  const evidence = (id: string) => result[id] ??= { pulled: 0, showcased: 0, copies: 0, refinement: 0 };
+  const evidence = (id: string) => result[id] ??= { pulled: 0, stable: 0, showcased: 0, copies: 0, refinement: 0 };
   const seenPulls = new Set<string>();
   for (const row of records) {
     if (seenPulls.has(row.id) || !/^[1-9]\d*$/.test(row.item_id)) continue;
     seenPulls.add(row.id);
-    evidence(row.item_id).pulled++;
+    const item = evidence(row.item_id);
+    item.pulled++;
+    if (row.gacha_type === '1') item.stable++;
   }
 
   // A physical engine can be equipped on only one agent at a time. Count each
@@ -93,10 +99,6 @@ interface Appearance {
   latestEnd: number;
 }
 
-const hour = 3_600_000;
-const day = 24 * hour;
-const wallClock = (date: string, time = '00:00:00') => Date.parse(date + 'T' + time + 'Z');
-
 function indexAppearances(entries: readonly ScheduleEntry[]) {
   const index = new Map<string, Appearance[]>();
   for (const entry of entries) {
@@ -121,20 +123,6 @@ function indexAppearances(entries: readonly ScheduleEntry[]) {
   return index;
 }
 
-function possibleTimes(row: SignalPull) {
-  const wall = row.time ? Date.parse(row.time.replace(' ', 'T') + 'Z') : NaN;
-  const utc = row.timestampMs ?? NaN;
-  if (!Number.isFinite(wall) && !Number.isFinite(utc)) return null;
-  // Global server offsets range from UTC-5 through UTC+8. An unzoned
-  // server clock therefore gives a range of UTC instants and vice versa.
-  return {
-    firstLocal: Number.isFinite(wall) ? wall : utc - 5 * hour,
-    lastLocal: Number.isFinite(wall) ? wall : utc + 8 * hour,
-    firstUtc: Number.isFinite(utc) ? utc : wall - 8 * hour,
-    lastUtc: Number.isFinite(utc) ? utc : wall + 5 * hour,
-  };
-}
-
 export function countPulledAppearances(records: readonly SignalPull[], entries: readonly ScheduleEntry[]): Record<string, number> {
   const appearances = indexAppearances(entries);
   const byAppearance: Record<string, number> = {};
@@ -144,7 +132,7 @@ export function countPulledAppearances(records: readonly SignalPull[], entries: 
     seen.add(row.id);
     const candidates = appearances.get(row.gacha_type + '/' + row.item_id);
     if (!candidates) continue;
-    const time = possibleTimes(row);
+    const time = possiblePullTimes(row);
     if (!time) continue;
     // For a phase explicitly launching after an update, an actual pull after
     // shutdown means maintenance has ended, even if the servers reopened early.

@@ -1,13 +1,14 @@
 import type { Banner } from '../shared/banner';
 import type { RecordedOutcome } from '../shared/account';
-import type { ScheduleEntry } from '../shared/history';
+import type { ScheduleEntry, UndatedAgent } from '../shared/history';
 import type { SignalPull } from './pull-archive';
-import { countPulledAppearances, featuredItemId, ownershipEvidence, type ShowcaseGear } from './pulled-items.ts';
+import { agentIdByName, countPulledAppearances, featuredItemId, ownershipEvidence, type ShowcaseGear } from './pulled-items.ts';
 
 export interface BannerEvidence {
   owned: number;
   onBanner: number;
   fromHistory: number;
+  fromStable: number;
   fromShowcase: number;
   refinement: number;
   recorded: number;
@@ -29,9 +30,13 @@ function appearances(entries: readonly ScheduleEntry[]) {
 
 export function buildBannerEvidence(
   entries: readonly ScheduleEntry[], records: readonly SignalPull[], showcase: readonly ShowcaseGear[] | null,
-  outcomes: readonly RecordedOutcome[] = [],
+  outcomes: readonly RecordedOutcome[] = [], undated: readonly UndatedAgent[] = [],
 ): Record<string, BannerEvidence> {
   const items = appearances(entries);
+  for (const agent of undated) {
+    items.push({id:agent.id, kind:'character', name:agent.characterName,
+      itemKey:agentIdByName(agent.characterName) ?? nameKey('character', agent.characterName)});
+  }
   const byAppearance = new Map(items.map(item => [item.id, item]));
   const byName = new Map(items.map(item => [nameKey(item.kind, item.name), item.itemKey]));
   const acquired = ownershipEvidence(records, showcase);
@@ -61,7 +66,7 @@ export function buildBannerEvidence(
     paidAcrossRuns.set(item.itemKey, (paidAcrossRuns.get(item.itemKey) ?? 0) + onBanner);
     const observed = acquired[item.itemKey];
     const recorded = recordedByItem.get(item.itemKey);
-    result[item.id] = { owned:0, onBanner, fromHistory:observed?.pulled ?? 0, fromShowcase:observed?.showcased ?? 0,
+    result[item.id] = { owned:0, onBanner, fromHistory:observed?.pulled ?? 0, fromStable:observed?.stable ?? 0, fromShowcase:observed?.showcased ?? 0,
       refinement:observed?.refinement ?? 0, recorded:recorded ? recorded.paid + recorded.free : 0 };
   }
   for (const item of items) {
@@ -69,7 +74,9 @@ export function buildBannerEvidence(
     const recorded = recordedByItem.get(item.itemKey);
     // Imported and manually recorded pulls can describe the same acquisition.
     // Free copies are distinct from all pulls and may already appear in the showcase.
-    const paid = Math.max(evidence.fromHistory, recorded?.paid ?? 0, paidAcrossRuns.get(item.itemKey) ?? 0);
+    // Stable pulls are separate acquisitions even when a manual featured result has no matching import.
+    const featured = Math.max(recorded?.paid ?? 0, paidAcrossRuns.get(item.itemKey) ?? 0);
+    const paid = Math.max(evidence.fromHistory, evidence.fromStable + featured);
     const owned = Math.max(evidence.fromShowcase, paid + (recorded?.free ?? 0));
     evidence.owned = item.kind === 'character' ? Math.min(7, owned) : owned;
   }

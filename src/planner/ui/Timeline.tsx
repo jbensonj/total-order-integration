@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import type { HistoryEntry } from '../shared/history';
+import type { HistoryPhase } from './history-layout';
 
 export function TimelinePatch({
   name, current = false, note, children,
@@ -19,18 +21,15 @@ export function TimelinePatch({
   );
 }
 
-export function TimelinePhase({
-  patch, number, phaseLabel, channel, state = 'upcoming', dates, children,
+export function TimelinePhase<T extends HistoryEntry>({
+  patch, phase, state, renderPair,
 }: {
   patch: string;
-  number: number | null;
-  phaseLabel?: string;
-  channel?: string;
-  state?: 'past' | 'current' | 'upcoming';
-  dates?: { start: string | null; end: string | null };
-  children: ReactNode;
+  phase: HistoryPhase<T>;
+  state: 'past' | 'current' | 'upcoming';
+  renderPair: (entry: T) => ReactNode;
 }) {
-  const label = phaseLabel ?? (number === null ? 'Phase unknown' : `Phase ${number}`);
+  const label = phase.label ?? (phase.number === null ? 'Phase unknown' : `Phase ${phase.number}`);
 
   return (
     <section className="phase has-dates" aria-label={`Patch ${patch} ${label}`}>
@@ -38,16 +37,15 @@ export function TimelinePhase({
         <span>{label}</span><i aria-hidden="true" />
       </div>
       <p className="phase-dates">
-        {channel === 'rescreening' && <span>Rescreening · </span>}
-        {dates?.start || dates?.end ? (
-          <>
-            {dates.start ? <time dateTime={dates.start}>{dates.start}</time> : 'Start not set'}
-            {' – '}
-            {dates.end ? <time dateTime={dates.end}>{dates.end}</time> : 'End not set'}
-          </>
-        ) : 'Dates not set'}
+        {phase.channel === 'rescreening' && <span>Rescreening · </span>}
+        {phase.start ? <>{phase.end === null && 'Starts '}<time dateTime={phase.start}>{phase.start}</time></> : 'Start not set'}
+        {phase.end !== null && <> – <time dateTime={phase.end}>{phase.end}</time></>}
       </p>
-      <div className="phase-pairs">{children}</div>
+      <div className="phase-pairs">{phase.entries.map(entry => phase.end === null
+        ? <div key={entry.id} className="phase-offer">{renderPair(entry)}
+            <p className="offer-end">Ends <time dateTime={entry.endDate}>{entry.endDate}</time></p>
+          </div>
+        : renderPair(entry))}</div>
     </section>
   );
 }

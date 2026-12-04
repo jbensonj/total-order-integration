@@ -4,6 +4,7 @@ import type { ScheduleData, ScheduleEntry, TransitionPreview } from '../shared/h
 type CatalogEntry = Omit<ScheduleEntry, 'status'>;
 const entries = catalog.entries as CatalogEntry[];
 const releases = [...catalog.releases].sort((a, b) => a.opensAt.localeCompare(b.opensAt));
+const patchEnds = new Map(releases.map(release => [release.patch, release.endsAt]));
 
 export function outcomeTarget(id: string) {
   const entry = entries.find(row => row.id === id || row.engineAppearanceId === id);
@@ -34,7 +35,7 @@ export function readSchedule(preview?: TransitionPreview, clock = new Date()): S
         if (entry.patch === window.patch && instant < Date.parse(window.opensAt)) status = 'upcoming';
       }
     }
-    return { ...entry, status };
+    return { ...entry, patchEndUtc: patchEnds.get(entry.patch), status };
   });
   return { now, asOf, preview, entries: schedule, announced: catalog.announced, speculative: catalog.speculative,
     coverage: catalog.coverage, characters: catalog.characters,

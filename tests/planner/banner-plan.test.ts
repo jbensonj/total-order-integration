@@ -29,11 +29,11 @@ test('reconciles paid records within the same run, adds distinct reruns and free
   const gift = recorded('c', current, 1, 'free');
   const result = buildBannerEvidence(entries, imported, [{id:1191, mindscape:'M3', w_engine_id:14119, refinement:'R2'}],
     [oldManual, newManual, gift, gift]);
-  assert.deepEqual(result.current, {owned:5, onBanner:2, fromHistory:3, fromShowcase:4, refinement:0, recorded:4});
+  assert.deepEqual(result.current, {owned:5, onBanner:2, fromHistory:3, fromStable:0, fromShowcase:4, refinement:0, recorded:4});
   assert.equal(result.old.onBanner, 2);
   assert.equal(result.future.owned, 5);
   assert.equal(result.future.onBanner, 0);
-  assert.deepEqual(result['future-engine'], {owned:2, onBanner:0, fromHistory:0, fromShowcase:2, refinement:2, recorded:0});
+  assert.deepEqual(result['future-engine'], {owned:2, onBanner:0, fromHistory:0, fromStable:0, fromShowcase:2, refinement:2, recorded:0});
 });
 
 test('unattributed pulls and renamed appearances establish ownership conservatively; free grants do not mark a banner as pulled', () => {
@@ -41,10 +41,35 @@ test('unattributed pulls and renamed appearances establish ownership conservativ
   const renamed = {...recorded('a', old, 1, 'pulls'), appearanceId:'retired-appearance-id'};
   const gift = recorded('b', old, 1, 'free');
   const result = buildBannerEvidence(entries, [uncertain], null, [renamed, gift]);
-  assert.deepEqual(result.old, {owned:2, onBanner:0, fromHistory:1, fromShowcase:0, refinement:0, recorded:2});
+  assert.deepEqual(result.old, {owned:2, onBanner:0, fromHistory:1, fromStable:0, fromShowcase:0, refinement:0, recorded:2});
   const high = buildBannerEvidence(entries, [], [{id:1191, mindscape:'M6'}], [recorded('z', current, 7, 'free')]);
   assert.equal(high.current.owned, 7);
   assert.equal(high.current.onBanner, 0);
+});
+
+test('a later Stable Channel copy adds to a recorded featured copy exactly once', () => {
+  const stable = {...pull('1','2026-02-14'), gacha_type:'1'};
+  const featured = recorded('a', old, 1, 'pulls');
+  for (const records of [[stable, stable], [stable, pull('2', '2026-01-12')]]) {
+    const evidence = buildBannerEvidence(entries, records, [{id:1191,mindscape:'M1'}], [featured]);
+    assert.equal(evidence.old.onBanner, 1);
+    assert.equal(evidence.current.onBanner, 0);
+    assert.equal(evidence.current.owned, 2);
+    assert.equal(evidence.current.fromStable, 1);
+    assert.deepEqual(additionalTargets(entries, evidence, {current:3}), {current:1});
+  }
+});
+
+test('an undated agent target uses known ownership without claiming a historical acquisition', () => {
+  const undated = [
+    {id:'returning', characterName:'Ellen Joe', sources:[]},
+    {id:'new-agent', characterName:'Example Future Agent', sources:[]},
+  ];
+  const evidence = buildBannerEvidence(entries, [pull('1','2026-01-12')], [{id:1191,mindscape:'M1'}], [], undated);
+  assert.equal(evidence.returning.owned, 2);
+  assert.equal(evidence.returning.onBanner, 0);
+  assert.equal(evidence.old.onBanner, 1);
+  assert.equal(evidence['new-agent'].owned, 0);
 });
 
 test('future targets are chronological lifetime totals with only incremental costs across reruns', () => {

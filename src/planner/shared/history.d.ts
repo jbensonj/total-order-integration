@@ -14,6 +14,7 @@ export interface HistoryEntry {
 
 export interface ScheduleEntry extends HistoryEntry {
   afterMaintenanceUtc?: string;
+  patchEndUtc?: string;
   startServerTime?: string;
   endServerTime?: string;
   certainty: 'confirmed' | 'speculative';
@@ -58,6 +59,7 @@ export interface ReleaseWindow {
   previousPatch: string;
   maintenanceAt: string;
   opensAt: string;
+  endsAt?: string;
   sourceUrl: string;
 }
 
