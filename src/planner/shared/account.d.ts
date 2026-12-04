@@ -1,3 +1,10 @@
+export interface Wallet {
+  polychrome: number;
+  encrypted_tapes: number;
+  monochrome: number;
+  residual_signals: number;
+}
+
 export interface AccountImport {
   snapshotId?: string;
   outcomes?: RecordedOutcome[];
@@ -6,6 +13,7 @@ export interface AccountImport {
   warnings: string[];
   currentBalancesConfirmed: boolean;
   importedAt?: string;
+  walletSavedAt?: string;
 }
 
 export interface OutcomeInput {

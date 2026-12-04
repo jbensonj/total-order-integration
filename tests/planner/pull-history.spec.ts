@@ -14,11 +14,28 @@ function backupProfile(id: number, bindUid: string | null, pullId: string, item:
 
 function uploadBackup(dialog: Locator, profiles: ReturnType<typeof backupProfile>[]) {
   const entries = Object.fromEntries(profiles.map(profile => [profile.id, profile]));
-  return dialog.getByLabel('rng.moe backup', { exact: true }).setInputFiles({
+  return dialog.getByLabel('Import rng.moe backup (.json)', { exact: true }).setInputFiles({
     name: 'tracker.json', mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ version: 1, game: 'zzz', data: { profiles: entries } })),
   });
 }
+
+test('choosing a single backup persists on selection and a bad file leaves the saved pulls accessible', async ({ page }) => {
+  await page.goto('/');
+  let dialog = await openAccount(page);
+  await uploadBackup(dialog, [backupProfile(1, null, firstPull, 1011)]);
+  await expect(dialog.getByRole('status')).toContainText('1 new pull added');
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await page.reload();
+  await expect(page.locator('.app-header')).toContainText('1 past pull');
+  dialog = await openAccount(page);
+  await expect(dialog.getByText('Saved pull history (1)', { exact: true })).toBeVisible();
+  await dialog.getByLabel('Import rng.moe backup (.json)', { exact: true }).setInputFiles({
+    name:'broken.json', mimeType:'application/json', buffer:Buffer.from('not a JSON backup'),
+  });
+  await expect(dialog.getByRole('alert')).toContainText('not valid JSON');
+  await expect(await savedRows(dialog)).toHaveCount(1);
+});
 
 function signalRow(id: string, item: string, name: string, uid: string) {
   return { id, uid, item_id: item, name, rank_type: '3', gacha_type: '2', gacha_id: '200101',
@@ -54,19 +71,28 @@ test('unbound backup and live history merge the same pull once and leave the for
     return route.fulfill({ json: { uid: player, records: [newPull, duplicate] } });
   });
   await page.goto('/');
-  await page.getByLabel('Pulls saved now', { exact: true }).fill('73');
+  const wallet = await openAccount(page);
+  await wallet.getByLabel('Polychrome', { exact: true }).fill('1600');
+  await wallet.getByLabel('Encrypted Master Tapes', { exact: true }).fill('5');
+  await wallet.getByLabel('Monochrome', { exact: true }).fill('0');
+  await wallet.getByLabel('Residual Signals', { exact: true }).fill('0');
+  await wallet.getByRole('button', { name: 'Save balance', exact: true }).click();
   const total = page.getByTestId('forecast-total');
-  await expect(total).toHaveText('73');
+  await expect(total).toHaveText('15');
   const dialog = await openAccount(page);
   const unbound = backupProfile(1, null, firstPull, 1011);
   await uploadBackup(dialog, [unbound]);
+  await expect(dialog.getByRole('status')).toContainText('1 new pull added');
+  await expect(dialog.getByLabel('Import rng.moe backup (.json)', { exact: true })).toHaveValue(/tracker\.json$/);
+  await expect(dialog.getByRole('button', { name: 'Save pull history' })).toHaveCount(0);
   await expect(dialog.getByRole('combobox', { name: 'Backup profile', exact: true })).toHaveCount(0);
-  await expect(dialog).toContainText(/unbound|no (?:bound |game )?UID|UID (?:unavailable|not supplied|not provided)/i);
-  await dialog.getByRole('button', { name: 'Save pull history' }).click();
+  const list = dialog.locator('details').filter({has:page.locator('summary', {hasText:'Saved pull history'})});
+  await expect(list).not.toHaveAttribute('open', '');
   await expect(await savedRows(dialog)).toHaveCount(1);
+  await expect(dialog).toContainText('No UID in backup');
   await uploadBackup(dialog, [unbound]);
-  await dialog.getByRole('button', { name: 'Save pull history' }).click();
-  await expect(dialog.getByRole('status')).toContainText('0 new pulls');
+  await expect(dialog.getByRole('status')).toContainText('Already up to date');
+  await expect(list).not.toHaveAttribute('open', '');
   await expect(await savedRows(dialog)).toHaveCount(1);
   await retrieve(dialog);
   await dialog.getByRole('button', { name: 'Save pull history' }).click();
@@ -77,8 +103,11 @@ test('unbound backup and live history merge the same pull once and leave the for
   await expect(rows.filter({ hasText: 'Nicole' })).toHaveCount(1);
   await expect(dialog.getByLabel('Signal history link', { exact: true })).toHaveValue('');
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
-  await expect(total).toHaveText('73');
+  await expect(total).toHaveText('15');
+  await expect(page.locator('.app-header')).toContainText('2 past pulls');
   await page.reload();
+  await expect(total).toHaveText('15');
+  await expect(page.locator('.app-header')).toContainText('2 past pulls');
   const restored = await savedRows(await openAccount(page));
   await expect(restored).toHaveCount(2);
   await expect(restored.filter({ hasText: 'Nicole' })).toHaveCount(1);
@@ -115,7 +144,7 @@ test('signed-in imports respect UID and backup profile selection and keep histor
     await page.reload();
     const other = await openAccount(page);
     await uploadBackup(other, [profiles[1]]);
-    await other.getByRole('button', { name: 'Save pull history' }).click();
+    await expect(other.getByRole('status')).toContainText('1 new pull added');
     await expect(await savedRows(other)).toHaveCount(1);
     await expect(other.getByRole('combobox', { name: 'Saved profile', exact: true })).toHaveCount(0);
     await expect(other).not.toContainText(player);

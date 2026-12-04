@@ -17,7 +17,7 @@ export function Forecast({ schedule, copies, budget, onBudget, showHistory }: {
   const x = (day: number) => left + (day - data.start) / (data.end - data.start) * (right - left);
   const y = (balance: number) => bottom - (balance - low) / (high - low) * (bottom - top);
   const fields: [keyof BudgetAssumptions, string][] = [
-    ['saved', 'Pulls saved now'], ['income', 'Income per patch (42 days)'],
+    ['saved', 'Pulls available now'], ['income', 'Income per patch (42 days)'],
     ['characterCost', 'Pulls per character copy'], ['engineCost', 'Pulls per engine copy'],
   ];
   const format = (value: number) => Math.round(value).toLocaleString();

@@ -2,13 +2,15 @@ import type { PlannerApi } from '../shared/history';
 import { useEffect, useRef, useState } from 'react';
 import type { AccountImport } from '../shared/account';
 import { PullHistoryImport } from './PullHistoryImport';
+import { WalletForm } from './WalletForm';
 
-export function AccountDialog({ planner, scope, account, onSaved, onClose }: {
+export function AccountDialog({ planner, scope, account, onSaved, onClose, onHistoryChange }: {
   planner: PlannerApi;
   scope: string;
   account: AccountImport | null;
   onSaved: (account: AccountImport) => void;
   onClose: () => void;
+  onHistoryChange: (summary: { profiles: number; pulls: number }) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [review, setReview] = useState<AccountImport | null>(account);
@@ -18,11 +20,15 @@ export function AccountDialog({ planner, scope, account, onSaved, onClose }: {
   const [busy, setBusy] = useState(false);
   useEffect(() => { dialog.current!.showModal(); }, []);
   return <dialog ref={dialog} className="account-dialog" onCancel={onClose} aria-labelledby="account-title">
-    <h2 id="account-title">Account import</h2>
+    <h2 id="account-title">Planner account</h2>
     <p>{scope === 'guest' ? 'Guest planner data is visible to anyone using this browser profile.' : 'This browser stores this UID’s planner data locally.'}</p>
-    <PullHistoryImport scope={scope} />
-    <h3>Planner balances</h3>
-    <p>Import a balance checkpoint to set the starting point for your forecast.</p>
+    <PullHistoryImport scope={scope} onHistoryChange={onHistoryChange} />
+    <WalletForm account={account} planner={planner} onSaved={value => { onSaved(value); onClose(); }} />
+    {!!account?.outcomes?.length && <details><summary>Recorded results ({account.outcomes.length})</summary>
+      <ul>{account.outcomes.map(row => <li key={row.id}>{row.occurredAt} · {row.name}: {row.copies} copies · {row.method === 'free' ? 'Received free' : `${row.pulls} pulls spent`}
+        {' · '}{row.balanceAction === 'deduct' ? 'Deducted from checkpoint' : 'Already included in checkpoint'}</li>)}</ul>
+    </details>}
+    <details className="legacy-balance"><summary>Import an older balance file</summary>
     <label>Account text file <input type="file" accept=".txt,text/plain" disabled={busy} onChange={async event => {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -46,10 +52,6 @@ export function AccountDialog({ planner, scope, account, onSaved, onClose }: {
       <p>Available pull equivalent: {Math.floor(Number(review.fields.polychrome) / Number(review.fields.currency_per_pull)) + Number(review.fields.encrypted_tapes)}.
         Monochrome remains separate and is not converted automatically.</p>
       <h3>Reported history</h3>
-      {!!review.outcomes?.length && <details><summary>Recorded results ({review.outcomes.length})</summary>
-        <ul>{review.outcomes.map(row => <li key={row.id}>{row.occurredAt} · {row.name}: {row.copies} copies · {row.method === 'free' ? 'Received free' : `${row.pulls} pulls spent`}
-          {' · '}{row.balanceAction === 'deduct' ? 'Deducted from checkpoint' : 'Already included in checkpoint'}</li>)}</ul>
-      </details>}
       {review.history.length ? <ul>{review.history.map((row, index) => <li key={index}>
         {row.name}: {row.amount.toLocaleString()} {row.unit} · {row.kind} · {row.kind === 'pulls' ? 'Date and obtained copies unknown' : 'Date and outfit identity unknown'}
       </li>)}</ul> : <p>No history supplied.</p>}
@@ -65,14 +67,15 @@ export function AccountDialog({ planner, scope, account, onSaved, onClose }: {
       </label>}
       {text === null && <p>{review.currentBalancesConfirmed ? 'This snapshot supplies the starting balance.' : 'Saved for reference; not applied to the forecast.'}</p>}
     </>}
-    <div className="account-actions">
-      <button disabled={busy} onClick={onClose}>Close</button>
       {text !== null && <button disabled={busy || !review} onClick={async () => {
         setBusy(true); setError('');
         try { onSaved(await planner.saveAccount(text, confirmed)); onClose(); }
         catch (cause) { setError(String(cause)); }
         finally { setBusy(false); }
       }}>Save account</button>}
+    </details>
+    <div className="account-actions">
+      <button disabled={busy} onClick={onClose}>Close</button>
     </div>
   </dialog>;
 }

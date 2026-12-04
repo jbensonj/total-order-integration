@@ -22,7 +22,8 @@ export function currentAccount(ledger: Ledger): AccountImport | null {
     if (debits.some(row => row.kind === kind && row.method === 'pulls')) {
       delete account.fields[kind + '_pity'];
       delete account.fields[kind + '_guaranteed'];
-      account.warnings.push(kind + ' pity and guarantee need updating after recorded pulls; they have not been inferred.');
+      const warning = kind + ' pity and guarantee need updating after recorded pulls; they have not been inferred.';
+      if (!account.warnings.includes(warning)) account.warnings.push(warning);
     }
   }
   return account;

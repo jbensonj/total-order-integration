@@ -8,6 +8,8 @@
 .planner-screen h1 { font-size: 30px; letter-spacing: -.7px; margin: 0; font-weight: 650; white-space: nowrap; }
 .planner-screen .example-label { color: var(--muted); font-size: 14px; }
 .planner-screen .saved-pulls { color: var(--accent); font-size: 17px; font-weight: 600; white-space: nowrap; }
+.planner-screen .planner-account-totals { display: grid; gap: 2px; }
+.planner-screen .past-pull-count { font-size: 13px; color: var(--muted); }
 .planner-screen .workspace { display: grid; grid-template-columns: 59% 41%; flex: 1; min-height: 0; }
 .planner-screen .release-status { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 8px 26px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 12px; }
 .planner-screen .release-status > span { flex: 1; }
@@ -21,6 +23,15 @@
 .planner-screen .account-dialog dd { margin-left: 0; }
 .planner-screen .account-dialog dl > div { display: flex; justify-content: space-between; gap: 16px; }
 .planner-screen .account-dialog dt { overflow-wrap: anywhere; }
+.planner-screen .wallet-form { padding-bottom: 14px; }
+.planner-screen .wallet-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 14px; }
+.planner-screen .wallet-fields label { display: grid; gap: 3px; }
+.planner-screen .wallet-fields input { min-width: 0; width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; }
+.planner-screen .wallet-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px; }
+.planner-screen .wallet-total strong { font-size: 15px; color: var(--accent); }
+.planner-screen .wallet-total small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.planner-screen .legacy-balance { color: var(--muted); }
+.planner-screen .legacy-balance > summary { margin-bottom: 6px; cursor: pointer; }
 .planner-screen .pull-import { border-block: 1px solid var(--border); padding-bottom: 14px; }
 .planner-screen .pull-import a { color: var(--accent); }
 .planner-screen .pull-import input[type=file], .planner-screen .pull-import select { max-width: 100%; }

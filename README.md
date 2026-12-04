@@ -16,14 +16,16 @@ Open [the local app](http://127.0.0.1:8718). For front-end development, start th
 
 ## Pull Planner
 
-Select an agent or W-Engine banner, change its copy count and inspect the forecast. Expand previous banners or preview an upcoming release transition. Open **Import account** (or **Account** if a balance checkpoint is saved) to add signal history in either of two ways.
+Select an agent or W-Engine banner, change its copy count and inspect the forecast. Expand previous banners or preview an upcoming release transition. Open **Import account** (or **Account** after saving history or balances) to add signal history in either of two ways.
 
-- Choose an **rng.moe backup** JSON file. The browser reads individual game-recorded pulls, including older pulls in the backup. Choose a profile if the backup contains several. Tracker profiles without a game UID can be saved locally. Matching game pull IDs, items and channels connect overlapping imports. A disjoint backup without a UID stays separate.
+- Choose an **rng.moe backup** JSON file. A single profile saves when selected. For a file containing multiple profiles, choose the one to save. The browser reads individual game-recorded pulls, including older pulls in the backup. Tracker profiles without a game UID can be saved locally. Matching game pull IDs, items and channels connect overlapping imports. A disjoint backup without a UID stays separate.
 - Paste the temporary global ZZZ **Signal history link** and choose **Retrieve pulls**. Follow rng.moe's platform instructions to obtain it from the game's Signal Search history. The app's server contacts HoYoverse, returns the available records and discards the link. The provider limits how far back the live history goes. Use a backup for older pulls. [rng.moe import guide](https://zzz.rng.moe/en/tracker/import).
 
-Review the count, choose **Save pull history**, then expand **Saved pull history** to browse individual results. A repeated import adds each game pull only once per profile. Pull history, balance checkpoints and manually recorded outcomes stay in this browser’s IndexedDB. Signed-in UIDs and guests have separate local workspaces. Use separate browser profiles on a shared device for operating-system-level privacy.
+For a history link, review the retrieved count and choose **Save pull history**. Expand **Saved pull history** to browse results from either source. Reimporting the same pulls reports that the history is up to date. Pull history, balances and manually recorded outcomes stay in this browser’s IndexedDB. Signed-in UIDs and guests have separate local workspaces. Use separate browser profiles on a shared device for operating-system-level privacy.
 
-Pull history contains previous draws. The forecast still takes its starting balance from the planner's account text file or the manual balance controls. The bundled banner schedule carries forward the original planner snapshot and labels provisional entries. [Banner archive](https://zzz.163.moe/banners) · [Official banner notice](https://zenless.hoyoverse.com/m/en-us/news/165979).
+Under **Current savings**, enter Polychrome, Encrypted Master Tapes, Monochrome and Residual Signals, then choose **Save balance**. The forecast starts with the Encrypted Master Tapes plus one pull per 160 Polychrome. The form also shows the total possible if the player exchanged Monochrome at 1:1 for Polychrome and 20 Residual Signals per Encrypted Master Tape. Those optional exchanges affect only that preview. Existing users can still open **Import an older balance file**. The header shows current savings and past pull history separately.
+
+The bundled banner schedule carries forward the original planner snapshot and labels provisional entries. [Banner archive](https://zzz.163.moe/banners) · [Official banner notice](https://zenless.hoyoverse.com/m/en-us/news/165979).
 
 ## Drive Disc Optimizer
 

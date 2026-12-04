@@ -5,7 +5,18 @@ const account = ['monochrome: 0', 'polychrome: 3200', 'encrypted_tapes: 10', 'cu
   'character_pity: 17', 'Pull totals:', 'Example - 4 pulls'].join('\n');
 
 async function chooseAccount(page: Page, content: string) {
-  await page.getByLabel('Account text file').setInputFiles({ name: 'example.txt', mimeType: 'text/plain', buffer: Buffer.from(content) });
+  const input = page.getByLabel('Account text file', { exact: true });
+  if (!await input.isVisible()) await page.getByText('Import an older balance file', { exact: true }).click();
+  await input.setInputFiles({ name: 'example.txt', mimeType: 'text/plain', buffer: Buffer.from(content) });
+}
+
+async function enterSavings(page: Page, polychrome: number, tapes: number, monochrome: number, residual: number) {
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Polychrome', { exact: true }).fill(String(polychrome));
+  await dialog.getByLabel('Encrypted Master Tapes', { exact: true }).fill(String(tapes));
+  await dialog.getByLabel('Monochrome', { exact: true }).fill(String(monochrome));
+  await dialog.getByLabel('Residual Signals', { exact: true }).fill(String(residual));
+  await dialog.getByRole('button', { name: 'Save balance', exact: true }).click();
 }
 
 test.beforeEach(async ({ page }) => {
@@ -16,7 +27,7 @@ test.beforeEach(async ({ page }) => {
 
 test('banner selection, forecast, archive and maintenance preview work together', async ({ page }) => {
   const total = page.getByTestId('forecast-total');
-  await page.getByLabel('Pulls saved now', { exact: true }).fill('240');
+  await page.getByLabel('Pulls available now', { exact: true }).fill('240');
   await expect(total).toHaveText('240');
   const character = page.getByTestId('tile-' + target);
   await character.getByRole('button').first().click();
@@ -70,6 +81,44 @@ test('local import validates before saving, records pulls and survives reload an
 });
 
 
+test('direct savings retain exact currency balances and can return to a previous total after recorded spending', async ({ page }) => {
+  const total = page.getByTestId('forecast-total');
+  const dialog = page.getByRole('dialog');
+  await page.getByRole('button', { name: 'Import account' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Current savings' })).toBeVisible();
+  await expect(dialog.getByLabel('Account text file')).toBeHidden();
+  await enterSavings(page, 161, 4, 159, 39);
+  await expect(total).toHaveText('5');
+  await expect(page.locator('.planner-screen .app-header')).toContainText('5 pulls available');
+  await page.reload();
+  await expect(total).toHaveText('5');
+
+  await page.getByTestId('tile-' + target).getByRole('button').first().click();
+  await page.getByRole('button', { name: 'Record result' }).click();
+  await page.getByLabel('Copies obtained').fill('1');
+  await page.getByLabel('Polychrome spent').fill('160');
+  await page.getByLabel('Balance treatment').selectOption('deduct');
+  await page.getByRole('button', { name: 'Save result' }).click();
+  await expect(total).toHaveText('4');
+
+  await page.getByRole('button', { name: 'Account', exact: true }).click();
+  await expect(dialog.getByLabel('Polychrome', { exact: true })).toHaveValue('1');
+  await expect(dialog.getByLabel('Encrypted Master Tapes', { exact: true })).toHaveValue('4');
+  await expect(dialog.getByLabel('Monochrome', { exact: true })).toHaveValue('159');
+  await expect(dialog.getByLabel('Residual Signals', { exact: true })).toHaveValue('39');
+  await dialog.getByLabel('Polychrome', { exact: true }).fill('161');
+  await expect(dialog.getByText('5 limited pulls available', { exact: true })).toBeVisible();
+  await expect(dialog.getByText('7 with all exchanges', { exact: true })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Save balance' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(total).toHaveText('5');
+  await page.reload();
+  await expect(total).toHaveText('5');
+  await page.getByRole('button', { name: 'Account', exact: true }).click();
+  await expect(dialog.getByText('Recorded results (1)', { exact: true })).toBeVisible();
+});
+
+
 test('local accounts stay isolated across signed-in, guest and public workspaces', async ({ page }) => {
   // Synthetic identities are intercepted locally. This check never queries a real showcase.
   let uid: string | null = '900000001';
@@ -79,9 +128,7 @@ test('local accounts stay isolated across signed-in, guest and public workspaces
   await page.route('**/api/shared/*', route => route.fulfill({ json: { discs: [] } }));
   await page.reload();
   await page.getByRole('button', { name: 'Import account' }).click();
-  await chooseAccount(page, account);
-  await page.getByLabel(/These are my current balances/).check();
-  await page.getByRole('button', { name: 'Save account' }).click();
+  await enterSavings(page, 3200, 10, 800, 40);
   await expect(page.getByTestId('forecast-total')).toHaveText('30');
 
   for (uid of ['900000002', null]) {
@@ -117,7 +164,7 @@ test('planner retains desktop typography and panel proportions after tab and the
   expect(cells.forecast / cells.width).toBeCloseTo(0.41, 2);
   expect(cells.y).toBe(0);
 
-  await page.getByLabel('Pulls saved now', { exact: true }).fill('73');
+  await page.getByLabel('Pulls available now', { exact: true }).fill('73');
   await page.getByRole('tab', { name: 'Drive Disc Optimizer' }).click();
   await expect(heading).toBeHidden();
   await page.getByRole('tab', { name: 'Pull Planner' }).click();
@@ -127,4 +174,8 @@ test('planner retains desktop typography and panel proportions after tab and the
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(heading).toHaveCSS('font-size', '25px');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole('button', { name: 'Import account' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByLabel('Residual Signals', { exact: true })).toBeVisible();
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });

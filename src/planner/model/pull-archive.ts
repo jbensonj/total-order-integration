@@ -21,6 +21,10 @@ export interface PullArchive extends PullBatch {
   key: string;
 }
 
+export function summarizePullHistory(archives: PullArchive[]) {
+  return { profiles: archives.length, pulls: archives.reduce((total, archive) => total + archive.records.length, 0) };
+}
+
 export function assertHistoryScope(scope: string, uid: string | null) {
   if (scope !== 'guest' && !/^[1-9]\d{7,9}$/.test(scope)) throw Error('Open your own planner to import pull history.');
   if (uid && scope !== 'guest' && uid !== scope) throw Error('This history belongs to a different game UID.');

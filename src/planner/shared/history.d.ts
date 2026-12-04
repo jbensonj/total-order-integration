@@ -52,6 +52,7 @@ export interface ReleaseWindow {
 export interface PlannerApi {
   previewAccount(text: string): Promise<import('./account').AccountImport>;
   saveAccount(text: string, currentBalancesConfirmed: boolean): Promise<import('./account').AccountImport>;
+  saveWallet(wallet: import('./account').Wallet, expected: import('./account').AccountImport | null): Promise<import('./account').AccountImport>;
   getAccount(): Promise<import('./account').AccountImport | null>;
   recordOutcome(input: import('./account').OutcomeInput): Promise<import('./account').AccountImport>;
   getBannerHistory(): Promise<HistoryEntry[]>;

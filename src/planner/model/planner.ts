@@ -2,6 +2,7 @@ import type { PlannerApi } from '../shared/history';
 import { parseAccount } from './import';
 import { addOutcome, currentAccount, type Ledger } from './ledger';
 import { readSchedule, outcomeTarget } from './schedule';
+import { updateWallet } from './wallet';
 
 const storeName = 'planner';
 let connection: Promise<IDBDatabase> | undefined;
@@ -66,6 +67,10 @@ export function createPlanner(scope: string): PlannerApi {
       return result!;
     },
     getAccount: () => scope === 'shared' ? Promise.resolve(null) : accountTransaction(key),
+    async saveWallet(wallet, expected) {
+      assertWritable();
+      return (await accountTransaction(key, ledger => updateWallet(ledger, wallet, expected)))!;
+    },
     async recordOutcome(input) { assertWritable(); return (await accountTransaction(key, data => addOutcome(data, input, outcomeTarget)))!; },
     getSchedule: async preview => readSchedule(preview),
     getBannerHistory: async () => readSchedule().entries.filter(entry => entry.status === 'past'),

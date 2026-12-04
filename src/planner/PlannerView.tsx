@@ -1,5 +1,7 @@
 import './planner.css';
 import { createPlanner } from './model/planner';
+import { pullHistoryTransaction } from './model/pull-storage';
+import { summarizePullHistory } from './model/pull-archive';
 import { useEffect, useMemo, useState } from 'react';
 import type { Banner } from './shared/banner';
 import type { ScheduleData, ScheduleEntry, TransitionPreview } from './shared/history';
@@ -30,6 +32,7 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
   const [account, setAccount] = useState<AccountImport | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountReady, setAccountReady] = useState(false);
+  const [history, setHistory] = useState({ profiles: 0, pulls: 0 });
   const [outcomeOpen, setOutcomeOpen] = useState(false);
 
   function applyAccount(value: AccountImport) {
@@ -40,14 +43,29 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
     }));
   }
 
+  async function openAccount() {
+    setAccountReady(false);
+    try {
+      const latest = await planner.getAccount();
+      if (latest && (latest.snapshotId !== account?.snapshotId || latest.outcomes?.length !== account?.outcomes?.length)) {
+        applyAccount(latest);
+      }
+      setAccountOpen(true);
+    } catch { setError('Unable to open the saved planner account.'); }
+    finally { setAccountReady(true); }
+  }
+
   useEffect(() => {
     let cancelled = false;
+    if (accountScope !== 'shared') void pullHistoryTransaction(accountScope).then(({ archives }) => {
+      if (!cancelled) setHistory(summarizePullHistory(archives));
+    }).catch(() => { if (!cancelled) setError('Unable to read the saved pull history.'); });
     void planner.getAccount().then(value => {
       if (!cancelled && value) applyAccount(value);
     }).catch(() => { if (!cancelled) setError('Unable to read the saved account.'); })
       .finally(() => { if (!cancelled) setAccountReady(true); });
     return () => { cancelled = true; };
-  }, [planner]);
+  }, [planner, accountScope]);
 
   useEffect(() => {
     let cancelled = false;
@@ -124,9 +142,16 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
         <span className="example-label" title="Banner dates have calendar-day precision. Forecast costs and income use your assumptions; selections are not saved.">
           {schedule ? `Banners ${schedule.coverage.from}–${schedule.coverage.through}` : 'Loading schedule'}
         </span>
-        <span className="saved-pulls">{budget.saved.toLocaleString()} pulls saved</span>
-        {accountScope !== 'shared' && <button className="account-button" disabled={!accountReady || Boolean(preview)} onClick={() => setAccountOpen(true)}>
-          {account ? 'Account' : 'Import account'}
+        <div className="planner-account-totals">
+          <span className="saved-pulls">{account?.currentBalancesConfirmed || budget.saved > 0
+            ? `${budget.saved.toLocaleString()} ${budget.saved === 1 ? 'pull' : 'pulls'} available`
+            : 'Savings not entered'}</span>
+          {history.pulls > 0 && <span className="past-pull-count">{history.profiles > 1
+            ? `Pull history · ${history.profiles} profiles`
+            : `${history.pulls.toLocaleString()} past ${history.pulls === 1 ? 'pull' : 'pulls'}`}</span>}
+        </div>
+        {accountScope !== 'shared' && <button className="account-button" disabled={!accountReady || Boolean(preview)} onClick={openAccount}>
+          {account || history.profiles ? 'Account' : 'Import account'}
         </button>}
         {account && <button className="account-button" disabled={Boolean(preview)} onClick={() => setOutcomeOpen(true)}>Record result</button>}
       </header>
@@ -192,7 +217,8 @@ function ScopedPlanner({ accountScope }: { accountScope: string }) {
         </section>
         <Forecast schedule={schedule} copies={copies} budget={budget} onBudget={setBudget} showHistory={showHistory} />
       </div>
-      {accountOpen && <AccountDialog planner={planner} scope={accountScope} account={account} onSaved={applyAccount} onClose={() => setAccountOpen(false)} />}
+      {accountOpen && <AccountDialog planner={planner} scope={accountScope} account={account} onSaved={applyAccount}
+        onHistoryChange={setHistory} onClose={() => setAccountOpen(false)} />}
       {outcomeOpen && account && <OutcomeDialog planner={planner} account={account} entries={schedule?.entries ?? []} copies={copies}
         onClose={() => setOutcomeOpen(false)} onSaved={(updated, result) => {
           applyAccount(updated);
