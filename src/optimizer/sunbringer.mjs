@@ -145,6 +145,7 @@ export function sunbringerModel(gear) {
     benchmark:'One expected solo Sharp hit before move multipliers, against an enemy above half HP with 20% Fire weakness. Includes self buffs and averages Laceration. Max agent, skill and engine levels.',
     vector:disc=>vector(disc,0,d=>d.main.value,profile.baseDefense),
     damage:(v,counts)=>score(v,counts,false,profile),
+    critGap:(v,counts)=>Math.abs(200-score(v,counts,true,profile).combatCritRate),
     classic:profile.classicAvailable ? (v,counts,points)=>{
       if (counts[MONUMENT]!==4 || !allowedPairs.some(s=>counts[s]===2)) return null;
       const crit=score(v,counts,true,profile).combatCritRate;

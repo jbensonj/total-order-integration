@@ -28,7 +28,12 @@ test('Grace evaluates conditional engines and excludes unrelated CRIT and buildu
   const gloss=createGraceModel({...grace,w_engine_id:13009,w_engine:'Electro-Lip Gloss',refinement:'R5'});
   close(gloss.damage(zero,{}),gourmet.damage(zero,{})*1.16*1.25);
   assert.deepEqual(gloss.vector({main:{stat:'Anomaly Mastery',value:30},substats:[{stat:'CRIT Rate',value:12.0}]}),zero);
-  assert.throws(()=>createGraceModel({...grace,w_engine_id:14118,w_engine:'Fusion Compiler'}),/supports/);
+  for (const [i,ap] of [25,31,37,43,50].entries()) {
+    const compiler=createGraceModel({...grace,w_engine_id:14118,w_engine:'Fusion Compiler',refinement:'R'+(i+1)});
+    close(compiler.damage([316,0,0,0,0],{'Thunder Metal':4}),
+      1.25*(825+684+316)*(1+.28+[.12,.15,.18,.21,.24][i])*(116+3*ap)/100*2*1.1*794/(794+952.8*.76));
+  }
+  assert.throws(()=>createGraceModel({...grace,w_engine_id:14120,w_engine:'Zanshin Herb Case'}),/supports/);
 });
 
 test('Zhu Yuan scores her actual front-facing solo Ultimate by cinema and signature refinement',()=>{

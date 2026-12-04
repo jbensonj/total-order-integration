@@ -1,4 +1,4 @@
-# Four opening Ultimate benchmarks
+# Solo action benchmarks
 
 These benchmarks assume an agent with full Decibels entering alone against an unstunned, neutral-resistance enemy with 952.8 DEF. Disc levels are taken from the inventory. Agent, W-Engine and skills are at their maximum levels. M3 and M5 increase the skill level from 12 to 14 and 16. Any four-piece set effect that triggers on launching an Ultimate is evaluated for that attack. No prior anomaly, EX Special, dodge or ally buff is active.
 
@@ -8,7 +8,26 @@ These benchmarks assume an agent with full Decibels entering alone against an un
 | Koleda | Hammerquake | 30.976 / 33.792 / 36.608 | Primary solo explosion with zero Charge. The coordinated Ben variant has a different coefficient. M6's additional damage instance is outside the benchmark. |
 | Anton | Go Go Go Go Go! | 36.336 / 39.640 / 42.944 | His Piledriver gains 24% DMG from max Core. M4 grants Anton 10 points of CRIT Rate when he uses his Ultimate. Drill Rig's Basic/Dash bonus does not apply to this action. |
 | Lycaon | Mission Complete | 33.892 / 36.974 / 40.056 | No charged attack or EX Special precedes the kicks. His on-hit Ice resistance reduction, M6 charged-attack stacks and stunned-target effects are inactive. |
+| Qingyi | Eight Sounds of Ganzhou | 33.416 / 36.454 / 39.492 | First action, unstunned target, no Enchanted Moonlit Blossoms or Teapot stacks. Her Impact conversion requires a teammate. [Released kit](https://zzz.gachabase.net/agents/1251/qingyi/release?lang=en-US) |
+| Seth | Justice Prevails | 40.494 / 44.176 / 47.858 | No shield or Perfect Dodge before the attack. Peacekeeper supplies its panel stats. M6 modifies the enhanced Basic. [Released kit](https://zzz.gachabase.net/agents/1271/seth/release?lang=en-US) |
 
 The tests combine the released ratios, independently tabulated initial stats, expected CRIT multiplier, applicable self buffs and defense multiplier. They also exercise the selected models through a six-slot inventory search. They verify the arithmetic for these snapshots. The farm planner's roll distributions remain estimates.
 
 Sources for the released kit and skill classification are the individual game-data pages for [Soldier 11](https://zzz.gachabase.net/agents/1041/soldier-11/release), [Koleda](https://zzz.gachabase.net/agents/1101/koleda/release?lang=en-US), [Anton](https://zzz.gachabase.net/agents/1111/anton/release) and [Lycaon](https://zzz.gachabase.net/agents/1141/lycaon/release). Numerical coefficients were cross-checked with the [ZZZ extracted character tables](https://github.com/frzyc/genshin-optimizer/tree/master/libs/zzz/stats/Data/Characters). Build effects use the [released disc descriptions](https://zzz.gachabase.net/drive-discs/release).
+
+## Lucy and Soukaku
+
+Lucy uses Walk-Off Home Run. Her max-level M0 skill multiplier is 34.379. At M2, Cheer On applies at cast. Its flat contribution is capped at 600 and scales with her initial ATK and Special skill level. M4 adds 10 points of CRIT DMG during Cheer On. The benchmark counts the Ultimate’s explosions. It excludes the guard boars’ separate autonomous attacks. [Lucy’s kit and Mindscapes](https://zzz.gachabase.net/agents/1151/lucy/release?lang=en-US) · [Extracted Lucy coefficients](https://github.com/frzyc/genshin-optimizer/blob/master/libs/zzz/stats/Data/Characters/Lucy.json).
+
+Soukaku uses her first Frosted Banner Basic hit immediately after her opening Ultimate and Fly the Flag. Masked gives 15 points of CRIT Rate. Spending all three Vortex grants flat ATK equal to 40% of her initial ATK, capped at 1,000. M4 lowers the enemy’s Ice resistance by 10%, and M6 gives the enhanced Basic 45% DMG. The hit receives eligible Basic and Ice bonuses. Buffs triggered by launching the preceding Ultimate remain active. Her teammate-dependent Ice bonus is inactive. [Soukaku's released kit](https://zzz.gachabase.net/agents/1131/soukaku/release/3.4.0/20966653?lang=en) · [Extracted Soukaku coefficients](https://github.com/frzyc/genshin-optimizer/blob/master/libs/zzz/stats/Data/Characters/Soukaku.json).
+
+## Rina
+
+Rina uses Shoo the Fool, her Electric recall Basic, as the first contact on a fresh target within ten seconds of entering. The extracted base ratio of 3.151 grows by 0.287 per skill level. Her max-Core panel has 14.4% PEN Ratio, and M2 gives a personal entry damage bonus. The PEN aura for other squad members is inactive in solo play. Her signature W-Engine, Weeping Cradle, is outside this benchmark until its on-hit damage bonus and timing have a separate checked case. [Rina's released kit](https://zzz.gachabase.net/agents/1211/rina/release?lang=en-US) · [Extracted Rina coefficients and Core stats](https://github.com/frzyc/genshin-optimizer/blob/master/libs/zzz/stats/Data/Characters/Rina.json).
+
+
+## Harumasa and Evelyn
+
+Harumasa’s base-kit Zanshin uses 39.086, 42.640 or 46.194 times ATK at skill level 12, 14 or 16. The target has no anomaly or stun. Zanshin Herb Case supplies its unconditional CRIT Rate, with no Dash Attack damage or stun-triggered bonus on this Ultimate. Electro Blitz and Gleaming Edge affect Dash Attacks. Potential Awakening follow-ups are outside this base-kit score. [Released kit](https://zzz.gachabase.net/agents/1201/harumasa/release/2.6.0/13476583) · [Skill table](https://zenless-zone-zero.fandom.com/wiki/Ultimate%3A_Zanshin) · [Engine refinement table](https://zzz.honeyhunterworld.com/14120-weapon_data/?lang=EN)
+
+Evelyn binds the neutral, unstunned target with one regular Special, then immediately casts her first Lunalux Garrote – Timbre. Its level-12, -14 and -16 ratios are 39.773, 43.389 and 47.005. Binding Seal supplies 25 percentage points of CRIT Rate. M1 ignores 12% of the Bound target’s DEF, M2 adds 15% combat ATK and M4 gives 40% CRIT DMG while its newly created shield is intact. Her M6 follow-up applies to other move types. Her 80% CRIT threshold belongs to Ambush Point and requires another agent. Heartstring Nocturne gains its first stack on entry and its second from this Ultimate. [Released kit](https://zzz.gachabase.net/agents/1321/evelyn/release/2.7.0/14184834) · [Skill ratios](https://zenless-zone-zero.fandom.com/wiki/Ultimate%3A_Lunalux_Garrote_-_Timbre) · [Engine refinement table](https://zzz.honeyhunterworld.com/14132-weapon_data/?lang=EN) · [Independent Mindscape formulas](https://github.com/frzyc/genshin-optimizer/blob/master/libs/zzz/formula/src/data/char/sheets/Evelyn.ts)

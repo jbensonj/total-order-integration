@@ -64,3 +64,21 @@ test('four-piece selection accepts multiple alternatives and leaves all filters 
   await expect(equip(page)).toContainText('No complete build qualifies');
   await expect(page.locator('.farm')).toHaveCount(0);
 });
+
+test('a partial scan displays rejected rows and waits for explicit import of checked pieces',async({page})=>{
+  await page.goto('/');await tab(page).click();
+  const picker=page.getByLabel('Scanner.Next inventory file');
+  const send=data=>picker.setInputFiles({name:'warehouse.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+  await send(exampleInventory);await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
+  const partial=[...exampleInventory.discs.slice(0,2),{}];
+  await send(partial);
+  const review=page.getByRole('region',{name:'Review incomplete import'});
+  await expect(review).toContainText('1 of 3 rows need correction');
+  await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
+  await review.getByText('Review affected rows').click();await expect(review).toContainText('Disc 3');
+  await review.getByRole('button',{name:'Keep current inventory'}).click();
+  await expect(page.getByText('9 discs',{exact:true})).toBeVisible();
+  await send(partial);
+  await review.getByRole('button',{name:'Import 2 valid discs and skip 1'}).click();
+  await expect(review).not.toBeVisible();await expect(page.getByText('2 discs',{exact:true})).toBeVisible();
+});

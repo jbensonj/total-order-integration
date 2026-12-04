@@ -52,7 +52,13 @@ function App() {
         else if(!next && currentUid.current){setPanel(false);logout(false);}
         else if(!next)setReady(true);
         else setAccount(next);
-      }catch(e){if(active && request===seq && revision.current===version){logout(false);setPanel(false);setStatus(e.message);}}
+      }catch(e){
+        if(active && request===seq && revision.current===version){
+          if(currentUid.current){logout(false);setPanel(false);}
+          else setReady(true);
+          setStatus(e.message);
+        }
+      }
     }
     function changed(e){if(e.key==='toi.session-change')void sync();}
     void sync();window.addEventListener('focus',sync);window.addEventListener('storage',changed);

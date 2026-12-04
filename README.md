@@ -40,7 +40,7 @@ Guest disc uploads stay in memory. Signed-in inventories are private by default.
 
 ## Server and tests
 
-Use a TLS reverse proxy for public deployment. Set `PUBLIC_ORIGIN` to the app's exact HTTPS origin, `PORT` and `BIND_ADDRESS` for the internal listener, and `DATA_DIR` to a durable, private directory. The default bind address is loopback. A single server process stores accounts and uploads in SQLite. Restrict the data directory and backups to the service account. Session cookies are HttpOnly and SameSite=Strict, and use Secure on HTTPS. Passphrases use salted scrypt. Mutations enforce the configured origin and a custom request header. Forwarded client-IP headers are ignored, so visitors behind a reverse proxy share its in-process rate allowance. Size the edge limits and monitor provider errors before a public rollout.
+Use a TLS reverse proxy for public deployment. Set `PUBLIC_ORIGIN` to the app's exact HTTPS origin, `PORT` and `BIND_ADDRESS` for the internal listener, and `DATA_DIR` to a durable, private directory. The default bind address is loopback. A single server process stores accounts and uploads in SQLite. Restrict the data directory and backups to the service account. Session cookies are HttpOnly and SameSite=Strict, and use Secure on HTTPS. Passphrases use salted scrypt. Mutations enforce the configured origin and a custom request header. By default rate limits use the immediate network peer. If a trusted reverse proxy on this host overwrites X-Real-IP with the connecting client address, set TRUST_LOOPBACK_PROXY=1 so each client has a separate allowance. Only loopback peers can supply this value. Apply edge limits and monitor provider errors before a public rollout.
 
 ```sh
 npm test

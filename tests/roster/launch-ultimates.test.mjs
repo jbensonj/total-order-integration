@@ -11,6 +11,8 @@ const cases=[
   {id:1101,engine:14110,atk:735+684,crit:5,motions:[30.976,33.792,36.608]},
   {id:1111,engine:13111,atk:791+624,crit:19.4,motions:[36.336,39.640,42.944]},
   {id:1141,engine:14114,atk:728+684,crit:5,motions:[33.892,36.974,40.056]},
+  {id:1251,engine:14125,atk:758+713,crit:5,motions:[33.416,36.454,39.492]},
+  {id:1271,engine:13127,atk:(643+624)*1.25,crit:5,motions:[40.494,44.176,47.858]},
 ];
 for(const row of cases){
   test(agentNames[row.id]+' solo Ultimate matches its own released skill table and kit',()=>{

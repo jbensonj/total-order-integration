@@ -1,6 +1,6 @@
 # Optimizer calculations
 
-The default search considers every physical disc at its recorded level. A set filter requires exactly four pieces from one set and exactly two from a single allowed alternative. Leaving the two-piece list empty allows every other set. A build contains one disc in each of the six slots. Equal stat lines may describe different physical copies. Scan order resolves ties after both objective values match.
+The default search considers every physical disc at its recorded level. A set filter requires exactly four pieces from one set and exactly two from a single allowed alternative. Leaving the two-piece list empty allows every other set. A build contains one disc in each of the six slots. Equal stat lines may describe different physical copies. For Sunbringer, a Classic tie goes to higher solo damage, then the combat CRIT Rate closest to 200%. A damage tie goes to the build closest to 200%, then higher Classic. Other agents use the second available objective. Scan order resolves remaining ties.
 
 ## Coverage
 
@@ -20,4 +20,4 @@ Run `node --test tests/optimizer/search.test.mjs` for both physical result layou
 
 Run `node tests/optimizer/benchmark.mjs` for an in-memory, deterministic 236-piece synthetic inventory. One Node run of this synthetic fixture took 4.77 seconds for both all-set builds, 0.082 seconds for all Classic farming methods and 80.56 seconds for all damage farming methods. Timings are measurements from a single desktop run. Real runtimes depend strongly on how many pieces share a slot and how similar their useful stats are. The browser runs search and farming in separate web-worker tasks so the equip chart can appear while the farming panel is still running. Changing the agent, filter or farming objective interrupts the associated task. Worst-case search size grows with the product of per-slot candidate counts. A required set can substantially reduce work.
 
-Input validation checks physical IDs, legal slots and mains, counted substat enhancements and agreement between main value, rank and disc level. An invalid record identifies its row and prevents replacement of a previously valid inventory. Correct the row using the in-game stat display and import again.
+Input validation checks physical IDs, legal slots and mains, counted substat enhancements and agreement between main value, rank and disc level. An invalid record identifies its row and leaves the previous inventory in use. Players can correct it against the in-game stat display and import again, or explicitly choose to replace their inventory with the checked rows only. Conflicting physical IDs and inconsistent export-wide counts require correction before replacement.

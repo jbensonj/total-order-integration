@@ -31,11 +31,14 @@ export function describe(pieces, model) {
   return {pieces, totals, counts, points, classic, damage:model.damage?.(totals, counts) ?? null};
 }
 
-function prefer(next, best, objective) {
+function prefer(next, best, objective,model) {
   if (!Number.isFinite(next[objective])) return false;
   if (!best) return true;
-  for (const key of [objective, objective === 'damage' ? 'classic' : 'damage']) {
-    const a = next[key], b = best[key];
+  const keys = objective==='damage' ? ['damage','critGap','classic'] : ['classic','damage','critGap'];
+  for (const key of keys) {
+    if(key==='critGap' && !model.critGap)continue;
+    const a=key==='critGap' ? -model.critGap(next.totals,next.counts) : next[key];
+    const b=key==='critGap' ? -model.critGap(best.totals,best.counts) : best[key];
     if (a == null && b == null) continue;
     if (a == null) return false;
     if (b == null) return true;
@@ -89,9 +92,9 @@ function winner(discs, model, filter, pins, goal) {
     if (!possibleCounts(counts,6-s,filter) || (goal==='classic' && !possibleCounts(counts,6-s,model.classicSets))) return;
     if (s===6) {
       if (!legalCounts(counts,filter)) return;
-      const next={damage:model.damage?.(totals,counts)??null,
+      const next={totals,counts,damage:model.damage?.(totals,counts)??null,
         classic:classicEligible ? model.classic?.(totals,counts,points)??null : null,pieces};
-      if(prefer(next,best,goal)) best={...next,pieces:[...pieces],counts:{...counts},totals:[...totals],points};
+      if(prefer(next,best,goal,model)) best={...next,pieces:[...pieces],counts:{...counts},totals:[...totals],points};
       return;
     }
     if (best && goal==='classic' && model.classicLimit?.(points+tails[s].points)<best.classic-1e-8) return;

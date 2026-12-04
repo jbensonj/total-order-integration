@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import { isIP } from 'node:net';
 import { normalizeInventory } from '../src/optimizer/inventory.mjs';
 import { failure, validUid } from './enka.mjs';
 
@@ -18,7 +19,13 @@ async function body(req, limit) {
 }
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon'};
 
-export function makeServer({accounts, showcase, origin, dist, now=Date.now}) {
+export function clientAddress(peer,realIp,trustLoopbackProxy) {
+  const loopback=peer==='127.0.0.1'||peer==='::1'||peer==='::ffff:127.0.0.1';
+  if(!trustLoopbackProxy || !loopback)return peer;
+  return typeof realIp==='string' && isIP(realIp) ? realIp : peer;
+}
+
+export function makeServer({accounts, showcase, origin, dist, now=Date.now,trustLoopbackProxy=false}) {
   const base = new URL(origin);
   const secure = base.protocol === 'https:';
   if (!secure && !(base.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(base.hostname))) throw Error('Use an HTTPS public origin or HTTP loopback address.');
@@ -59,7 +66,7 @@ export function makeServer({accounts, showcase, origin, dist, now=Date.now}) {
       const method = req.method;
       const payloadMethod = !['GET','HEAD'].includes(method);
       if (payloadMethod && (req.headers.origin !== base.origin || req.headers['x-toi-request'] !== '1')) throw failure(403,'Open the app on its configured origin and try again.');
-      const ip = req.socket.remoteAddress;
+      const ip = clientAddress(req.socket.remoteAddress,req.headers['x-real-ip'],trustLoopbackProxy);
       limit('all/'+ip,240,60_000);
       const cookies = Object.fromEntries((req.headers.cookie || '').split(';').map(v=>v.trim().split('=')));
       const token = cookies[cookieName('session')];

@@ -1,5 +1,5 @@
 import React, {useEffect, useId, useMemo, useRef, useState} from 'react';
-import {catalog, mainStats, normalizeInventory} from './inventory.mjs';
+import {catalog, mainStats, previewInventory} from './inventory.mjs';
 import {exampleGear, exampleInventory, splitExampleInventory} from './example.mjs';
 import {slots} from './search.mjs';
 import {craftCosts, methods} from './farming.mjs';
@@ -93,8 +93,9 @@ function Farming({run,builds,model}) {
 export default function OptimizerView({agents=[],inventory=null,onInventoryChange,onShowcase,readOnly=false}) {
   const [example,setExample]=useState(''),[id,setId]=useState(''),[four,setFour]=useState(''),[pairs,setPairs]=useState([]);
   const [filterOpen,setFilterOpen]=useState(false),[run,setRun]=useState(null),[result,setResult]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[uploading,setUploading]=useState(false);
+  const [pendingImport,setPendingImport]=useState(null);
   const liveContext=JSON.stringify((agents??[]).map(a=>[a.id,a.mindscape,a.w_engine,a.refinement]));
-  useEffect(()=>{setExample('');setRun(null);setError('');},[liveContext,inventory,readOnly]);
+  useEffect(()=>{setExample('');setRun(null);setError('');setPendingImport(null);},[liveContext,inventory,readOnly]);
   const upload=useRef(null), seq=useRef(0);
   const activeInventory=example?(example==='split'?splitExampleInventory:exampleInventory):inventory;
   const activeAgents=example?[exampleGear]:(agents??[]);
@@ -124,13 +125,24 @@ export default function OptimizerView({agents=[],inventory=null,onInventoryChang
     const file=event.target.files?.[0];
     event.target.value='';
     if(!file||readOnly) return;
-    setUploading(true);setError('');
+    setUploading(true);setError('');setPendingImport(null);
     try {
       if(file.size>5*1024*1024) throw Error('Choose a JSON export smaller than 5 MiB.');
-      const incoming=normalizeInventory(JSON.parse(await file.text()));
-      await onInventoryChange(incoming);
+      const preview=previewInventory(JSON.parse(await file.text()));
+      if(preview.rejected.length) {setPendingImport(preview);return;}
+      if(!preview.inventory.discs.length) throw Error('The export contains no discs.');
+      await onInventoryChange(preview.inventory);
       setExample('');setRun(null);
     } catch(e) {setError(e instanceof SyntaxError?'The selected file is not valid JSON.':e.message);}
+    finally {setUploading(false);}
+  }
+  async function acceptPartial() {
+    if(!pendingImport || readOnly || uploading) return;
+    setUploading(true);setError('');
+    try {
+      await onInventoryChange(pendingImport.inventory);
+      setExample('');setRun(null);setPendingImport(null);
+    } catch(error) {setError(error.message);}
     finally {setUploading(false);}
   }
   const setExampleMode=mode=>{setExample(mode);setError('');setRun(null);setFour('');setPairs([]);};
@@ -149,6 +161,12 @@ export default function OptimizerView({agents=[],inventory=null,onInventoryChang
     </div>
     {filterOpen&&<div id="disc-set-filter" className="disc-filter"><label>Required four-piece set<select value={four} onChange={e=>{setFour(e.target.value);setPairs([]);}}><option value="">All sets</option>{catalog.map(s=><option key={s}>{s}</option>)}</select></label>
       {four&&<fieldset><legend>Acceptable two-piece sets · leave empty to allow any</legend>{catalog.filter(s=>s!==four).map(set=><label key={set}><input type="checkbox" checked={pairs.includes(set)} onChange={e=>setPairs(e.target.checked?[...pairs,set]:pairs.filter(s=>s!==set))}/>{set}</label>)}</fieldset>}</div>}
+    {pendingImport&&<section className="disc-message" aria-label="Review incomplete import">
+      <p role="status">{pendingImport.rejected.length} of {pendingImport.rejected.length+pendingImport.inventory.discs.length} rows need correction. The current inventory is still in use.</p>
+      <details><summary>Review affected rows</summary><ul>{pendingImport.rejected.map(r=><li key={r.row}>{r.message}</li>)}</ul></details>
+      <button type="button" disabled={uploading} onClick={acceptPartial}>Import {pendingImport.inventory.discs.length} valid discs and skip {pendingImport.rejected.length}</button>
+      {' '}<button type="button" disabled={uploading} onClick={()=>setPendingImport(null)}>Keep current inventory</button>
+    </section>}
     {error&&<p className="disc-message" role="alert">{error}</p>}
     {model?.reason&&<p className="disc-message" role="status">{model.reason}</p>}
     {!shown&&!loading&&<section className="disc-empty"><h2>Discs to equip</h2><p>{!activeInventory?.discs?.length?'Upload a Scanner.Next disc inventory and choose a showcased agent.':!gear?'Connect a showcase to use the agent’s Mindscape and equipped W-Engine.':model?.reason?'Choose an agent with a supported solo benchmark.':'Find builds to compare the six physical discs for each objective.'}</p>

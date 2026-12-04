@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {normalizeInventory,mainValue} from '../../src/optimizer/inventory.mjs';
+import {normalizeInventory,previewInventory,mainValue} from '../../src/optimizer/inventory.mjs';
 import {exampleGear,exampleInventory,splitExampleInventory} from '../../src/optimizer/example.mjs';
 import {sunbringerModel} from '../../src/optimizer/sunbringer.mjs';
 import {findBuilds,describe,legalCounts} from '../../src/optimizer/search.mjs';
@@ -108,4 +108,28 @@ test('brute-force oracle agrees on both objectives for synthetic duplicate, unre
     assert.equal(result.classic?.classic??-Infinity,classic);
     assert.equal(new Set(ids(result.damage)).size,6);
   }
+});
+
+test('partial imports preserve scan position and require explicit recovery of individually invalid rows',()=>{
+  const [first,second,third]=exampleInventory.discs;
+  const bad={...second,main:{...second.main,value:99999}};
+  const data={discs:[first,bad,{...third,id:undefined,scan_index:undefined}]};
+  assert.throws(()=>normalizeInventory(data),/Disc 2/);
+  const preview=previewInventory(data);
+  assert.deepEqual(preview.inventory.discs.map(d=>d.id),[first.id,'scan-3']);
+  assert.equal(preview.rejected[0].row,2);
+  assert.throws(()=>previewInventory([bad]),/Disc 1/);
+  assert.throws(()=>previewInventory([first,first]),/Repeated/);
+  assert.throws(()=>previewInventory({...data,record_count:12}),/record count/);
+  assert.deepEqual(normalizeInventory(preview.inventory),preview.inventory);
+});
+test('a capped Sunbringer damage tie prefers the closer CRIT build before Classic or scan order',()=>{
+  const model={vector:d=>[d.testRate],damage:()=>100,
+    classic:v=>v[0],critGap:v=>Math.abs(200-v[0])};
+  const discs=Array.from({length:6},(_,i)=>({id:'base-'+i,slot:i+1,scan_index:i+1,
+    set:'Example',substats:[],testRate:i===0?210:0}));
+  discs.push({...discs[0],id:'closer',scan_index:7,testRate:202});
+  const builds=findBuilds(discs,model);
+  assert.equal(builds.damage.pieces[0].id,'closer');
+  assert.equal(builds.classic.pieces[0].id,'base-0');
 });

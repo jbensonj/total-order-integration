@@ -1,42 +1,42 @@
 # Released-agent coverage
 
-The catalog contains 64 released agents. 6 have an estimated Classic model, 15 have a solo damage benchmark, and 6 have both for at least one equipment configuration per objective.
+The catalog contains 64 released agents. 17 have an estimated Classic model, 29 have a solo damage benchmark, and 16 have both for at least one equipment configuration per objective.
 
 Each number below counts distinct W-Engines with an available rule for at least one Mindscape and refinement. A dash marks an open objective. Classic estimates also require a supported six-disc combination. Some off-specialty W-Engines qualify because only their panel stats apply. Each solo benchmark specifies the move, target, buffs and triggers used. This matrix describes rule availability. The evidence and regression tests document the checked configurations.
 
 | Agent | W-Engines with estimated Classic | W-Engines with a solo benchmark |
 | --- | ---: | ---: |
-| Anby | 4 | 91 |
+| Anby | 4 | 92 |
 | Nekomata | 1 | 81 |
-| Nicole | — | — |
-| Soldier 11 | — | 83 |
+| Nicole | — | 95 |
+| Soldier 11 | 1 | 83 |
 | Yidhari | — | — |
-| Corin | — | 83 |
-| Caesar | — | — |
-| Billy | — | 3 |
+| Corin | 1 | 83 |
+| Caesar | — | 98 |
+| Billy | 1 | 3 |
 | Miyabi | — | — |
-| Koleda | — | 91 |
-| Anton | — | 83 |
-| Ben | — | — |
-| Soukaku | — | — |
-| Lycaon | — | 91 |
-| Lucy | — | — |
-| Lighter | — | — |
-| Burnice | — | — |
-| Grace | — | 3 |
+| Koleda | 1 | 92 |
+| Anton | 1 | 83 |
+| Ben | — | 98 |
+| Soukaku | — | 96 |
+| Lycaon | 2 | 92 |
+| Lucy | — | 96 |
+| Lighter | — | 93 |
+| Burnice | — | 3 |
+| Grace | 1 | 4 |
 | Ellen | 2 | 81 |
-| Harumasa | — | — |
-| Rina | — | — |
-| Yanagi | — | — |
-| Zhu Yuan | — | 84 |
-| Qingyi | — | — |
-| Jane | — | 88 |
-| Seth | — | — |
-| Piper | — | — |
+| Harumasa | — | 84 |
+| Rina | — | 98 |
+| Yanagi | — | 88 |
+| Zhu Yuan | 1 | 84 |
+| Qingyi | — | 92 |
+| Jane | 1 | 88 |
+| Seth | — | 96 |
+| Piper | 2 | 88 |
 | Hugo | — | — |
 | Orphie & Magus | — | — |
 | Astra Yao | — | — |
-| Evelyn | — | — |
+| Evelyn | — | 84 |
 | Vivian | — | — |
 | Zhao | — | — |
 | Pulchra | — | — |
@@ -69,6 +69,6 @@ Each number below counts distinct W-Engines with an available rule for at least 
 | Roxy | — | — |
 | Severian | — | — |
 | Phoenix | — | — |
-| Robin | — | — |
+| Robin | 1 | — |
 
 Regenerate with `npm run coverage -- --write`. Verify the recorded matrix with `npm run coverage -- --check`.

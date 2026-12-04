@@ -4,11 +4,17 @@ import {resolve} from 'node:path';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {accounts} from '../server/accounts.mjs';
-import {makeServer} from '../server/app.mjs';
+import {clientAddress, makeServer} from '../server/app.mjs';
 import {parseShowcase,showcaseProvider} from '../server/enka.mjs';
 import {exampleInventory} from '../src/optimizer/example.mjs';
 
 const first='99990001', second='99990002', pass='my example passphrase';
+test('forwarded client addresses require an explicitly trusted loopback reverse proxy',()=>{
+  assert.equal(clientAddress('127.0.0.1','192.0.2.1',false),'127.0.0.1');
+  assert.equal(clientAddress('192.0.2.2','192.0.2.1',true),'192.0.2.2');
+  assert.equal(clientAddress('::1','2001:db8::1',true),'2001:db8::1');
+  assert.equal(clientAddress('::1','injected, 192.0.2.1',true),'::1');
+});
 test('showcase discards hidden agents and never fills in missing gear',()=>{
   const data=parseShowcase({uid:first,ttl:25,PlayerInfo:{SocialDetail:{Desc:'signature'},ShowcaseDetail:{AvatarList:[
     {Id:1601,TalentLevel:0,Weapon:{Id:14160,UpgradeLevel:1}},

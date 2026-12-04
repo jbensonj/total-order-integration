@@ -86,26 +86,39 @@ function physical(input, index) {
   return {id, scan_index:scanIndex, slot, rarity, level, set, main, substats};
 }
 
-export function normalizeInventory(input) {
+function checkInventory(input, recover) {
   const rows = Array.isArray(input) ? input : input?.discs;
   if (!Array.isArray(rows) || input?.format === 'ZOD') throw Error('Choose a Scanner.Next export or a saved optimizer inventory.');
   if (input?.normalization && input?.retrieved_utc || rows.some(d=>String(d?.id || '').startsWith('zfae-'))) {
     throw Error('This is an equipped showcase. Import a warehouse scan.');
   }
   if (rows.length > 5000) throw Error('Inventory exceeds 5,000 discs.');
-  const ids = new Set(), numbers = new Set();
-  const discs = rows.map((d, i) => {
-    try {
-      const piece = physical(d,i+1);
-      if (ids.has(piece.id) || numbers.has(piece.scan_index)) throw Error('Repeated physical ID or scan number.');
-      ids.add(piece.id); numbers.add(piece.scan_index);
-      return piece;
-    } catch (error) { throw Error('Disc ' + (i+1) + ': ' + error.message); }
-  });
-  if (input.record_count != null && input.record_count !== discs.length) throw Error('Inventory record count differs from the number of discs.');
+  if (input.record_count != null && input.record_count !== rows.length) throw Error('Inventory record count differs from the number of discs.');
+  const discs=[], rejected=[], ids=new Set(), numbers=new Set();
+  for (const [index,row] of rows.entries()) {
+    let piece;
+    try {piece=physical(row,index+1);} catch(error) {
+      const message='Disc '+(index+1)+': '+error.message;
+      if(!recover) throw Error(message);
+      rejected.push({row:index+1,message});
+      continue;
+    }
+    if(ids.has(piece.id) || numbers.has(piece.scan_index)) throw Error('Disc '+(index+1)+': Repeated physical ID or scan number.');
+    ids.add(piece.id);numbers.add(piece.scan_index);discs.push(piece);
+  }
   const complete = input?.complete_for_displayed_count;
-  if (complete === true && input.displayed_warehouse_count != null && input.displayed_warehouse_count !== discs.length) {
+  if (complete === true && input.displayed_warehouse_count != null && input.displayed_warehouse_count !== rows.length) {
     throw Error('The warehouse count and the scan disagree.');
   }
-  return {discs};
+  if(!discs.length && rejected.length) throw Error(rejected[0].message);
+  return {inventory:{discs},rejected};
+}
+
+export function normalizeInventory(input) {
+  return checkInventory(input,false).inventory;
+}
+
+// Recovery produces a local preview. Only an explicit action can save these rows.
+export function previewInventory(input) {
+  return checkInventory(input,true);
 }
