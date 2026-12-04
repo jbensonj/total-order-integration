@@ -7,8 +7,9 @@ export function failure(status, message) {
 
 export function parseShowcase(raw, uid) {
   const player = raw?.PlayerInfo;
-  const avatars = player?.ShowcaseDetail?.AvatarList;
-  if (String(raw?.uid) !== uid || !Array.isArray(avatars) || !Number.isSafeInteger(raw.ttl) || raw.ttl < 0) {
+  const avatars = player?.ShowcaseDetail?.AvatarList ?? [];
+  if (String(raw?.uid) !== uid || !player || (!player.SocialDetail && !player.ShowcaseDetail) ||
+      !Array.isArray(avatars) || !Number.isSafeInteger(raw.ttl) || raw.ttl < 0) {
     throw failure(502, 'The showcase provider returned incomplete data.');
   }
   const agents = [];

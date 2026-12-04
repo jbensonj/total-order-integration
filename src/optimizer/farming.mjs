@@ -53,6 +53,11 @@ function companionPools(pools,goal,model,filter) {
   });
 }
 
+function effectKey(counts,goal,model) {
+  const key = goal==='damage' ? model.setKey : model.classicSetKey;
+  return key?.(counts) ?? JSON.stringify(Object.entries(counts).sort());
+}
+
 function contextsFor(pools,slot,set,goal,model,filter,kept,baseline,craftMax) {
   const groups=new Map();
   const counts={[set]:1};
@@ -79,7 +84,7 @@ function contextsFor(pools,slot,set,goal,model,filter,kept,baseline,craftMax) {
     if(i===6) {
       if(!legalCounts(counts,filter) || (goal==='classic' && !legalCounts(counts,model.classicSets))) return;
       // Only active bonuses affect identical full-build vectors in this model.
-      const key=model.setKey?.(counts)??JSON.stringify(Object.entries(counts).sort());
+      const key=effectKey(counts,goal,model);
       const list=groups.get(key)??[];
       const dominates=(a,b)=>betterContext(a,b,goal,model);
       const row={stats,points,sets:{...counts},reserve};
@@ -202,7 +207,7 @@ export function farmingRoutes(discs,model,filter,builds,goal,progress=()=>{}) {
       for(const main of mains) {
         if(goal==='classic' && model.eligibleClassic && !model.eligibleClassic({set,slot,main:{stat:main},level:15,rarity:'S'})) continue;
         // Equivalent set thresholds have the same probabilities for all outcomes.
-        const signature=main+JSON.stringify(contexts.map(c=>[model.setKey?.(c.sets)??c.sets,c.points,c.stats,c.reserve]));
+        const signature=main+JSON.stringify(contexts.map(c=>[effectKey(c.sets,goal,model),c.points,c.stats,c.reserve]));
         if(!memo.has(signature)) {
           if(!dist.has(main)) dist.set(main,distribution(slot,main,model));
           memo.set(signature,evaluate(dist.get(main),contexts,goal,model,baseline));

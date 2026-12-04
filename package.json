@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "coverage": "node scripts/coverage.mjs",
     "start": "node server/main.mjs",
     "test": "node scripts/unit.mjs",
     "test:browser": "playwright test"

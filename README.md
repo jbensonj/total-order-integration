@@ -53,4 +53,4 @@ To use an installed Chrome or Edge for tests, set `PLAYWRIGHT_CHANNEL` to `chrom
 
 ## Open work
 
-Full released-roster scoring and damage verification are ongoing. Team selection and planning for unowned or upcoming agents are future work. Upcoming agents will need documented stat assumptions before projections are meaningful. Additional banner and history providers, including rng.moe and Prydwen, await a data-integration decision.
+The [released-agent coverage table](COVERAGE.md) tracks scoring and solo damage independently. Team selection and planning for unowned or upcoming agents are future work. Upcoming agents will need documented stat assumptions before projections are meaningful. Additional banner and history providers, including rng.moe and Prydwen, await a data-integration decision.

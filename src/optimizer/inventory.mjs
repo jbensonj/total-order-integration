@@ -44,14 +44,17 @@ function scannerStat(obj, rarity, slot) {
   return {stat,value};
 }
 
+const integer = value => typeof value === 'number' || typeof value === 'string' && /^\d+$/.test(value.trim()) ? Number(value) : NaN;
 function physical(input, index) {
+  if(!input || typeof input!=='object' || Array.isArray(input)) throw Error('Expected a disc object.');
   const raw = Object.hasOwn(input, '名称');
-  const slot = Number(raw ? input['槽位'] : input.slot);
+  const slot = integer(raw ? input['槽位'] : input.slot);
   const rarity = String(raw ? input['品质'] : input.rarity).toUpperCase();
-  const level = Number(raw ? input['等级'] : input.level);
+  const level = integer(raw ? input['等级'] : input.level);
   if (!Object.hasOwn(maxLevel,rarity) || !Number.isInteger(level) || level<0 || level>maxLevel[rarity] ||
       !Number.isInteger(slot) || slot<1 || slot>6) throw Error('Invalid disc slot, rarity or level.');
   const set = raw ? rules.sets[input['名称']]?.[1] : input.set;
+  if (input.set_id!=null && input.set_id!==setIds.get(set)) throw Error('The set ID does not match its name.');
   if (!setIds.has(set)) throw Error('Unknown disc set: ' + (set ?? input['名称']));
   const fromMain = raw ? scannerStat(input['主属性'], rarity, slot) : input.main;
   if (!fromMain || !mainStats(slot).includes(fromMain.stat)) throw Error('Invalid main stat for slot ' + slot);
@@ -61,12 +64,12 @@ function physical(input, index) {
   if (discrepancy) throw Error('The main stat does not match this rarity and level (expected ' + expected + ').');
   const taken = new Set([main.stat]);
   const lines = raw ? input['副属性'].map(s=>scannerStat(s,rarity,0)) : input.substats;
-  if (!Array.isArray(lines)) throw Error('A disc needs its substats.');
+  if (!Array.isArray(lines) || lines.length>4) throw Error('A disc needs its substats.');
   const substats = lines.map(s => {
     const stat = s.stat, value = numeric(s.value), unit = rules.sub[rarity][stat];
     const rolls = Math.round(value / unit);
     if (!subStats.includes(stat) || taken.has(stat) || !(rolls>=1 && rolls<=1+Math.floor(maxLevel[rarity]/3)) ||
-        Math.abs(value - rolls*unit) > .001 || (s.rolls != null && s.rolls !== rolls)) {
+        Math.abs(value - rolls*unit) > .001 || (s.rolls != null && s.rolls !== rolls) || (s.enhancements != null && s.enhancements !== rolls-1)) {
       throw Error('Invalid or repeated substat: ' + stat + ' ' + value);
     }
     taken.add(stat);
@@ -76,7 +79,7 @@ function physical(input, index) {
   if (![startLines[rarity], startLines[rarity]+1].includes(start) || substats.length !== Math.min(4,total)) {
     throw Error('The number of substat rolls does not match this disc’s rarity and level.');
   }
-  const scanIndex = input.scan_index ?? input['序号'] ?? index;
+  const scanIndex = integer(input.scan_index ?? input['序号'] ?? index);
   if (!Number.isSafeInteger(scanIndex) || scanIndex<1) throw Error('Invalid disc number.');
   const id = input.id ?? 'scan-'+scanIndex;
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(id)) throw Error('Invalid physical disc ID.');

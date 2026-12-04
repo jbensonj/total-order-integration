@@ -15,6 +15,8 @@ test('showcase discards hidden agents and never fills in missing gear',()=>{
     {Id:1021,IsHidden:true},{Id:1011}]}}},first);
   assert.deepEqual(data.agents[0],{id:1601,owner:'Sunbringer',mindscape:'M0',w_engine_id:14160,w_engine:'Dragonfire Mirage',refinement:'R1'});
   assert.equal(data.agents.length,2); assert.equal(data.agents[1].refinement,null);
+  assert.deepEqual(parseShowcase({uid:first,ttl:10,PlayerInfo:{SocialDetail:{Desc:'code'}}},first),
+    {uid:first,ttl:10,agents:[],signature:'code'});
   assert.throws(()=>parseShowcase({uid:second,ttl:30},first));
 });
 test('provider coalesces lookups, expires cache and honors upstream backoff',async()=>{
