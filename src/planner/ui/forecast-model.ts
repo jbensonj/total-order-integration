@@ -10,15 +10,18 @@ export interface BudgetAssumptions {
 export const initialBudget: BudgetAssumptions = { saved: 0, income: 0, characterCost: 100, engineCost: 80 };
 const day = (value: string) => Date.parse(`${value}T00:00:00Z`) / 86_400_000;
 
-export function forecast(entries: ScheduleEntry[], copies: Record<string, number>, asOf: string, budget: BudgetAssumptions, showHistory = false) {
+export function forecast(entries: ScheduleEntry[], copies: Record<string, number>, asOf: string, budget: BudgetAssumptions, showHistory = false, undatedReserve = 0) {
   const start = day(asOf);
-  const active = entries.filter(entry => entry.status !== 'past' && day(entry.endDate) >= start);
+  const dated = entries.filter(entry => entry.certainty === 'confirmed' && entry.startDate && entry.endDate);
+  const active = dated.filter(entry => entry.status !== 'past' && day(entry.endDate) >= start);
   const end = Math.max(start + 1, ...active.map(entry => day(entry.endDate)));
   const patches = new Map<string, number>();
   const activePatches = new Set(active.map(entry => entry.patch));
-  for (const entry of entries.filter(entry => showHistory || activePatches.has(entry.patch))) {
+  let currentStart = start;
+  for (const entry of dated.filter(entry => showHistory || activePatches.has(entry.patch))) {
     const when = day(entry.startDate ?? entry.endDate);
     patches.set(entry.patch, Math.min(patches.get(entry.patch) ?? Infinity, when));
+    if (activePatches.has(entry.patch)) currentStart = Math.min(currentStart, when);
   }
   const events = new Map<number, { cost: number; names: string[] }>();
   for (const entry of active) {
@@ -36,6 +39,10 @@ export function forecast(entries: ScheduleEntry[], copies: Record<string, number
   }
   const points = [{ day: start, balance: budget.saved, label: 'Starting balance for this forecast' }];
   let balance = budget.saved;
+  if (undatedReserve > 0) {
+    balance -= undatedReserve;
+    points.push({ day: start, balance, label: `Reserved for undated targets · ${undatedReserve} pulls` });
+  }
   let previous = start;
   for (const [when, event] of [...events].sort(([a], [b]) => a - b)) {
     balance += (when - previous) * budget.income / 42;
@@ -46,7 +53,7 @@ export function forecast(entries: ScheduleEntry[], copies: Record<string, number
   }
   balance += (end - previous) * budget.income / 42;
   points.push({ day: end, balance, label: 'End of forecast' });
-  return { start: Math.min(start, ...patches.values()), today: start, end, points, patches: [...patches].sort((a, b) => a[1] - b[1]),
+  return { start: Math.min(start, ...patches.values()), currentStart, today: start, end, points, patches: [...patches].sort((a, b) => a[1] - b[1]),
     balance, minimum: Math.min(...points.map(point => point.balance)),
     withoutPulls: budget.saved + (end - start) * budget.income / 42 };
 }

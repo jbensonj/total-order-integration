@@ -1768,7 +1768,11 @@
       "engineId": "engine:14161",
       "engineAppearanceId": "3.2-phase-1:engine:14161",
       "certainty": "confirmed",
-      "sources": [],
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/165979",
+        "https://zenless.hoyoverse.com/en-us/news/165978",
+        "https://zenless.hoyoverse.com/en-us/news/166023"
+      ],
       "featuredCharacters": [
         "Anton Ivanov",
         "Nicole Demara"
@@ -1776,7 +1780,9 @@
       "featuredEngines": [
         "Drill Rig - Red Axis",
         "The Vault"
-      ]
+      ],
+      "afterMaintenanceUtc": "2026-09-08T22:00:00Z",
+      "endServerTime": "11:59:59"
     },
     {
       "id": "3.2-phase-1:character:SL_31",
@@ -1794,7 +1800,11 @@
       "engineId": "engine:14151",
       "engineAppearanceId": "3.2-phase-1:engine:14151",
       "certainty": "confirmed",
-      "sources": [],
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/165979",
+        "https://zenless.hoyoverse.com/en-us/news/165978",
+        "https://zenless.hoyoverse.com/en-us/news/166023"
+      ],
       "featuredCharacters": [
         "Anton Ivanov",
         "Nicole Demara"
@@ -1802,7 +1812,9 @@
       "featuredEngines": [
         "Drill Rig - Red Axis",
         "The Vault"
-      ]
+      ],
+      "afterMaintenanceUtc": "2026-09-08T22:00:00Z",
+      "endServerTime": "11:59:59"
     },
     {
       "id": "3.2-phase-2:character:SL_40",
@@ -1820,9 +1832,13 @@
       "engineId": "engine:14162",
       "engineAppearanceId": "3.2-phase-2:engine:14162",
       "certainty": "confirmed",
-      "sources": [],
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/166475"
+      ],
       "featuredCharacters": [],
-      "featuredEngines": []
+      "featuredEngines": [],
+      "startServerTime": "12:00:00",
+      "endServerTime": "14:59:59"
     },
     {
       "id": "3.2-phase-2:character:SL_33",
@@ -1840,106 +1856,207 @@
       "engineId": "engine:14154",
       "engineAppearanceId": "3.2-phase-2:engine:14154",
       "certainty": "confirmed",
-      "sources": [],
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/166475"
+      ],
       "featuredCharacters": [],
-      "featuredEngines": []
+      "featuredEngines": [],
+      "startServerTime": "12:00:00",
+      "endServerTime": "14:59:59"
     },
     {
-      "id": "spec:phoenix-debut",
+      "id": "3.3-phase-1:character:1641",
       "patch": "3.3",
       "phase": 1,
       "startDate": "2026-10-21",
-      "endDate": "2026-11-10",
+      "endDate": "2026-11-11",
+      "afterMaintenanceUtc": "2026-10-20T22:00:00Z",
+      "endServerTime": "11:59:59",
       "characterName": "Phoenix",
-      "engineName": "Phoenix W-Engine (TBD)",
-      "periodId": "spec:3.3:1",
+      "engineName": "Plume of Rebirth",
+      "periodId": "3.3-phase-1",
       "phaseLabel": "Phase 1",
       "channel": "limited",
-      "displayOrder": 0,
-      "characterId": "spec:phoenix-debut",
-      "engineId": "spec:phoenix-debut-engine",
-      "engineAppearanceId": "spec:phoenix-debut-engine",
-      "certainty": "speculative",
-      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Recurring 3.3 prediction alongside Severian, supported by community discussion of the Special Program model reveal. Phase 1 is a provisional placement; engine identity is unknown.",
-      "reviewedOn": "2026-09-07",
+      "displayOrder": 146,
+      "characterId": "character:1641",
+      "engineId": "engine:14164",
+      "engineAppearanceId": "3.3-phase-1:engine:14164",
+      "certainty": "confirmed",
       "sources": [
-        "https://www.icy-veins.com/zenless-zone-zero/news/zenless-zone-zero-players-are-already-predicting-whos-coming-in-3-3/",
-        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/"
+        "https://zenless.hoyoverse.com/en-us/news/166926",
+        "https://zenless.hoyoverse.com/en-us/news/166925"
       ],
       "featuredCharacters": [],
       "featuredEngines": []
     },
     {
-      "id": "spec:severian-debut",
+      "id": "3.3-phase-1:character:1561",
+      "patch": "3.3",
+      "phase": 1,
+      "startDate": "2026-10-21",
+      "endDate": "2026-11-11",
+      "afterMaintenanceUtc": "2026-10-20T22:00:00Z",
+      "endServerTime": "11:59:59",
+      "characterName": "Velina Airgid",
+      "engineName": "Joyau Dore",
+      "periodId": "3.3-phase-1",
+      "phaseLabel": "Phase 1",
+      "channel": "limited",
+      "displayOrder": 148,
+      "characterId": "character:1561",
+      "engineId": "engine:14156",
+      "engineAppearanceId": "3.3-phase-1:engine:14156",
+      "certainty": "confirmed",
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/166926",
+        "https://zenless.hoyoverse.com/en-us/news/166925"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.3-phase-2:character:1631",
       "patch": "3.3",
       "phase": 2,
       "startDate": "2026-11-11",
       "endDate": "2026-12-01",
+      "startServerTime": "12:00:00",
+      "endServerTime": "14:59:59",
       "characterName": "Severian",
-      "engineName": "Severian W-Engine (TBD)",
-      "periodId": "spec:3.3:2",
+      "engineName": "Incarcerating Grip",
+      "periodId": "3.3-phase-2",
       "phaseLabel": "Phase 2",
       "channel": "limited",
-      "displayOrder": 1,
-      "characterId": "spec:severian-debut",
-      "engineId": "spec:severian-debut-engine",
-      "engineAppearanceId": "spec:severian-debut-engine",
-      "certainty": "speculative",
-      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Recurring 3.3 prediction alongside Phoenix; community reports point to an Agent portrait and an attributed Nanoka leak. Phase 2 is a provisional placement; engine identity is unknown.",
-      "reviewedOn": "2026-09-07",
+      "displayOrder": 150,
+      "characterId": "character:1631",
+      "engineId": "engine:14163",
+      "engineAppearanceId": "3.3-phase-2:engine:14163",
+      "certainty": "confirmed",
       "sources": [
-        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/",
-        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/"
+        "https://zenless.hoyoverse.com/en-us/news/167269"
       ],
       "featuredCharacters": [],
       "featuredEngines": []
     },
     {
-      "id": "spec:storyteller-debut",
+      "id": "3.3-phase-2:character:1571",
+      "patch": "3.3",
+      "phase": 2,
+      "startDate": "2026-11-11",
+      "endDate": "2026-12-01",
+      "startServerTime": "12:00:00",
+      "endServerTime": "14:59:59",
+      "characterName": "Norma Hollowell",
+      "engineName": "Chief Sidekick",
+      "periodId": "3.3-phase-2",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 152,
+      "characterId": "character:1571",
+      "engineId": "engine:14157",
+      "engineAppearanceId": "3.3-phase-2:engine:14157",
+      "certainty": "confirmed",
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/167269"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.4-phase-1:character:1601",
       "patch": "3.4",
       "phase": 1,
       "startDate": "2026-12-02",
-      "endDate": "2026-12-22",
-      "characterName": "Storyteller",
-      "engineName": "Storyteller W-Engine (TBD)",
-      "periodId": "spec:3.4:1",
+      "endDate": "2027-01-12",
+      "afterMaintenanceUtc": "2026-12-01T22:00:00Z",
+      "endServerTime": "14:59:59",
+      "characterName": "Sunbringer",
+      "engineName": "Dragonfire Mirage",
+      "periodId": "3.4-phase-1",
       "phaseLabel": "Phase 1",
       "channel": "limited",
-      "displayOrder": 2,
-      "characterId": "spec:storyteller-debut",
-      "engineId": "spec:storyteller-debut-engine",
-      "engineAppearanceId": "spec:storyteller-debut-engine",
-      "certainty": "speculative",
-      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Low-confidence planning placement. Community predictions differ between 3.4 and 3.5 and disagree about the collaboration's timing. Playability, phase, and engine identity are unconfirmed.",
-      "reviewedOn": "2026-09-07",
+      "displayOrder": 154,
+      "characterId": "character:1601",
+      "engineId": "engine:14160",
+      "engineAppearanceId": "3.4-phase-1:engine:14160",
+      "certainty": "confirmed",
       "sources": [
-        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/",
-        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/"
+        "https://zenless.hoyoverse.com/en-us/news/167503",
+        "https://zenless.hoyoverse.com/en-us/news/167559"
       ],
       "featuredCharacters": [],
       "featuredEngines": []
     },
     {
-      "id": "spec:sunbringer-debut",
-      "patch": "3.5",
+      "id": "3.4-phase-1:character:1661",
+      "patch": "3.4",
       "phase": 1,
-      "startDate": "2027-01-13",
-      "endDate": "2027-02-02",
-      "characterName": "Sunbringer",
-      "engineName": "Sunbringer W-Engine (TBD)",
-      "periodId": "spec:3.5:1",
+      "startDate": "2026-12-02",
+      "endDate": "2027-01-12",
+      "afterMaintenanceUtc": "2026-12-01T22:00:00Z",
+      "endServerTime": "14:59:59",
+      "characterName": "Robin",
+      "engineName": "Iridescent Starsong",
+      "periodId": "3.4-phase-1",
       "phaseLabel": "Phase 1",
       "channel": "limited",
-      "displayOrder": 3,
-      "characterId": "spec:sunbringer-debut",
-      "engineId": "spec:sunbringer-debut-engine",
-      "engineAppearanceId": "spec:sunbringer-debut-engine",
-      "certainty": "speculative",
-      "speculationNote": "Dates project a six-week cadence after Patch 3.2. Phase order is a planning assumption, not a confirmed leak. No reruns are guessed. Low-confidence planning placement. Community predictions range across 3.4 and 3.5. This is one placeholder, not a claim about which Sunbringer identity or combination becomes playable. Phase and engine identity are unconfirmed.",
-      "reviewedOn": "2026-09-07",
+      "displayOrder": 156,
+      "characterId": "character:1661",
+      "engineId": "engine:14166",
+      "engineAppearanceId": "3.4-phase-1:engine:14166",
+      "certainty": "confirmed",
       "sources": [
-        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/",
-        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w2ef7w/my_predictions_on_upcoming_banners/"
+        "https://zenless.hoyoverse.com/en-us/news/167503",
+        "https://zenless.hoyoverse.com/en-us/news/167559"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.4-phase-2-alice:character:1401",
+      "patch": "3.4",
+      "phase": 2,
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-12",
+      "startServerTime": "12:00:00",
+      "endServerTime": "14:59:59",
+      "characterName": "Alice Thymefield",
+      "engineName": "Practiced Perfection",
+      "periodId": "3.4-phase-2-alice",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 158,
+      "characterId": "character:1401",
+      "engineId": "engine:14140",
+      "engineAppearanceId": "3.4-phase-2-alice:engine:14140",
+      "certainty": "confirmed",
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/167399"
+      ],
+      "featuredCharacters": [],
+      "featuredEngines": []
+    },
+    {
+      "id": "3.4-phase-2-kafka:character:1651",
+      "patch": "3.4",
+      "phase": 2,
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-21",
+      "startServerTime": "12:00:00",
+      "endServerTime": "14:59:59",
+      "characterName": "Kafka",
+      "engineName": "Requiem Araneae",
+      "periodId": "3.4-phase-2-kafka",
+      "phaseLabel": "Phase 2",
+      "channel": "limited",
+      "displayOrder": 160,
+      "characterId": "character:1651",
+      "engineId": "engine:14165",
+      "engineAppearanceId": "3.4-phase-2-kafka:engine:14165",
+      "certainty": "confirmed",
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/167399",
+        "https://zenless.hoyoverse.com/en-us/news/167559"
       ],
       "featuredCharacters": [],
       "featuredEngines": []
@@ -1947,12 +2064,12 @@
   ],
   "coverage": {
     "from": "1.0",
-    "through": "3.2",
+    "through": "3.4",
     "datePrecision": "calendar-day",
-    "note": "Featured character and paired W-Engine banners, including full-patch and rescreening channels. No speculative release dates invented."
+    "note": "Featured agents and paired W-Engines through the announced 3.4 channels. Calendar days use the published schedule, with server-local cutover times where verified."
   },
-  "characters": 59,
-  "engines": 100,
+  "characters": 64,
+  "engines": 105,
   "issues": [
     {
       "periodId": "2.5-phase-2-rescreening",
@@ -1973,6 +2090,31 @@
       "periodId": "3.2-phase-2",
       "field": "A-rank rate-ups",
       "reason": "Not listed in source; not assumed empty in game."
+    },
+    {
+      "periodId": "3.3-phase-1",
+      "field": "A-rank rate-ups",
+      "reason": "Player selections can vary. The default pair is not recorded in this calendar."
+    },
+    {
+      "periodId": "3.3-phase-2",
+      "field": "A-rank rate-ups",
+      "reason": "Player selections can vary. The default pair is not recorded in this calendar."
+    },
+    {
+      "periodId": "3.4-phase-1",
+      "field": "A-rank rate-ups",
+      "reason": "Player selections can vary. The default pair is not recorded in this calendar."
+    },
+    {
+      "periodId": "3.4-phase-2-alice",
+      "field": "A-rank rate-ups",
+      "reason": "Player selections can vary. The default pair is not recorded in this calendar."
+    },
+    {
+      "periodId": "3.4-phase-2-kafka",
+      "field": "A-rank rate-ups",
+      "reason": "Player selections can vary. The default pair is not recorded in this calendar."
     }
   ],
   "releases": [
@@ -1981,7 +2123,49 @@
       "previousPatch": "3.1",
       "maintenanceAt": "2026-09-08T22:00:00Z",
       "opensAt": "2026-09-09T03:00:00Z",
-      "sourceUrl": "https://www.reddit.com/r/ZZZ_Official/comments/1w9hj33/version_32_their_secret_histories_predownload/"
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/165978"
+    },
+    {
+      "patch": "3.3",
+      "previousPatch": "3.2",
+      "maintenanceAt": "2026-10-20T22:00:00Z",
+      "opensAt": "2026-10-21T03:00:00Z",
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/166925"
+    },
+    {
+      "patch": "3.4",
+      "previousPatch": "3.3",
+      "maintenanceAt": "2026-12-01T22:00:00Z",
+      "opensAt": "2026-12-02T03:00:00Z",
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167559"
+    }
+  ],
+  "announced": [
+    {
+      "id": "cecilia-lorei",
+      "characterName": "Cecilia Lorei",
+      "patchHint": "3.5",
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/167471"
+      ]
+    },
+    {
+      "id": "hugie-hermond",
+      "characterName": "Hugie Hermond",
+      "patchHint": "3.5",
+      "sources": [
+        "https://zenless.hoyoverse.com/en-us/news/167472"
+      ]
+    }
+  ],
+  "speculative": [
+    {
+      "id": "spec:storyteller-debut",
+      "characterName": "Storyteller",
+      "sources": [
+        "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1w7qak6/33_agents_via_nanoka/",
+        "https://www.reddit.com/r/ZZZ_Discussion/comments/1w7aow2/lineup_for_agents_no_leaks/"
+      ]
     }
   ]
 }

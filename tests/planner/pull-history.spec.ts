@@ -24,7 +24,7 @@ test('choosing a single backup persists on selection and a bad file leaves the s
   await page.goto('/');
   let dialog = await openAccount(page);
   await uploadBackup(dialog, [backupProfile(1, null, firstPull, 1011)]);
-  await expect(dialog.getByRole('status')).toContainText('1 new pull added');
+  await expect(dialog.getByText(/1 new pull added/)).toBeVisible();
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await page.reload();
   await expect(page.locator('.app-header')).toContainText('1 past pull');
@@ -43,7 +43,7 @@ function signalRow(id: string, item: string, name: string, uid: string) {
 }
 
 async function openAccount(page: Page) {
-  await page.getByRole('button', { name: /^(Import account|Account)$/ }).click();
+  await page.getByRole('button', { name:'Account', exact:true }).click();
   return page.getByRole('dialog');
 }
 
@@ -57,6 +57,7 @@ async function savedRows(dialog: Locator) {
 
 async function retrieve(dialog: Locator) {
   const link = dialog.getByLabel('Signal history link', { exact: true });
+  if (!await link.isVisible()) await dialog.getByText('Use history link', {exact:true}).click();
   await expect(link).toHaveAttribute('type', 'password');
   await link.fill(signalLink);
   await dialog.getByRole('button', { name: 'Retrieve pulls' }).click();
@@ -72,6 +73,7 @@ test('unbound backup and live history merge the same pull once and leave the for
   });
   await page.goto('/');
   const wallet = await openAccount(page);
+  await wallet.locator('summary').filter({hasText:'Current savings'}).click();
   await wallet.getByLabel('Polychrome', { exact: true }).fill('1600');
   await wallet.getByLabel('Encrypted Master Tapes', { exact: true }).fill('5');
   await wallet.getByLabel('Monochrome', { exact: true }).fill('0');
@@ -79,10 +81,11 @@ test('unbound backup and live history merge the same pull once and leave the for
   await wallet.getByRole('button', { name: 'Save balance', exact: true }).click();
   const total = page.getByTestId('forecast-total');
   await expect(total).toHaveText('15');
+  await wallet.getByRole('button', { name:'Close', exact:true }).click();
   const dialog = await openAccount(page);
   const unbound = backupProfile(1, null, firstPull, 1011);
   await uploadBackup(dialog, [unbound]);
-  await expect(dialog.getByRole('status')).toContainText('1 new pull added');
+  await expect(dialog.getByText(/1 new pull added/)).toBeVisible();
   await expect(dialog.getByLabel('Import rng.moe backup (.json)', { exact: true })).toHaveValue(/tracker\.json$/);
   await expect(dialog.getByRole('button', { name: 'Save pull history' })).toHaveCount(0);
   await expect(dialog.getByRole('combobox', { name: 'Backup profile', exact: true })).toHaveCount(0);
@@ -91,12 +94,12 @@ test('unbound backup and live history merge the same pull once and leave the for
   await expect(await savedRows(dialog)).toHaveCount(1);
   await expect(dialog).toContainText('No UID in backup');
   await uploadBackup(dialog, [unbound]);
-  await expect(dialog.getByRole('status')).toContainText('Already up to date');
+  await expect(dialog.getByText(/Already up to date/)).toBeVisible();
   await expect(list).not.toHaveAttribute('open', '');
   await expect(await savedRows(dialog)).toHaveCount(1);
   await retrieve(dialog);
   await dialog.getByRole('button', { name: 'Save pull history' }).click();
-  await expect(dialog.getByRole('status')).toContainText('1 new pull');
+  await expect(dialog.getByText(/1 new pull added/)).toBeVisible();
   const rows = await savedRows(dialog);
   await expect(rows).toHaveCount(2);
   await expect(rows.filter({ hasText: 'Anby' })).toHaveCount(1);
@@ -144,7 +147,7 @@ test('signed-in imports respect UID and backup profile selection and keep histor
     await page.reload();
     const other = await openAccount(page);
     await uploadBackup(other, [profiles[1]]);
-    await expect(other.getByRole('status')).toContainText('1 new pull added');
+    await expect(other.getByText(/1 new pull added/)).toBeVisible();
     await expect(await savedRows(other)).toHaveCount(1);
     await expect(other.getByRole('combobox', { name: 'Saved profile', exact: true })).toHaveCount(0);
     await expect(other).not.toContainText(player);
@@ -152,7 +155,7 @@ test('signed-in imports respect UID and backup profile selection and keep histor
   await page.goto('/?shared=' + player);
   await page.getByRole('tab', { name: 'Pull Planner' }).click();
   await expect(page.getByRole('heading', { name: 'Pull Planner', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^(Import account|Account)$/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name:'Account', exact:true })).toHaveCount(0);
   signedIn = player;
   await page.goto('/');
   await expect(await savedRows(await openAccount(page))).toHaveCount(1);

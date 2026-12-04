@@ -1,30 +1,23 @@
-import type { PlannerApi } from '../shared/history';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { usePlannerAccount } from '../PlannerAccount';
 import type { AccountImport } from '../shared/account';
-import { PullHistoryImport } from './PullHistoryImport';
 import { WalletForm } from './WalletForm';
-import type { SavedPullHistory } from '../model/pull-storage';
 
-export function AccountDialog({ planner, scope, account, onSaved, onClose, onHistoryChange }: {
-  planner: PlannerApi;
-  scope: string;
-  account: AccountImport | null;
-  onSaved: (account: AccountImport) => void;
-  onClose: () => void;
-  onHistoryChange: (history: SavedPullHistory) => void;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [review, setReview] = useState<AccountImport | null>(account);
+export function CurrentSavings() {
+  const { planner, wallet: account, setWallet } = usePlannerAccount();
+  const [review, setReview] = useState<AccountImport | null>(null);
+  const [saved, setSaved] = useState('');
   const [text, setText] = useState<string | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  useEffect(() => { dialog.current!.showModal(); }, []);
-  return <dialog ref={dialog} className="account-dialog" onCancel={onClose} aria-labelledby="account-title">
-    <h2 id="account-title">Planner account</h2>
-    <p>{scope === 'guest' ? 'Guest planner data is visible to anyone using this browser profile.' : 'This browser stores this UID’s planner data locally.'}</p>
-    <PullHistoryImport scope={scope} onHistoryChange={onHistoryChange} />
-    <WalletForm account={account} planner={planner} onSaved={value => { onSaved(value); onClose(); }} />
+  function onSaved(value: AccountImport) {
+    setWallet(value);
+    setSaved('Balance saved.');
+  }
+  return <details className="account-savings"><summary id="wallet-title">Current savings</summary>
+    <WalletForm key={account?.snapshotId ?? 'new'} account={account} planner={planner} onSaved={onSaved} />
+    {saved && <p role="status">{saved}</p>}
     {!!account?.outcomes?.length && <details><summary>Recorded results ({account.outcomes.length})</summary>
       <ul>{account.outcomes.map(row => <li key={row.id}>{row.occurredAt} · {row.name}: {row.copies} copies · {row.method === 'free' ? 'Received free' : `${row.pulls} pulls spent`}
         {' · '}{row.balanceAction === 'deduct' ? 'Deducted from checkpoint' : 'Already included in checkpoint'}</li>)}</ul>
@@ -33,7 +26,7 @@ export function AccountDialog({ planner, scope, account, onSaved, onClose, onHis
     <label>Account text file <input type="file" accept=".txt,text/plain" disabled={busy} onChange={async event => {
       const file = event.target.files?.[0];
       if (!file) return;
-      setText(null); setReview(null); setConfirmed(false); setError(''); setBusy(true);
+      setText(null); setReview(null); setConfirmed(false); setError(''); setSaved(''); setBusy(true);
       try {
         if (file.size > 100_000) throw new Error('Choose a file under 100 KB.');
         const content = await file.text();
@@ -66,17 +59,13 @@ export function AccountDialog({ planner, scope, account, onSaved, onClose, onHis
         onChange={event => setConfirmed(event.target.checked)} />
         These are my current balances, after any expenses already paid. Use them for the forecast.
       </label>}
-      {text === null && <p>{review.currentBalancesConfirmed ? 'This snapshot supplies the starting balance.' : 'Saved for reference; not applied to the forecast.'}</p>}
     </>}
       {text !== null && <button disabled={busy || !review} onClick={async () => {
         setBusy(true); setError('');
-        try { onSaved(await planner.saveAccount(text, confirmed)); onClose(); }
+        try { onSaved(await planner.saveAccount(text, confirmed)); setText(null); setReview(null); }
         catch (cause) { setError(String(cause)); }
         finally { setBusy(false); }
       }}>Save account</button>}
     </details>
-    <div className="account-actions">
-      <button disabled={busy} onClick={onClose}>Close</button>
-    </div>
-  </dialog>;
+  </details>;
 }

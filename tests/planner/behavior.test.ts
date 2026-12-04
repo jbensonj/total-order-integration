@@ -22,9 +22,26 @@ test('release previews preserve date boundaries and provisional status', () => {
   assert.equal(during.entries.filter(row => row.patch === '3.1' && row.status !== 'past').length, 0);
   assert.equal(during.entries.filter(row => row.patch === '3.2' && row.status !== 'upcoming').length, 0);
   assert.ok(after.entries.some(row => row.patch === '3.2' && row.status === 'current'));
-  assert.ok(after.entries.filter(row => row.certainty === 'speculative').every(row => row.status === 'upcoming'));
   assert.deepEqual(readSchedule(undefined, fixed), live);
   assert.ok(groupHistory(live.entries).some(group => group.name === '1.0'));
+});
+
+test('confirmed overlapping channels retain their own windows and undated agents stay off the timeline', () => {
+  const launch = readSchedule(undefined, new Date('2026-12-03T18:00:00Z'));
+  assert.equal(launch.coverage.through, '3.4');
+  const previous = launch.entries.filter(row => row.patch === '3.3');
+  assert.deepEqual(previous.map(row => row.characterName), ['Phoenix', 'Velina Airgid', 'Severian', 'Norma Hollowell']);
+  assert.ok(previous.every(row => row.status === 'past' && row.sources.length > 0));
+  const active = (date: string) => readSchedule(undefined, new Date(date)).entries
+    .filter(row => row.status === 'current').map(row => row.characterName).sort();
+  assert.deepEqual(active(launch.now), ['Robin', 'Sunbringer']);
+  assert.deepEqual(active('2027-01-02T12:00:00Z'), ['Alice Thymefield', 'Kafka', 'Robin', 'Sunbringer']);
+  assert.deepEqual(active('2027-01-13T12:00:00Z'), ['Kafka']);
+  assert.deepEqual(active('2027-01-22T12:00:00Z'), []);
+  assert.deepEqual(launch.announced.map(row => [row.characterName, row.patchHint]),
+    [['Cecilia Lorei', '3.5'], ['Hugie Hermond', '3.5']]);
+  assert.deepEqual(launch.speculative.map(row => row.characterName), ['Storyteller']);
+  assert.ok(launch.entries.every(row => row.certainty === 'confirmed' && row.patch !== '3.5'));
 });
 
 test('forecast uses active dates, planned copies and only future income', () => {

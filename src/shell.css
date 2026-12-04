@@ -13,22 +13,43 @@ body {background:var(--toi-bg);color:var(--toi-ink)}
 .toi-page[hidden]{display:none}
 .opt-page {overflow:auto}
 .toi-bar button:focus-visible,.toi-dialog :focus-visible{outline:2px solid var(--toi-accent);outline-offset:2px}
-.toi-dialog {box-sizing:border-box;width:min(410px,calc(100vw - 28px));max-height:90dvh;overflow:auto;padding:22px;background:var(--toi-bg);color:var(--toi-ink);border:1px solid var(--toi-line);border-radius:8px}
+.toi-dialog {box-sizing:border-box;width:min(560px,calc(100vw - 28px));max-height:90dvh;overflow:auto;padding:22px 24px;background:var(--toi-bg);color:var(--toi-ink);border:1px solid var(--toi-line);border-radius:8px}
+.account-panel *, .account-panel *::before, .account-panel *::after {box-sizing:border-box}
+.account-panel > section, .account-panel > details {padding:14px 0;border-top:1px solid var(--toi-line)}
+.account-panel > :last-child {padding-bottom:0}
+.account-panel h3 {margin-bottom:9px}
+.account-panel summary {cursor:pointer;font-size:14px}
+.account-panel details[open] > summary {margin-bottom:10px}
+.account-panel input, .account-panel select {min-width:0;max-width:100%}
+.account-panel .account-actions-row, .account-panel .account-auth-actions, .account-panel .history-link-row, .account-panel .account-showcase-lookup {display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.account-panel .account-showcase-lookup label, .account-panel .history-link-row label {flex:1 1 155px}
+.account-panel .history-link-row, .account-panel .legacy-balance {margin-top:12px}
+.account-panel .account-sharing {display:grid;gap:10px;justify-items:start}
+.account-panel .account-actions-row .link-toggle {color:var(--toi-accent);border-color:transparent}
+.account-panel button:hover {border-color:var(--toi-accent)}
+.account-panel button:disabled {opacity:.55;cursor:default}
+.account-panel .wallet-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.account-panel .wallet-total, .account-panel dl > div {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-panel .wallet-total small {display:block;color:var(--toi-muted)}
+.account-panel .wallet-total strong {color:var(--toi-accent)}
+.account-panel .account-confirm {display:block;margin:12px 0}
+.account-panel .history-preview {border-left:2px solid var(--toi-accent);padding-left:10px;margin:12px 0}
+.account-panel table {width:100%;border-collapse:collapse;font-size:12px}
+.account-panel th, .account-panel td {padding:5px 3px;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid var(--toi-line)}
+.account-panel .pull-import details:not([hidden]) {margin:8px 0}
+.account-panel [hidden] {display:none!important}
 .toi-dialog::backdrop {background:#11172280}
 .toi-dialog header {display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.toi-dialog h2,.toi-dialog h3 {margin:0}
+.toi-dialog h2 {margin:0}
 .toi-dialog h2 {font-size:22px}
-.toi-dialog h3 {font-size:16px}
-.toi-dialog label,.toi-dialog form,.toi-sharing {display:grid;gap:8px}
+.toi-dialog h3 {margin-top:0;font-size:16px}
+.toi-dialog label,.toi-dialog form {display:grid;gap:8px}
 .toi-dialog label {font-weight:600;font-size:14px}
 .toi-dialog p,.toi-dialog a {font-size:14px;line-height:1.5}
 .toi-dialog p {margin:5px 0;color:var(--toi-muted)}
-.toi-dialog nav,.toi-sharing {padding-top:14px;margin-top:16px;border-top:1px solid var(--toi-line)}
-.toi-dialog nav {display:flex;gap:8px;flex-wrap:wrap}
 .toi-dialog button,.toi-dialog input,.toi-dialog select {font:inherit;padding:7px 10px;border:1px solid var(--toi-line);background:var(--toi-bg);color:var(--toi-ink);border-radius:4px}
 .toi-dialog button {cursor:pointer;font-size:14px}
 .toi-dialog header button {border:0;font-size:22px}
-.toi-dialog .toi-primary {justify-self:start;color:var(--toi-bg);background:var(--toi-accent);font-weight:600}
 .toi-code {display:block;padding:8px 0;color:var(--toi-ink);font-family:monospace}
 .toi-dialog p[role=alert] {color:#b13e38}
 :root[data-theme=dark] .toi-dialog p[role=alert] {color:#ffada8}

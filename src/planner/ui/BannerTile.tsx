@@ -1,52 +1,48 @@
 import type { Banner } from '../shared/banner';
+import type { BannerEvidence } from '../model/banner-plan';
 import { NumberInput } from './NumberInput';
 
-type Props = { banner: Banner; pulledCopies?: number } & ({ readOnly: true } | {
-  readOnly?: false;
-  copies: number; expanded: boolean;
-  onToggle: () => void; onCopies: (copies: number) => void;
-});
+const copyText = (n: number) => n.toLocaleString() + (n === 1 ? ' copy' : ' copies');
 
-export function BannerTile(props: Props) {
-  const { banner, pulledCopies = 0 } = props;
-  const identity = <>
-    <span className="avatar" aria-hidden="true">{banner.initial}</span>
-    <span className="tile-name">{banner.name}
-      {pulledCopies > 0 && <span className="tile-pulled" title="Recorded in this channel during this appearance">
-        Pulled ×{pulledCopies.toLocaleString()}
-      </span>}
-    </span>
-  </>;
-
-  if (props.readOnly) {
-    return <article className="banner-tile past-tile" data-testid={`tile-${banner.id}`}>
-      <div className="tile-header">{identity}</div>
-    </article>;
-  }
-
-  const { copies, expanded, onToggle, onCopies } = props;
-  return <article className={`banner-tile ${copies > 0 ? 'selected' : ''}`}
-    data-testid={`tile-${banner.id}`} data-selected={copies > 0}>
-    <button className="tile-header" onClick={onToggle} aria-expanded={expanded}
-      aria-controls={`controls-${banner.id}`}
-      aria-label={`${banner.name}, ${copies} planned ${copies === 1 ? 'copy' : 'copies'}${pulledCopies > 0 ? `, pulled ×${pulledCopies}` : ''}`}>
-      {identity}
-      <span className="tile-status">{copies > 0 ? `${copies} ${copies === 1 ? 'copy' : 'copies'}` : expanded ? '0 copies' : '+ Add'}</span>
-      {copies > 0 || expanded ? <span className={`chevron ${expanded ? 'up' : ''}`} aria-hidden="true" /> : null}
+export function BannerTile({ banner, evidence, target, archived, expanded, onToggle, onTarget }: {
+  banner: Banner; evidence: BannerEvidence; target: number; archived: boolean;
+  expanded: boolean; onToggle: () => void; onTarget: (value: number) => void;
+}) {
+  const { owned, onBanner } = evidence;
+  const maxTarget = banner.kind === 'character' ? 7 : Math.max(1_000_000, owned);
+  const count = archived ? (onBanner || owned) : target;
+  const status = archived && !onBanner && owned ? `${owned.toLocaleString()} owned`
+    : count > 0 || (expanded && !archived) ? copyText(count) : archived ? '' : '+ Add';
+  const evidenceText = [
+    evidence.fromHistory && `${copyText(evidence.fromHistory)} in pull history`,
+    evidence.fromShowcase && (banner.kind === 'character'
+      ? `Showcase M${evidence.fromShowcase - 1}`
+      : `Showcase: ${copyText(evidence.fromShowcase)}${evidence.refinement ? `, highest R${evidence.refinement}` : ''}`),
+    evidence.recorded && `${copyText(evidence.recorded)} in recorded results`,
+  ].filter(Boolean).join(' · ');
+  return <article className={`banner-tile${archived ? ' past-tile' : ''}${count ? ' selected' : ''}`}
+    data-testid={`tile-${banner.id}`} data-selected={count > 0}>
+    <button type="button" className="tile-header" onClick={onToggle} aria-expanded={expanded}
+      aria-controls={`controls-${banner.id}`} aria-label={`${banner.name}${status ? ', ' + status : ''}`}>
+      <span className="avatar" aria-hidden="true">{banner.initial}</span>
+      <span className="tile-name">{banner.name}</span>
+      <span className="tile-status">{status}</span>
+      {(count > 0 || expanded) && <span className={`chevron ${expanded ? 'up' : ''}`} aria-hidden="true" />}
     </button>
-    {expanded && <div className="tile-controls" id={`controls-${banner.id}`}>
-      <button className="clear-copies" aria-label={`Clear ${banner.name} copies`}
-        onClick={() => { onCopies(0); onToggle(); }}>Clear</button>
-      <div className="stepper">
-        <span>Copies</span>
-        <button aria-label={`Decrease ${banner.name} copies`} disabled={copies === 0}
-          onClick={() => onCopies(Math.max(0, copies - 1))}>−</button>
-        <NumberInput label={`${banner.name} copy count`} value={copies} onValue={onCopies}
-          max={banner.kind === 'character' ? 7 : 1_000_000} />
-        <button aria-label={`Increase ${banner.name} copies`}
-          disabled={banner.kind === 'character' && copies >= 7}
-          onClick={() => onCopies(banner.kind === 'character' ? Math.min(7, copies + 1) : copies + 1)}>+</button>
-      </div>
+    {expanded && <div id={`controls-${banner.id}`}>
+      {(owned > 0 || archived) && <div className="tile-evidence">
+        {onBanner > 0 && <div>{copyText(onBanner)} recorded on this banner</div>}
+        {evidenceText || 'No ownership recorded'}
+      </div>}
+      {!archived && <div className="tile-controls">
+        <button type="button" className="clear-copies" aria-label={`Clear ${banner.name} copies`}
+          onClick={() => { onTarget(owned); onToggle(); }}>{owned ? 'Reset target' : 'Clear'}</button>
+        <div className="stepper"><span>Target</span>
+          <button aria-label={`Decrease ${banner.name} copies`} disabled={target <= owned} onClick={() => onTarget(target - 1)}>−</button>
+          <NumberInput label={`${banner.name} copy count`} min={owned} max={maxTarget} value={target} onValue={onTarget}/>
+          <button aria-label={`Increase ${banner.name} copies`} disabled={target >= maxTarget} onClick={() => onTarget(target + 1)}>+</button>
+        </div>
+      </div>}
     </div>}
   </article>;
 }

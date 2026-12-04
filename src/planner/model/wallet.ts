@@ -5,6 +5,11 @@ const walletFields = ['polychrome', 'encrypted_tapes', 'monochrome', 'residual_s
 const polychromePerTape = 160;
 const signalsPerTape = 20;
 
+export interface ForecastExchanges {
+  monochrome: boolean;
+  residualSignals: boolean;
+}
+
 export function walletFromAccount(account: AccountImport | null): Wallet {
   const fields = account?.fields;
   return {
@@ -15,10 +20,20 @@ export function walletFromAccount(account: AccountImport | null): Wallet {
   };
 }
 
+function exchangedPulls(wallet: Wallet, use: ForecastExchanges, rate: number) {
+  const fromMonochrome = use.monochrome ? Math.floor((wallet.polychrome % rate + wallet.monochrome) / rate) : 0;
+  const fromSignals = use.residualSignals ? Math.floor(wallet.residual_signals / signalsPerTape) : 0;
+  return fromMonochrome + fromSignals;
+}
+
+export function exchangePulls(account: AccountImport | null, use: ForecastExchanges) {
+  if (!account?.currentBalancesConfirmed) return 0;
+  return exchangedPulls(walletFromAccount(account), use, Number(account.fields.currency_per_pull) || polychromePerTape);
+}
+
 export function walletTotals(wallet: Wallet) {
   const available = wallet.encrypted_tapes + Math.floor(wallet.polychrome / polychromePerTape);
-  const withExchanges = wallet.encrypted_tapes + Math.floor((wallet.polychrome + wallet.monochrome) / polychromePerTape)
-    + Math.floor(wallet.residual_signals / signalsPerTape);
+  const withExchanges = available + exchangedPulls(wallet, { monochrome: true, residualSignals: true }, polychromePerTape);
   return { available, withExchanges };
 }
 

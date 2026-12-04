@@ -13,6 +13,9 @@ export interface HistoryEntry {
 }
 
 export interface ScheduleEntry extends HistoryEntry {
+  afterMaintenanceUtc?: string;
+  startServerTime?: string;
+  endServerTime?: string;
   certainty: 'confirmed' | 'speculative';
   speculationNote?: string;
   reviewedOn?: string;
@@ -28,12 +31,21 @@ export interface ScheduleEntry extends HistoryEntry {
   featuredEngines: string[];
 }
 
+export interface UndatedAgent {
+  id: string;
+  characterName: string;
+  patchHint?: string;
+  sources: string[];
+}
+
 export interface ScheduleData {
   now: string;
   preview?: TransitionPreview;
   release?: ReleaseWindow & { state: 'upcoming' | 'maintenance' | 'expected-live' };
   asOf: string;
   entries: ScheduleEntry[];
+  announced: UndatedAgent[];
+  speculative: UndatedAgent[];
   coverage: { from: string; through: string; datePrecision: string; note: string };
   characters: number;
   engines: number;

@@ -28,13 +28,16 @@ export function readSchedule(preview?: TransitionPreview, clock = new Date()): S
       : entry.endDate < asOf ? 'past' : entry.startDate && entry.startDate > asOf ? 'upcoming' : 'current';
     if (entry.certainty === 'confirmed') {
       for (const window of releases) {
-        if (entry.patch === window.previousPatch && instant >= Date.parse(window.maintenanceAt)) status = 'past';
+        // A crossover channel can stay open into the following version.
+        if (entry.patch === window.previousPatch && entry.endDate <= window.opensAt.slice(0, 10)
+          && instant >= Date.parse(window.maintenanceAt)) status = 'past';
         if (entry.patch === window.patch && instant < Date.parse(window.opensAt)) status = 'upcoming';
       }
     }
     return { ...entry, status };
   });
-  return { now, asOf, preview, entries: schedule, coverage: catalog.coverage, characters: catalog.characters,
+  return { now, asOf, preview, entries: schedule, announced: catalog.announced, speculative: catalog.speculative,
+    coverage: catalog.coverage, characters: catalog.characters,
     engines: catalog.engines, issues: catalog.issues,
     release: release ? { ...release, state: instant < Date.parse(release.maintenanceAt) ? 'upcoming'
       : instant < Date.parse(release.opensAt) ? 'maintenance' : 'expected-live' } : undefined };

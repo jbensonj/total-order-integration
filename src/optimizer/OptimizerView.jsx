@@ -1,5 +1,5 @@
 import React, {useEffect, useId, useMemo, useRef, useState} from 'react';
-import {catalog, mainStats, previewInventory} from './inventory.mjs';
+import {catalog, mainStats} from './inventory.mjs';
 import {slots} from './search.mjs';
 import {craftCosts, methods} from './farming.mjs';
 import {modelFor} from './models.mjs';
@@ -89,13 +89,12 @@ function Farming({run,builds,model}) {
       <label className="farm-first">Choose the target using<select value={start} onChange={e=>setStart(Number(e.target.value))}><option value="0">Three starting substats</option><option value="1">Four starting substats</option></select></label>
     </details></section>;
 }
-export default function OptimizerView({agents=[],inventory=null,onInventoryChange,onShowcase,readOnly=false}) {
+export default function OptimizerView({agents=[],inventory=null,onAccount,readOnly=false}) {
   const [id,setId]=useState(''),[four,setFour]=useState(''),[pairs,setPairs]=useState([]);
-  const [filterOpen,setFilterOpen]=useState(false),[run,setRun]=useState(null),[result,setResult]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[uploading,setUploading]=useState(false);
-  const [pendingImport,setPendingImport]=useState(null);
+  const [filterOpen,setFilterOpen]=useState(false),[run,setRun]=useState(null),[result,setResult]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(false);
   const liveContext=JSON.stringify((agents??[]).map(a=>[a.id,a.mindscape,a.w_engine,a.refinement]));
-  useEffect(()=>{setRun(null);setError('');setPendingImport(null);},[liveContext,inventory,readOnly]);
-  const upload=useRef(null), seq=useRef(0);
+  useEffect(()=>{setRun(null);setError('');},[liveContext,inventory,readOnly]);
+  const seq=useRef(0);
   const gear=agents?.find(a=>String(a.id)===id)??agents?.[0];
   const model=useMemo(()=>{
     if(!gear) return null;
@@ -118,35 +117,9 @@ export default function OptimizerView({agents=[],inventory=null,onInventoryChang
     if(!gear||!inventory?.discs.length||model?.reason) return;
     setRun({id:++seq.current,gear,gearKey,filterKey,filter:{four,pairs},discs:inventory.discs});
   }
-  async function importFile(event) {
-    const file=event.target.files?.[0];
-    event.target.value='';
-    if(!file||readOnly) return;
-    setUploading(true);setError('');setPendingImport(null);
-    try {
-      if(file.size>5*1024*1024) throw Error('Choose a JSON export smaller than 5 MiB.');
-      const preview=previewInventory(JSON.parse(await file.text()));
-      if(preview.rejected.length) {setPendingImport(preview);return;}
-      if(!preview.inventory.discs.length) throw Error('The export contains no discs.');
-      await onInventoryChange(preview.inventory);
-      setRun(null);
-    } catch(e) {setError(e instanceof SyntaxError?'The selected file is not valid JSON.':e.message);}
-    finally {setUploading(false);}
-  }
-  async function acceptPartial() {
-    if(!pendingImport || readOnly || uploading) return;
-    setUploading(true);setError('');
-    try {
-      await onInventoryChange(pendingImport.inventory);
-      setRun(null);setPendingImport(null);
-    } catch(error) {setError(error.message);}
-    finally {setUploading(false);}
-  }
   return <div className="disc-page">
-    <header className="disc-head"><h1>Drive Disc Optimizer</h1><button type="button" onClick={onShowcase}>Showcase</button></header>
+    <header className="disc-head"><h1>Drive Disc Optimizer</h1><button type="button" onClick={onAccount}>{readOnly?'Open my workspace':'Account'}</button></header>
     <div className="disc-toolbar">
-      <input ref={upload} type="file" accept=".json,application/json" aria-label="Scanner.Next inventory file" hidden onChange={importFile}/>
-      <button type="button" hidden={readOnly} disabled={readOnly||uploading} onClick={()=>upload.current?.click()}>{uploading?'Importing…':'Upload inventory'}</button>
       {!!inventory?.discs?.length&&<span>{inventory.discs.length} discs</span>}
       <label>Agent<select value={gear?String(gear.id):''} onChange={e=>{setId(e.target.value);setError('');}}>
         {!gear&&<option value="">Connect showcase</option>}
@@ -156,15 +129,12 @@ export default function OptimizerView({agents=[],inventory=null,onInventoryChang
     </div>
     {filterOpen&&<div id="disc-set-filter" className="disc-filter"><label>Required four-piece set<select value={four} onChange={e=>{setFour(e.target.value);setPairs([]);}}><option value="">All sets</option>{catalog.map(s=><option key={s}>{s}</option>)}</select></label>
       {four&&<fieldset><legend>Acceptable two-piece sets · leave empty to allow any</legend>{catalog.filter(s=>s!==four).map(set=><label key={set}><input type="checkbox" checked={pairs.includes(set)} onChange={e=>setPairs(e.target.checked?[...pairs,set]:pairs.filter(s=>s!==set))}/>{set}</label>)}</fieldset>}</div>}
-    {pendingImport&&<section className="disc-message" aria-label="Review incomplete import">
-      <p role="status">{pendingImport.rejected.length} of {pendingImport.rejected.length+pendingImport.inventory.discs.length} rows need correction. The current inventory is still in use.</p>
-      <details><summary>Review affected rows</summary><ul>{pendingImport.rejected.map(r=><li key={r.row}>{r.message}</li>)}</ul></details>
-      <button type="button" disabled={uploading} onClick={acceptPartial}>Import {pendingImport.inventory.discs.length} valid discs and skip {pendingImport.rejected.length}</button>
-      {' '}<button type="button" disabled={uploading} onClick={()=>setPendingImport(null)}>Keep current inventory</button>
-    </section>}
     {error&&<p className="disc-message" role="alert">{error}</p>}
     {model?.reason&&<p className="disc-message" role="status">{model.reason}</p>}
-    {!shown&&!loading&&<section className="disc-empty"><h2>Discs to equip</h2><p>{!inventory?.discs?.length?'Upload a Scanner.Next disc inventory and choose a showcased agent.':!gear?'Connect a showcase to use the agent’s Mindscape and equipped W-Engine.':model?.reason?'Choose an agent with a supported solo benchmark.':'Find builds to compare the six physical discs for each objective.'}</p></section>}
+    {!shown&&!loading&&<section className="disc-empty"><h2>Discs to equip</h2><p>{!inventory?.discs?.length
+      ? (readOnly?'This public inventory contains no discs.':'Open Account to import your Scanner.Next inventory.')
+      : !gear ? (readOnly?'This showcase has no visible agents.':'Open Account to load your showcased agents and their equipped W-Engines.')
+        : model?.reason?'Choose an agent with a supported solo benchmark.':'Find builds to compare the six physical discs for each objective.'}</p></section>}
     {loading&&<p role="status" className="disc-message">Comparing complete six-disc builds…</p>}
     {shown&&<div id="disc-farming-routes"><div className="columns"><BuildResults builds={shown} gear={gear} model={model} discs={inventory.discs}/>
       {(shown.classic||shown.damage)&&<Farming key={currentRun.id} run={currentRun} model={model} builds={shown}/>}</div></div>}

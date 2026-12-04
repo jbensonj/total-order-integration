@@ -31,8 +31,6 @@ export function WalletForm({ account, planner, onSaved }: {
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Unable to save the balance.'); }
     finally { setBusy(false); }
   }}>
-    <h3 id="wallet-title">Current savings</h3>
-    <p>Enter your in-game balances. Polychrome and Encrypted Master Tapes fund the limited-banner forecast.</p>
     <div className="wallet-fields">{fields.map(([key, label]) =>
       <label key={key}>{label}<input type="number" min="0" max="1000000000" step="1" inputMode="numeric" placeholder="0"
         value={draft[key]} disabled={busy} onChange={event => setDraft({ ...draft, [key]: event.target.value })} /></label>

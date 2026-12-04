@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../../api.mjs';
 import { MAX_BACKUP_BYTES, parseRngBackup } from '../model/rng-backup.mjs';
 import { assertHistoryScope, type PullBatch, type SignalPull } from '../model/pull-archive';
-import { pullHistoryTransaction, type SavedPullHistory } from '../model/pull-storage';
+import { pullHistoryTransaction } from '../model/pull-storage';
+import { usePlannerAccount } from '../PlannerAccount';
 
 const channels: Record<string, string> = {
   '1': 'Stable', '2': 'Exclusive', '3': 'W-Engine', '5': 'Bangboo', '102': 'Rescreening', '103': 'Reverberation',
@@ -21,11 +22,8 @@ function pullDate(row: SignalPull) {
   return row.timestampMs != null ? new Date(row.timestampMs).toISOString().slice(0, 19).replace('T', ' ') + ' UTC' : (row.time ?? 'Unknown') + ' (server time)';
 }
 
-export function PullHistoryImport({ scope, onHistoryChange }: {
-  scope: string;
-  onHistoryChange: (history: SavedPullHistory) => void;
-}) {
-  const [{ archives, activeKey }, setHistory] = useState<SavedPullHistory>({ archives: [], activeKey: '' });
+export function PullHistoryImport() {
+  const { scope, history: { archives, activeKey }, setHistory } = usePlannerAccount();
   const [batches, setBatches] = useState<PullBatch[]>([]);
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(25);
@@ -34,23 +32,15 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
   const [status, setStatus] = useState('');
   const [source, setSource] = useState<Source>('file');
   const link = useRef<HTMLInputElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [linkOpen, setLinkOpen] = useState(false);
   const abort = useRef<AbortController | null>(null);
   const saved = useRef<HTMLDetailsElement>(null);
   const active = archives.find(item => item.key === activeKey);
   const batch = batches[index];
   const compatible = !batch?.uid || scope === 'guest' || scope === batch.uid;
 
-  useEffect(() => {
-    let current = true;
-    void pullHistoryTransaction(scope).then(result => {
-      if (current) {
-        setHistory(result);
-        onHistoryChange(result);
-      }
-    })
-      .catch(cause => { if (current) setError(message(cause)); });
-    return () => { current = false; abort.current?.abort(); };
-  }, [scope, onHistoryChange]);
+  useEffect(() => () => abort.current?.abort(), []);
 
   async function load(from: Source, read: () => Promise<PullBatch[]>) {
     setSource(from); setBusy(from === 'file' ? 'Importing backup…' : 'Retrieving pulls…');
@@ -68,7 +58,6 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
     const result = await pullHistoryTransaction(scope, { batch: item });
     const archive = result.archives[0];
     setHistory(result); setVisible(25);
-    onHistoryChange(result);
     if (saved.current) saved.current.open = false;
     const skipped = item.manualCount ? ` Skipped ${pulls(item.manualCount, 'manually entered ')}.` : '';
     const change = result.added ? `${pulls(result.added, 'new ')} added` : 'Already up to date';
@@ -88,7 +77,7 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
     setBusy('Selecting profile…'); setError(''); setStatus('');
     try {
       const result = await pullHistoryTransaction(scope, { selectKey });
-      setHistory(result); setVisible(25); onHistoryChange(result);
+      setHistory(result); setVisible(25);
     } catch (cause) { setError(message(cause)); }
     finally { setBusy(''); }
   }
@@ -124,15 +113,21 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
         {visible < active.records.length && <button onClick={() => setVisible(visible + 25)}>Show more pulls</button>}
       </>}
     </details>
-    <p><label>Import rng.moe backup (.json) <input type="file" accept=".json,application/json" disabled={!!busy}
+    <input ref={fileInput} type="file" aria-label="Import rng.moe backup (.json)" hidden accept=".json,application/json" disabled={!!busy}
       onClick={event => { event.currentTarget.value = ''; }} onChange={event => {
         const file = event.currentTarget.files?.[0];
         if (file) void load('file', async () => {
           if (file.size > MAX_BACKUP_BYTES) throw Error('Choose a backup of 16 MiB or less.');
           return parseRngBackup(await file.text());
         });
-      }} /></label></p>
+      }} />
+    <div className="account-actions-row">
+      <button type="button" disabled={!!busy} onClick={() => fileInput.current?.click()}>Import rng.moe backup</button>
+      <button type="button" className="link-toggle" aria-expanded={linkOpen} aria-controls="account-link-import"
+        disabled={!!busy} onClick={() => setLinkOpen(open => !open)}>Use history link</button>
+    </div>
     {source === 'file' && feedback}
+    <div id="account-link-import" hidden={!linkOpen}>
     <div className="history-link-row">
       <label>Signal history link <input ref={link} type="password" autoComplete="off" spellCheck={false}
         placeholder="Paste your HoYoverse link" disabled={!!busy} /></label>
@@ -149,6 +144,7 @@ export function PullHistoryImport({ scope, onHistoryChange }: {
       }}>Retrieve pulls</button>
     </div>
     {source === 'link' && feedback}
-    <p><a href="https://zzz.rng.moe/en/tracker/import" target="_blank" rel="noreferrer">How to get your link</a>. This app’s server uses the link to request your history from HoYoverse and discards it after retrieval. Backups stay in this browser.</p>
+    <p>We use this link once to retrieve your pulls from HoYoverse. <a href="https://zzz.rng.moe/en/tracker/import" target="_blank" rel="noreferrer">How to get your link</a></p>
+    </div>
   </section>;
 }
